@@ -20,6 +20,8 @@ from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
 from models.fifo_model import FifoModel
+from tb.driver import FifoDriver, FifoTransaction
+from tb.monitor import FifoMonitor
 
 WIDTH = int(os.environ.get("FIFO_WIDTH", 8))
 DEPTH = int(os.environ.get("FIFO_DEPTH", 8))
@@ -59,51 +61,6 @@ def _int(sig):
     return int(v) if v.is_resolvable else None
 
 
-class FifoDriver:
-    """Drives on the falling edge, so every input is stable at the rising edge."""
-
-    def __init__(self, dut, period_ns=10):
-        self.dut = dut
-        cocotb.start_soon(Clock(dut.clk, period_ns, units="ns").start())
-
-    async def reset(self, cycles=3):
-        d = self.dut
-        d.wr_en.value = 0
-        d.rd_en.value = 0
-        d.wr_data.value = 0
-        d.rst_n.value = 0
-        for _ in range(cycles):
-            await RisingEdge(d.clk)
-        d.rst_n.value = 1
-
-    async def drive(self, stim):
-        d = self.dut
-        await FallingEdge(d.clk)
-        d.rst_n.value = 0 if stim.rst else 1
-        d.wr_en.value = stim.wr_en
-        d.rd_en.value = stim.rd_en
-        d.wr_data.value = stim.wr_data
-        await RisingEdge(d.clk)
-        await Timer(1, units="ns")              # let the registered outputs settle
-
-
-class FifoMonitor:
-    """Samples inputs and outputs 1 ns after the rising edge. The inputs are
-    still the values the edge saw (the driver only moves them on falling edges)."""
-
-    def __init__(self, dut):
-        self.dut = dut
-        self.cycle = 0
-
-    def capture(self):
-        d = self.dut
-        self.cycle += 1
-        return Observed(self.cycle,
-                        int(not _int(d.rst_n)), _int(d.wr_en), _int(d.rd_en),
-                        _int(d.wr_data), _int(d.count), _int(d.full),
-                        _int(d.empty), _int(d.rd_data))
-
-
 class FifoScoreboard:
     """Reference-queue scoreboard. Every cycle it checks count, full and empty
     against the model, checks the flag equations of spec rule 5 directly on
@@ -139,6 +96,8 @@ class FifoScoreboard:
         if obs.empty != int(m.empty):
             errs.append(f"empty {obs.empty} != model {int(m.empty)}")
         if obs.count is not None:                       # spec rule 5, model-free
+            if not 0 <= obs.count <= self.depth:
+                errs.append(f"illegal occupancy {obs.count}; expected 0..{self.depth}")
             if obs.full != int(obs.count == self.depth):
                 errs.append(f"full={obs.full} but count={obs.count}")
             if obs.empty != int(obs.count == 0):
@@ -147,7 +106,7 @@ class FifoScoreboard:
             errs.append(f"rd_data {_hx(obs.rd_data)} != head {_hx(m.head)}")
 
         if errs:
-            lines = [f"first divergence at cycle {obs.cycle}: " + "; ".join(errs),
+            lines = [f"seed={os.environ.get('SEED', '1')} first divergence at cycle {obs.cycle}: " + "; ".join(errs),
                      "  last cycles (cycle rst wr rd wr_data | count full empty rd_data):"]
             for o in self.history:
                 lines.append(f"    {o.cycle:>6} {o.rst} {o.wr_en} {o.rd_en} {_hx(o.wr_data)} | "
@@ -171,21 +130,36 @@ class FifoEnv:
         self.mon = FifoMonitor(dut)
         self.sb = FifoScoreboard()
         self.cov = coverage
+        self.initialized = False
+        self.drv.start_clock()
 
     @property
     def model(self):
         return self.sb.model
 
     async def start(self):
-        await self.drv.reset()
-        self.sb.model.reset()
+        await self.cycle(rst=1)
+        await self.cycle(rst=1)
 
     async def cycle(self, wr=0, rd=0, data=0, rst=0):
         stim = Stim(int(wr), int(rd), int(data), int(rst))
         stim.check_legal()
         pre_count = self.model.count
-        await self.drv.drive(stim)
-        obs = self.mon.capture()
+        sampler = cocotb.start_soon(self.mon.sample())
+        await self.drv.cycle(FifoTransaction(stim.wr_en, stim.rd_en, stim.wr_data, bool(stim.rst)))
+        raw = await sampler
+        context = f"seed={os.environ.get('SEED', '1')} cycle={raw.cycle} recent={list(self.sb.history)}"
+        assert raw.rst_n in (0, 1), f"unknown reset {raw}; {context}"
+        assert raw.wr_en in (0, 1) and raw.rd_en in (0, 1) and raw.wr_data is not None, f"unknown inputs {raw}; {context}"
+        if self.initialized:
+            expected = (self.model.count, int(self.model.full), int(self.model.empty))
+            observed = (raw.before.count, raw.before.full, raw.before.empty)
+            assert observed == expected, f"pre-state expected={expected} observed={observed}; {context}"
+            if not self.model.empty:
+                assert raw.before.head == self.model.head, f"consumed/valid head expected={self.model.head} observed={raw.before.head}; {context}"
+        obs = Observed(raw.cycle, 1 - raw.rst_n, raw.wr_en, raw.rd_en, raw.wr_data,
+                       raw.after.count, raw.after.full, raw.after.empty, raw.after.rd_data)
+        self.initialized = True
         do_wr, do_rd = self.sb.update(obs)
         if self.cov is not None:
             self.cov.sample(pre_count, obs, do_wr, do_rd)

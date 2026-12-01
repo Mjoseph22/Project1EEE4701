@@ -1,0 +1,28 @@
+{
+  "tag": "mutation/ignore_full",
+  "command": [
+    "make",
+    "-C",
+    "/home/natalia/Project1EEE4701/tb",
+    "SIM=icarus",
+    "FIFO_WIDTH=8",
+    "FIFO_DEPTH=8",
+    "SIM_BUILD=/tmp/p1_build_lcajizam",
+    "COCOTB_RESULTS_FILE=../evidence/mutation/ignore_full/results.xml",
+    "DUT=/tmp/p1_mut_htn5aumv/fifo.sv"
+  ],
+  "cwd": "/home/natalia/Project1EEE4701",
+  "environment": {
+    "SEED": "1",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/mutation/ignore_full"
+  },
+  "started_utc": "2026-12-01T00:50:37.046013+00:00",
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 3,
+  "passed": false
+}

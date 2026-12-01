@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1794353830" />
+    <testcase name="directed_components" classname="test_integration" file="/home/natalia/craft-vv-student/code/tb/fifo_project1/test_integration.py" lineno="13" time="0.018134355545043945" sim_time_ns="1121.001" ratio_time="61816.4233747124" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,380 @@
+[
+  {
+    "tag": "final_seed1",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_iltn5i9l",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed1/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "1",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/final_seed1"
+    },
+    "started_utc": "2026-12-01T00:49:18.031752+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "final_seed7",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_wb3et133",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed7/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/final_seed7"
+    },
+    "started_utc": "2026-12-01T00:49:31.578596+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "final_seed42",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_1rmsbx42",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed42/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "42",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/final_seed42"
+    },
+    "started_utc": "2026-12-01T00:49:46.177158+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "final_seed4701",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_7bhss7nm",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed4701/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "4701",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/final_seed4701"
+    },
+    "started_utc": "2026-12-01T00:50:00.776556+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "final_seed4705",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_f5cc1nrv",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed4705/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "4705",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/final_seed4705"
+    },
+    "started_utc": "2026-12-01T00:50:15.627293+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "repeat_seed1",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_fbwz4bmb",
+      "COCOTB_RESULTS_FILE=../evidence/repeat_seed1/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "1",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/repeat_seed1"
+    },
+    "started_utc": "2026-12-01T00:50:30.228156+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_8_8",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_t1c8whde",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_8_8/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_icarus_8_8"
+    },
+    "started_utc": "2026-12-01T00:50:44.728598+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_1_2",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=1",
+      "FIFO_DEPTH=2",
+      "SIM_BUILD=/tmp/p1_build_o6jwyrpq",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_1_2/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_icarus_1_2"
+    },
+    "started_utc": "2026-12-01T00:50:59.981615+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_16_3",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=16",
+      "FIFO_DEPTH=3",
+      "SIM_BUILD=/tmp/p1_build_2xkgsd_n",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_16_3/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_icarus_16_3"
+    },
+    "started_utc": "2026-12-01T00:51:13.583244+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_9_16",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=9",
+      "FIFO_DEPTH=16",
+      "SIM_BUILD=/tmp/p1_build_2g5zpqku",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_9_16/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_icarus_9_16"
+    },
+    "started_utc": "2026-12-01T00:51:27.385104+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_8_8",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build__xxnukk_",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_8_8/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_verilator_8_8"
+    },
+    "started_utc": "2026-12-01T00:51:41.788509+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_1_2",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=1",
+      "FIFO_DEPTH=2",
+      "SIM_BUILD=/tmp/p1_build_51grlxxv",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_1_2/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_verilator_1_2"
+    },
+    "started_utc": "2026-12-01T00:52:00.704255+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_16_3",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=16",
+      "FIFO_DEPTH=3",
+      "SIM_BUILD=/tmp/p1_build_wrtldl9q",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_16_3/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_verilator_16_3"
+    },
+    "started_utc": "2026-12-01T00:52:18.215367+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_9_16",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=9",
+      "FIFO_DEPTH=16",
+      "SIM_BUILD=/tmp/p1_build_zt9iosp3",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_9_16/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_verilator_9_16"
+    },
+    "started_utc": "2026-12-01T00:52:37.030554+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  }
+]

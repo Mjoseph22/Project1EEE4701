@@ -1,0 +1,601 @@
+# CODEX TASK: Project 1 — Synchronous FIFO Verification
+## Person 1 Deliverables + Shared Team Responsibilities
+
+You are working in my existing UCF EEE 4701 Verification & Validation course repository.
+
+**Repository:** `/home/natalia/craft-vv-student`
+
+**Project:** Constrained-Random Verification of a Synchronous FIFO (Project 1)
+
+**My role:** Person 1 — Verification Planning, Driver, Monitor, and Shared Team Deliverables.
+
+**Objective:** Implement, integrate, test, and document all deliverables assigned to Person 1, plus as much of the shared team work as can be completed using actual repository evidence.
+
+Do not stop after generating a plan. Execute the implementation, run tests, fix problems, and create the actual deliverable files.
+
+---
+
+## 1. Project Context
+
+This project verifies a synchronous FIFO with parameterized `WIDTH`, `DEPTH`, and optional first-word-fall-through (FWFT) operation.
+
+The project requires:
+
+- A verification plan with requirement traceability.
+- A layered Cocotb environment.
+- Constrained-random stimulus using `pyvsc`.
+- Functional coverage and a documented convergence argument.
+- Mutation testing and survivor analysis.
+- A 4–6 page `REPORT.pdf`.
+- An `ai_log.md`.
+- A `CONTRIBUTIONS.md`.
+- A short team demonstration.
+
+### Existing work
+
+Our repository already contains relevant homework implementations:
+
+- HW4: `code/tb/fifo/test_fifo.py`
+  - Driver, monitor, reference-queue scoreboard.
+  - 731 checked cycles, including 600 seeded random cycles.
+  - Previously detected 8/8 released mutants.
+
+- HW5: `code/tb/fifo_crv/test_fifo.py`
+  - `pyvsc` constrained-random stimulus.
+  - Seed 4705 and 3,000 random cycles.
+  - Previously detected 8/8 released mutants.
+  - Reproducibility and coverage statistics were recorded.
+
+These are historical results. Re-run tests to establish current evidence. Do not assume the Project 1 configuration or coverage requirements are identical.
+
+**IMPORTANT:** Treat the written FIFO specification as the source of truth. Never infer intended behavior solely from RTL.
+
+## 2. Team Division and File Ownership
+
+### PERSON 1 — MY RESPONSIBILITIES
+
+Complete:
+
+1. `vplan.md`: verification plan, requirements, risk analysis, test matrix, and coverage model proposal.
+2. Reusable FIFO driver.
+3. Reusable FIFO monitor.
+4. Integration of driver and monitor.
+5. Directed validation tests for our components.
+6. Technical documentation and handoff notes.
+
+### PERSON 2 — TEAMMATE
+
+Responsible for:
+
+- Reference-queue scoreboard.
+- Functional coverage implementation.
+- Coverage collection and closure.
+- Coverage convergence analysis.
+
+### PERSON 3 — TEAMMATE
+
+Responsible for:
+
+- `pyvsc` constrained-random transaction generator.
+- Constraints and random stimulus.
+- Seeded regression.
+- Mutation-quality testing.
+- `FINDINGS.md` survivor analysis.
+
+### SHARED RESPONSIBILITIES — ALSO COMPLETE WHAT IS POSSIBLE
+
+As Person 1, I will help coordinate and integrate:
+
+- `REPORT.pdf` (4–6 pages).
+- `ai_log.md`.
+- `CONTRIBUTIONS.md`.
+- Final regression and integration testing.
+- GitHub collaboration and commit documentation.
+- Demo preparation and presentation materials.
+- Final repository structure and submission readiness.
+
+Never replace teammates' work with invented results. Use completed team artifacts when available. Otherwise, clearly identify missing evidence and prepare integration-ready materials.
+
+---
+
+# PHASE 1 — REPOSITORY INSPECTION
+
+Before modifying anything:
+
+1. Confirm the repository location.
+2. Inspect the directory structure.
+3. Inspect `git status` and current branch.
+4. Locate the Project 1 starter packet, instructions, and templates.
+5. Read the FIFO specification.
+6. Read existing HW4 and HW5 testbenches.
+7. Identify reusable components.
+8. Identify existing Project 1 work and uncommitted changes.
+9. Determine the correct location for Project 1 deliverables.
+10. Check available tools, Python environment, simulator, and build commands.
+
+Do not create a new standalone repository if the appropriate course repository already exists.
+
+Do not overwrite existing teammate work, protected files, DUT RTL, golden models, or course infrastructure.
+
+If project files already exist, extend them conservatively. If a specification detail is unavailable, mark it as an unresolved requirement rather than guessing.
+
+Provide a short inspection summary, then proceed with implementation.
+
+---
+
+# PHASE 2 — COMPLETE `vplan.md`
+
+Create a polished, technically detailed verification plan based on the actual FIFO specification.
+
+Include the following sections.
+
+## A. Verification objectives
+
+Explain:
+
+- What is being verified.
+- Expected FIFO behavior.
+- Verification approach.
+- Functional correctness criteria.
+- Coverage goals.
+- Mutation-quality goals.
+- Reproducibility requirements.
+
+## B. DUT features and requirements
+
+Identify and assign requirement IDs for applicable FIFO behaviors, including:
+
+- Reset operation and recovery.
+- Empty flag behavior.
+- Full flag behavior.
+- Almost-full threshold.
+- FIFO ordering.
+- Data integrity.
+- Write acceptance and rejection.
+- Read acceptance and rejection.
+- Overflow and underflow.
+- Simultaneous read/write.
+- Empty-boundary and full-boundary behavior.
+- Occupancy transitions.
+- Pointer wraparound.
+- Parameterized width and depth.
+- FWFT behavior, when enabled.
+- Undefined or illegal control combinations.
+
+Only classify behavior as required when supported by the specification.
+
+## C. Test matrix
+
+Create a traceability table containing:
+
+| Requirement ID | Feature | Test scenario | Expected behavior | Priority | Owner |
+|---|---|---|---|---|---|
+
+Every documented requirement must be traceable to one or more planned tests.
+
+## D. Functional coverage model
+
+Define the proposed coverpoints, bins, and crosses.
+
+Include, where applicable:
+
+- FIFO occupancy.
+- Read request.
+- Write request.
+- Simultaneous operations.
+- Full/empty status.
+- Almost-full transitions.
+- Burst lengths.
+- Pointer wrapping.
+- Reset during occupancy.
+- FIFO configurations.
+- Relevant boundary conditions.
+
+Identify illegal and ignored bins where required. Distinguish genuinely illegal requests from legal requests that the FIFO rejects, according to the specification.
+
+Explain which cross-coverage combinations are meaningful and why.
+
+Do not fabricate measured coverage results.
+
+Person 2 owns implementation and coverage closure, but this plan must provide enough detail for that work.
+
+## E. Risk assessment
+
+Rank verification risks by severity and likelihood.
+
+Emphasize boundary behavior, data corruption, incorrect flag timing, simultaneous requests, reset interactions, and parameter configurations where applicable.
+
+## F. Verification strategy
+
+Document:
+
+- Directed tests.
+- Constrained-random tests.
+- Reference-queue scoreboard.
+- Functional coverage.
+- Mutation testing.
+- Reproducibility.
+- Completion/sign-off criteria.
+
+## G. Configuration matrix
+
+Document the required `WIDTH`, `DEPTH`, and FWFT configurations using the provided specification.
+
+Avoid assuming a single hardcoded configuration.
+
+## H. Responsibilities
+
+Clearly distinguish Person 1, Person 2, Person 3, and shared deliverables.
+
+Ensure the final Markdown is well-structured, professional, and usable in the final report.
+
+---
+
+# PHASE 3 — IMPLEMENT FIFO DRIVER
+
+Create a reusable Cocotb FIFO driver in the proper project directory.
+
+Reuse relevant code from HW4 rather than duplicating or replacing the entire testbench.
+
+Requirements:
+
+1. Drive input signals with correct clock synchronization.
+2. Support reset.
+3. Support read and write requests.
+4. Support simultaneous operations where specified.
+5. Accept transactions from either directed tests or future constrained-random generators.
+6. Support the relevant FIFO parameter configurations.
+7. Keep driver responsibilities separate from scoreboard and coverage logic.
+8. Use deterministic scheduling.
+9. Avoid race conditions.
+10. Document the driver interface and timing.
+
+Ensure compatibility with the existing course simulator and Cocotb version.
+
+The driver must not determine expected FIFO outputs or duplicate the scoreboard.
+
+Define a clear API that Person 3 can use to submit generated transactions.
+
+---
+
+# PHASE 4 — IMPLEMENT FIFO MONITOR
+
+Create a reusable FIFO monitor consistent with the project's architecture.
+
+Requirements:
+
+1. Passively observe interface signals.
+2. Monitor read/write requests.
+3. Observe data inputs and outputs.
+4. Capture status signals.
+5. Capture reset behavior.
+6. Use consistent sampling timing.
+7. Produce structured transaction observations.
+8. Support future scoreboard and coverage integration.
+9. Handle applicable parameterized configurations.
+10. Avoid modifying DUT signals.
+
+Document what is sampled before and after a clock edge.
+
+Make the monitor independent of the driver's internal state.
+
+Provide an observation format that Person 2 can use without rewriting the monitor.
+
+The monitor must not implement the reference-queue scoreboard.
+
+---
+
+# PHASE 5 — DRIVER/MONITOR INTEGRATION
+
+Integrate the components into the existing testing framework.
+
+Use the established project directory layout and import conventions.
+
+Create minimal integration tests that exercise:
+
+- Reset.
+- Write transaction.
+- Read transaction.
+- Simultaneous read/write.
+- Empty behavior.
+- Full behavior.
+- Boundary transitions.
+- Reset recovery.
+- Applicable parameter behaviors.
+
+Tests should check that the driver and monitor interact correctly with the DUT and the existing verified model.
+
+Use existing scoreboard support where appropriate, but do not alter Person 2's assigned modules without necessity.
+
+Do not modify protected source files.
+
+Run the relevant tests and fix any failures caused by Person 1's implementation.
+
+If an integration issue requires teammate code changes, document the required interface adjustment instead of silently taking ownership.
+
+---
+
+# PHASE 6 — SHARED RESPONSIBILITY: `REPORT.pdf`
+
+Create a professional 4–6 page team report using available verification evidence.
+
+Use the actual project requirements and existing report template where available.
+
+Suggested structure:
+
+### Page 1 — Introduction and verification objectives
+- Project background.
+- FIFO functionality.
+- Verification goals.
+- Requirement-driven approach.
+- Key configuration assumptions.
+
+### Page 2 — Verification plan and architecture
+- Requirement traceability.
+- Layered environment.
+- Driver.
+- Monitor.
+- Scoreboard interface.
+- Architecture diagram if practical.
+
+### Page 3 — Constrained-random verification
+- Transaction generation.
+- Constraint strategy.
+- Legal transaction interpretation.
+- Burst and boundary scenarios.
+- Seeded regression.
+
+Use Person 3's actual work and evidence when available. Otherwise, label the section as pending team input.
+
+### Page 4 — Functional coverage
+- Coverage model.
+- Coverpoints and crosses.
+- Coverage metrics.
+- Convergence evidence.
+- Remaining holes.
+
+Use Person 2's actual measured results only.
+
+### Page 5 — Mutation testing and results
+- Released found/total.
+- Survivor analysis.
+- Limitations.
+- Regression results.
+
+Use current evidence. Do not invent survivors when none exist.
+
+### Page 6 — Conclusions and reproducibility
+- Verified accomplishments.
+- Verification limitations.
+- Reproduction commands.
+- Team contributions.
+- Lessons learned.
+
+Include appropriate technical tables and figures.
+
+**Important constraints:**
+
+- Use actual measured evidence only.
+- Never invent test results, coverage percentages, or mutation statistics.
+- If the report is missing team evidence, generate an explicitly labeled draft rather than falsely presenting it as complete.
+- Produce `REPORT.pdf` when the available environment supports PDF generation.
+- Retain an editable report source.
+- Review the generated PDF for layout quality and 4–6 page length.
+
+---
+
+# PHASE 7 — SHARED RESPONSIBILITY: `ai_log.md`
+
+Create or extend the project AI log.
+
+The assignment requires a Check the Machine analysis showing:
+
+1. AI prompt.
+2. Prediction before running AI-generated work.
+3. Actual measurements.
+4. Identified failures or inaccuracies.
+5. Corrections.
+6. Verification after correction.
+
+For Person 1, focus on the driver/monitor design and integration.
+
+Also document AI-assisted coverage-model or constraint drafting, as this is specifically required by the assignment.
+
+Before testing AI-generated work, record concrete predictions about likely issues, for example:
+
+- Incorrect FIFO boundary assumptions.
+- Clock sampling races.
+- An impossible coverage cross.
+- A missing configuration.
+- A generator that produces illegal transactions.
+
+After tests, record the actual observations and numerical evidence.
+
+If there are no actual results, leave the findings clearly marked pending. Do not turn a prediction into a claimed observation.
+
+Preserve teammate AI-log sections.
+
+---
+
+# PHASE 8 — SHARED RESPONSIBILITY: `CONTRIBUTIONS.md`
+
+Create or extend the team contributions document.
+
+Include:
+
+- Team member roles.
+- Person 1's completed work.
+- Person 2's assigned responsibilities.
+- Person 3's assigned responsibilities.
+- Shared integration tasks.
+- Verification review.
+- Final report responsibilities.
+- Demo responsibilities.
+
+Only mark tasks completed when supported by repository evidence.
+
+Do not fabricate teammate names, commits, or activity.
+
+Use Git history to identify real commits when useful.
+
+Make it easy for teammates to update their sections before submission.
+
+---
+
+# PHASE 9 — SHARED RESPONSIBILITY: DEMO PREPARATION
+
+Create a concise demo script and checklist.
+
+The script should explain:
+
+1. FIFO specification and requirements.
+2. Verification plan.
+3. Driver and monitor.
+4. Scoreboard integration.
+5. Constrained-random generation.
+6. Functional coverage.
+7. Mutation results.
+8. Reproducibility.
+9. Known limitations.
+
+Divide speaking responsibilities across three people.
+
+Generate the exact terminal commands and relevant file paths to demonstrate the system.
+
+Include a suggested sequence for showing actual evidence.
+
+Prepare a designated place for the real demo link, such as `DEMO.md`.
+
+Do not invent a video URL or claim a recording has been created.
+
+---
+
+# PHASE 10 — REPRODUCIBILITY AND VALIDATION
+
+Run the appropriate checks available in the actual repository.
+
+Verify:
+
+- Python syntax and imports.
+- Driver and monitor operation.
+- Existing HW4 regression, where applicable.
+- Existing HW5 regression, where applicable.
+- New Project 1 integration tests.
+- Relevant FIFO configurations.
+- Existing project build/test commands.
+- Deterministic seeded behavior where tested.
+- No unintended modifications to protected files.
+- Markdown deliverable completeness.
+- PDF creation and page count, if generated.
+
+Run mutation and coverage commands if the corresponding team implementations are already integrated and ready.
+
+Report exact commands and actual results.
+
+Do not weaken assertions or silently alter tests merely to obtain passing results.
+
+If a test cannot run, distinguish infrastructure blockers, missing team code, and actual verification failures.
+
+---
+
+# PHASE 11 — FINAL ORGANIZATION AND HANDOFF
+
+Organize deliverables in the structure required by the project starter instructions.
+
+Expected artifacts include:
+
+- `vplan.md`
+- Reusable driver and monitor under `tb/`
+- Integration tests
+- `REPORT.pdf`
+- Editable report source
+- `ai_log.md`
+- `CONTRIBUTIONS.md`
+- `DEMO.md`
+- Person 1 integration/handoff documentation
+
+Preserve existing teammates' files in `tb/`, `crv/`, coverage, and mutation analysis.
+
+Create a short handoff document explaining:
+
+### For Person 2
+- Monitor API.
+- Observed transaction structure.
+- Sampling timing.
+- Scoreboard connection.
+- Coverage collector connection.
+- Requirements and coverage model.
+
+### For Person 3
+- Driver API.
+- Expected transaction format.
+- Reset handling.
+- Configuration handling.
+- How to run generated transactions through the driver.
+
+### For the whole team
+- Exact regression commands.
+- Required dependencies.
+- Existing validated functionality.
+- Missing work.
+- Integration concerns.
+- Final report sections requiring team evidence.
+- Demo steps.
+
+Do not push to remote or overwrite teammates' changes without authorization. Work on a suitable feature branch if appropriate and preserve unrelated changes.
+
+---
+
+# PHASE 12 — FINAL RESPONSE FORMAT
+
+After implementation, return a detailed completion summary.
+
+Include:
+
+**1. Files created or modified**
+
+Provide exact paths.
+
+**2. Person 1 deliverables**
+
+State which responsibilities are complete, partially complete, or blocked.
+
+**3. Shared team deliverables**
+
+Explain the actual status of:
+
+- `REPORT.pdf`
+- `ai_log.md`
+- `CONTRIBUTIONS.md`
+- Demo script/link
+- Integration testing
+
+**4. Validation evidence**
+
+Provide:
+
+- Commands executed.
+- Pass/fail results.
+- Actual numerical metrics.
+- Relevant configuration details.
+- Any reproducibility seed.
+
+**5. Remaining teammate dependencies**
+
+Explicitly identify what Person 2 and Person 3 must complete before team submission.
+
+**6. Submission readiness**
+
+State whether the repository is fully ready, conditionally ready, or incomplete.
+
+Do not claim the assignment is complete until all required evidence and artifacts are present.
+
+## FINAL INSTRUCTION
+
+Complete the actual implementation, documentation, integration, and validation possible in this repository.
+
+Prioritize fully completing Person 1's deliverables, then produce the shared deliverables using genuine existing evidence.
+
+Be proactive about solving issues, but never fabricate missing technical results, teammate contributions, coverage closure, mutation survivors, or a demo recording.
+
+The final result should be a working, reproducible, well-documented contribution that my teammates can integrate directly into the Project 1 submission.

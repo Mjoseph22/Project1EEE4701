@@ -1,0 +1,978 @@
+{
+ "seed": 42,
+ "profile": "closure",
+ "width": 8,
+ "depth": 8,
+ "cycles": 2200,
+ "closed_at": 2000,
+ "closure": {
+  "start_cycle": 2002,
+  "end_cycle": 2122,
+  "cycles": 120,
+  "holes_before": {
+   "fifo.reset_occ": [
+    "4",
+    "6"
+   ],
+   "fifo.reset_cross": [
+    "(0, 'write')",
+    "(0, 'simul')",
+    "(1, 'read')",
+    "(1, 'simul')",
+    "(3, 'write')",
+    "(3, 'read')",
+    "(3, 'simul')",
+    "(4, 'idle')",
+    "(4, 'write')",
+    "(4, 'read')",
+    "(4, 'simul')",
+    "(5, 'idle')",
+    "(5, 'read')",
+    "(6, 'idle')",
+    "(6, 'write')",
+    "(6, 'read')",
+    "(6, 'simul')",
+    "(7, 'read')",
+    "(8, 'idle')",
+    "(8, 'read')",
+    "(8, 'simul')"
+   ]
+  },
+  "holes_after": {}
+ },
+ "total_observed_cycles": 2322,
+ "sb": {
+  "writes": 882,
+  "reads": 705,
+  "dropped_writes": 313,
+  "ignored_reads": 346,
+  "resets": 45
+ },
+ "checks": 2322,
+ "wall_s": 10.61475133895874,
+ "coverage": {
+  "hit": 162,
+  "total": 162,
+  "percent": 100.0,
+  "bins": {
+   "fifo.occ": {
+    "0": 513,
+    "1": 360,
+    "2": 222,
+    "3": 172,
+    "4": 146,
+    "5": 132,
+    "6": 121,
+    "7": 216,
+    "8": 395
+   },
+   "fifo.op": {
+    "idle": 413,
+    "write": 813,
+    "read": 669,
+    "simul": 382
+   },
+   "fifo.occ_op": {
+    "(0, 'idle')": 85,
+    "(0, 'write')": 82,
+    "(0, 'read')": 296,
+    "(0, 'simul')": 50,
+    "(1, 'idle')": 84,
+    "(1, 'write')": 94,
+    "(1, 'read')": 92,
+    "(1, 'simul')": 90,
+    "(2, 'idle')": 46,
+    "(2, 'write')": 77,
+    "(2, 'read')": 61,
+    "(2, 'simul')": 38,
+    "(3, 'idle')": 32,
+    "(3, 'write')": 61,
+    "(3, 'read')": 49,
+    "(3, 'simul')": 30,
+    "(4, 'idle')": 23,
+    "(4, 'write')": 58,
+    "(4, 'read')": 37,
+    "(4, 'simul')": 28,
+    "(5, 'idle')": 16,
+    "(5, 'write')": 47,
+    "(5, 'read')": 38,
+    "(5, 'simul')": 31,
+    "(6, 'idle')": 23,
+    "(6, 'write')": 43,
+    "(6, 'read')": 32,
+    "(6, 'simul')": 23,
+    "(7, 'idle')": 54,
+    "(7, 'write')": 87,
+    "(7, 'read')": 32,
+    "(7, 'simul')": 43,
+    "(8, 'idle')": 50,
+    "(8, 'write')": 264,
+    "(8, 'read')": 32,
+    "(8, 'simul')": 49
+   },
+   "fifo.acceptance": {
+    "(0, 'idle', 0, 0)": 85,
+    "(0, 'read', 0, 0)": 296,
+    "(0, 'write', 1, 0)": 82,
+    "(0, 'simul', 1, 0)": 50,
+    "(1, 'idle', 0, 0)": 84,
+    "(1, 'read', 0, 1)": 92,
+    "(1, 'write', 1, 0)": 94,
+    "(1, 'simul', 1, 1)": 90,
+    "(2, 'idle', 0, 0)": 46,
+    "(2, 'read', 0, 1)": 61,
+    "(2, 'write', 1, 0)": 77,
+    "(2, 'simul', 1, 1)": 38,
+    "(3, 'idle', 0, 0)": 32,
+    "(3, 'read', 0, 1)": 49,
+    "(3, 'write', 1, 0)": 61,
+    "(3, 'simul', 1, 1)": 30,
+    "(4, 'idle', 0, 0)": 23,
+    "(4, 'read', 0, 1)": 37,
+    "(4, 'write', 1, 0)": 58,
+    "(4, 'simul', 1, 1)": 28,
+    "(5, 'idle', 0, 0)": 16,
+    "(5, 'read', 0, 1)": 38,
+    "(5, 'write', 1, 0)": 47,
+    "(5, 'simul', 1, 1)": 31,
+    "(6, 'idle', 0, 0)": 23,
+    "(6, 'read', 0, 1)": 32,
+    "(6, 'write', 1, 0)": 43,
+    "(6, 'simul', 1, 1)": 23,
+    "(7, 'idle', 0, 0)": 54,
+    "(7, 'read', 0, 1)": 32,
+    "(7, 'write', 1, 0)": 87,
+    "(7, 'simul', 1, 1)": 43,
+    "(8, 'idle', 0, 0)": 50,
+    "(8, 'read', 0, 1)": 32,
+    "(8, 'write', 0, 0)": 264,
+    "(8, 'simul', 0, 1)": 49
+   },
+   "fifo.data": {
+    "zero": 92,
+    "ones": 81,
+    "alt01": 62,
+    "alt10": 69,
+    "other": 578
+   },
+   "fifo.data_op": {
+    "('zero', 'write')": 48,
+    "('zero', 'simul')": 44,
+    "('ones', 'write')": 46,
+    "('ones', 'simul')": 35,
+    "('alt01', 'write')": 29,
+    "('alt01', 'simul')": 33,
+    "('alt10', 'write')": 42,
+    "('alt10', 'simul')": 27,
+    "('other', 'write')": 384,
+    "('other', 'simul')": 194
+   },
+   "fifo.burst": {
+    "('write', '1')": 190,
+    "('write', '2-3')": 81,
+    "('write', '4+')": 53,
+    "('read', '1')": 174,
+    "('read', '2-3')": 70,
+    "('read', '4+')": 38
+   },
+   "fifo.wrap": {
+    "write": 91,
+    "read": 78
+   },
+   "fifo.lifecycle": {
+    "empty_to_full": 401,
+    "full_to_empty": 222,
+    "reset_recovery_write": 43
+   },
+   "fifo.reset_occ": {
+    "0": 6,
+    "1": 7,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 5,
+    "6": 4,
+    "7": 5,
+    "8": 6
+   },
+   "fifo.reset_op": {
+    "idle": 10,
+    "write": 15,
+    "read": 10,
+    "simul": 10
+   },
+   "fifo.reset_cross": {
+    "(0, 'idle')": 2,
+    "(0, 'write')": 1,
+    "(0, 'read')": 2,
+    "(0, 'simul')": 1,
+    "(1, 'idle')": 1,
+    "(1, 'write')": 4,
+    "(1, 'read')": 1,
+    "(1, 'simul')": 1,
+    "(2, 'idle')": 1,
+    "(2, 'write')": 1,
+    "(2, 'read')": 1,
+    "(2, 'simul')": 1,
+    "(3, 'idle')": 1,
+    "(3, 'write')": 1,
+    "(3, 'read')": 1,
+    "(3, 'simul')": 1,
+    "(4, 'idle')": 1,
+    "(4, 'write')": 1,
+    "(4, 'read')": 1,
+    "(4, 'simul')": 1,
+    "(5, 'idle')": 1,
+    "(5, 'write')": 1,
+    "(5, 'read')": 1,
+    "(5, 'simul')": 2,
+    "(6, 'idle')": 1,
+    "(6, 'write')": 1,
+    "(6, 'read')": 1,
+    "(6, 'simul')": 1,
+    "(7, 'idle')": 1,
+    "(7, 'write')": 2,
+    "(7, 'read')": 1,
+    "(7, 'simul')": 1,
+    "(8, 'idle')": 1,
+    "(8, 'write')": 3,
+    "(8, 'read')": 1,
+    "(8, 'simul')": 1
+   },
+   "fifo.security": {
+    "reset_write_suppressed": 25,
+    "empty_simul_prestate": 50
+   }
+  },
+  "holes": {},
+  "curve": [
+   {
+    "cycle": 52,
+    "hit": 89,
+    "total": 162,
+    "percent": 54.93827160493827
+   },
+   {
+    "cycle": 102,
+    "hit": 105,
+    "total": 162,
+    "percent": 64.81481481481481
+   },
+   {
+    "cycle": 152,
+    "hit": 109,
+    "total": 162,
+    "percent": 67.28395061728395
+   },
+   {
+    "cycle": 202,
+    "hit": 113,
+    "total": 162,
+    "percent": 69.75308641975309
+   },
+   {
+    "cycle": 252,
+    "hit": 119,
+    "total": 162,
+    "percent": 73.45679012345678
+   },
+   {
+    "cycle": 302,
+    "hit": 121,
+    "total": 162,
+    "percent": 74.69135802469135
+   },
+   {
+    "cycle": 352,
+    "hit": 121,
+    "total": 162,
+    "percent": 74.69135802469135
+   },
+   {
+    "cycle": 402,
+    "hit": 121,
+    "total": 162,
+    "percent": 74.69135802469135
+   },
+   {
+    "cycle": 452,
+    "hit": 123,
+    "total": 162,
+    "percent": 75.92592592592592
+   },
+   {
+    "cycle": 502,
+    "hit": 123,
+    "total": 162,
+    "percent": 75.92592592592592
+   },
+   {
+    "cycle": 552,
+    "hit": 128,
+    "total": 162,
+    "percent": 79.01234567901234
+   },
+   {
+    "cycle": 602,
+    "hit": 128,
+    "total": 162,
+    "percent": 79.01234567901234
+   },
+   {
+    "cycle": 652,
+    "hit": 130,
+    "total": 162,
+    "percent": 80.24691358024691
+   },
+   {
+    "cycle": 702,
+    "hit": 131,
+    "total": 162,
+    "percent": 80.8641975308642
+   },
+   {
+    "cycle": 752,
+    "hit": 132,
+    "total": 162,
+    "percent": 81.48148148148148
+   },
+   {
+    "cycle": 802,
+    "hit": 132,
+    "total": 162,
+    "percent": 81.48148148148148
+   },
+   {
+    "cycle": 852,
+    "hit": 132,
+    "total": 162,
+    "percent": 81.48148148148148
+   },
+   {
+    "cycle": 902,
+    "hit": 132,
+    "total": 162,
+    "percent": 81.48148148148148
+   },
+   {
+    "cycle": 952,
+    "hit": 134,
+    "total": 162,
+    "percent": 82.71604938271605
+   },
+   {
+    "cycle": 1002,
+    "hit": 134,
+    "total": 162,
+    "percent": 82.71604938271605
+   },
+   {
+    "cycle": 1052,
+    "hit": 134,
+    "total": 162,
+    "percent": 82.71604938271605
+   },
+   {
+    "cycle": 1102,
+    "hit": 134,
+    "total": 162,
+    "percent": 82.71604938271605
+   },
+   {
+    "cycle": 1152,
+    "hit": 134,
+    "total": 162,
+    "percent": 82.71604938271605
+   },
+   {
+    "cycle": 1202,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1252,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1302,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1352,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1402,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1452,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1502,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1552,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1602,
+    "hit": 135,
+    "total": 162,
+    "percent": 83.33333333333333
+   },
+   {
+    "cycle": 1652,
+    "hit": 136,
+    "total": 162,
+    "percent": 83.95061728395062
+   },
+   {
+    "cycle": 1702,
+    "hit": 136,
+    "total": 162,
+    "percent": 83.95061728395062
+   },
+   {
+    "cycle": 1752,
+    "hit": 136,
+    "total": 162,
+    "percent": 83.95061728395062
+   },
+   {
+    "cycle": 1802,
+    "hit": 137,
+    "total": 162,
+    "percent": 84.5679012345679
+   },
+   {
+    "cycle": 1852,
+    "hit": 137,
+    "total": 162,
+    "percent": 84.5679012345679
+   },
+   {
+    "cycle": 1902,
+    "hit": 139,
+    "total": 162,
+    "percent": 85.80246913580247
+   },
+   {
+    "cycle": 1952,
+    "hit": 139,
+    "total": 162,
+    "percent": 85.80246913580247
+   },
+   {
+    "cycle": 2002,
+    "hit": 139,
+    "total": 162,
+    "percent": 85.80246913580247
+   },
+   {
+    "cycle": 2010,
+    "hit": 140,
+    "total": 162,
+    "percent": 86.41975308641975
+   },
+   {
+    "cycle": 2011,
+    "hit": 141,
+    "total": 162,
+    "percent": 87.03703703703704
+   },
+   {
+    "cycle": 2013,
+    "hit": 142,
+    "total": 162,
+    "percent": 87.65432098765432
+   },
+   {
+    "cycle": 2015,
+    "hit": 143,
+    "total": 162,
+    "percent": 88.27160493827161
+   },
+   {
+    "cycle": 2019,
+    "hit": 144,
+    "total": 162,
+    "percent": 88.88888888888889
+   },
+   {
+    "cycle": 2023,
+    "hit": 145,
+    "total": 162,
+    "percent": 89.50617283950618
+   },
+   {
+    "cycle": 2027,
+    "hit": 146,
+    "total": 162,
+    "percent": 90.12345679012346
+   },
+   {
+    "cycle": 2032,
+    "hit": 148,
+    "total": 162,
+    "percent": 91.35802469135803
+   },
+   {
+    "cycle": 2037,
+    "hit": 149,
+    "total": 162,
+    "percent": 91.9753086419753
+   },
+   {
+    "cycle": 2042,
+    "hit": 150,
+    "total": 162,
+    "percent": 92.5925925925926
+   },
+   {
+    "cycle": 2047,
+    "hit": 151,
+    "total": 162,
+    "percent": 93.20987654320987
+   },
+   {
+    "cycle": 2053,
+    "hit": 152,
+    "total": 162,
+    "percent": 93.82716049382717
+   },
+   {
+    "cycle": 2059,
+    "hit": 153,
+    "total": 162,
+    "percent": 94.44444444444444
+   },
+   {
+    "cycle": 2066,
+    "hit": 155,
+    "total": 162,
+    "percent": 95.67901234567901
+   },
+   {
+    "cycle": 2073,
+    "hit": 156,
+    "total": 162,
+    "percent": 96.29629629629629
+   },
+   {
+    "cycle": 2080,
+    "hit": 157,
+    "total": 162,
+    "percent": 96.91358024691358
+   },
+   {
+    "cycle": 2087,
+    "hit": 158,
+    "total": 162,
+    "percent": 97.53086419753086
+   },
+   {
+    "cycle": 2095,
+    "hit": 159,
+    "total": 162,
+    "percent": 98.14814814814815
+   },
+   {
+    "cycle": 2104,
+    "hit": 160,
+    "total": 162,
+    "percent": 98.76543209876543
+   },
+   {
+    "cycle": 2113,
+    "hit": 161,
+    "total": 162,
+    "percent": 99.38271604938272
+   },
+   {
+    "cycle": 2122,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   },
+   {
+    "cycle": 2122,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   },
+   {
+    "cycle": 2122,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   },
+   {
+    "cycle": 2172,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   },
+   {
+    "cycle": 2222,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   },
+   {
+    "cycle": 2272,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   },
+   {
+    "cycle": 2322,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   },
+   {
+    "cycle": 2322,
+    "hit": 162,
+    "total": 162,
+    "percent": 100.0
+   }
+  ],
+  "first_hit": {
+   "fifo.reset_occ:0": 1,
+   "fifo.reset_op:idle": 1,
+   "fifo.reset_cross:(0, 'idle')": 1,
+   "fifo.occ:0": 3,
+   "fifo.op:idle": 3,
+   "fifo.occ_op:(0, 'idle')": 3,
+   "fifo.acceptance:(0, 'idle', 0, 0)": 3,
+   "fifo.op:write": 5,
+   "fifo.occ_op:(0, 'write')": 5,
+   "fifo.acceptance:(0, 'write', 1, 0)": 5,
+   "fifo.data:other": 5,
+   "fifo.data_op:('other', 'write')": 5,
+   "fifo.lifecycle:reset_recovery_write": 5,
+   "fifo.occ:1": 6,
+   "fifo.op:simul": 6,
+   "fifo.occ_op:(1, 'simul')": 6,
+   "fifo.acceptance:(1, 'simul', 1, 1)": 6,
+   "fifo.data:alt01": 6,
+   "fifo.data_op:('alt01', 'simul')": 6,
+   "fifo.burst:('write', '1')": 6,
+   "fifo.occ_op:(1, 'write')": 7,
+   "fifo.acceptance:(1, 'write', 1, 0)": 7,
+   "fifo.occ:2": 8,
+   "fifo.occ_op:(2, 'write')": 8,
+   "fifo.acceptance:(2, 'write', 1, 0)": 8,
+   "fifo.occ:3": 9,
+   "fifo.occ_op:(3, 'idle')": 9,
+   "fifo.acceptance:(3, 'idle', 0, 0)": 9,
+   "fifo.burst:('write', '2-3')": 9,
+   "fifo.occ_op:(3, 'write')": 10,
+   "fifo.acceptance:(3, 'write', 1, 0)": 10,
+   "fifo.occ:4": 11,
+   "fifo.occ_op:(4, 'write')": 11,
+   "fifo.acceptance:(4, 'write', 1, 0)": 11,
+   "fifo.occ:5": 12,
+   "fifo.occ_op:(5, 'write')": 12,
+   "fifo.acceptance:(5, 'write', 1, 0)": 12,
+   "fifo.occ:6": 13,
+   "fifo.occ_op:(6, 'simul')": 13,
+   "fifo.acceptance:(6, 'simul', 1, 1)": 13,
+   "fifo.data:ones": 13,
+   "fifo.data_op:('ones', 'simul')": 13,
+   "fifo.wrap:write": 13,
+   "fifo.occ_op:(6, 'write')": 14,
+   "fifo.acceptance:(6, 'write', 1, 0)": 14,
+   "fifo.data:alt10": 14,
+   "fifo.data_op:('alt10', 'write')": 14,
+   "fifo.occ:7": 15,
+   "fifo.occ_op:(7, 'write')": 15,
+   "fifo.acceptance:(7, 'write', 1, 0)": 15,
+   "fifo.lifecycle:empty_to_full": 15,
+   "fifo.occ:8": 16,
+   "fifo.occ_op:(8, 'write')": 16,
+   "fifo.acceptance:(8, 'write', 0, 0)": 16,
+   "fifo.occ_op:(8, 'idle')": 17,
+   "fifo.acceptance:(8, 'idle', 0, 0)": 17,
+   "fifo.occ_op:(8, 'simul')": 19,
+   "fifo.acceptance:(8, 'simul', 0, 1)": 19,
+   "fifo.data_op:('ones', 'write')": 24,
+   "fifo.occ_op:(7, 'simul')": 30,
+   "fifo.acceptance:(7, 'simul', 1, 1)": 30,
+   "fifo.data_op:('other', 'simul')": 30,
+   "fifo.op:read": 31,
+   "fifo.occ_op:(7, 'read')": 31,
+   "fifo.acceptance:(7, 'read', 0, 1)": 31,
+   "fifo.wrap:read": 31,
+   "fifo.occ_op:(6, 'read')": 32,
+   "fifo.acceptance:(6, 'read', 0, 1)": 32,
+   "fifo.occ_op:(5, 'read')": 33,
+   "fifo.acceptance:(5, 'read', 0, 1)": 33,
+   "fifo.occ_op:(4, 'read')": 34,
+   "fifo.acceptance:(4, 'read', 0, 1)": 34,
+   "fifo.occ_op:(3, 'read')": 35,
+   "fifo.acceptance:(3, 'read', 0, 1)": 35,
+   "fifo.occ_op:(2, 'read')": 36,
+   "fifo.acceptance:(2, 'read', 0, 1)": 36,
+   "fifo.occ_op:(1, 'read')": 37,
+   "fifo.acceptance:(1, 'read', 0, 1)": 37,
+   "fifo.lifecycle:full_to_empty": 37,
+   "fifo.occ_op:(0, 'read')": 38,
+   "fifo.acceptance:(0, 'read', 0, 0)": 38,
+   "fifo.occ_op:(0, 'simul')": 41,
+   "fifo.acceptance:(0, 'simul', 1, 0)": 41,
+   "fifo.burst:('read', '4+')": 41,
+   "fifo.security:empty_simul_prestate": 41,
+   "fifo.burst:('read', '2-3')": 45,
+   "fifo.data:zero": 48,
+   "fifo.data_op:('zero', 'simul')": 48,
+   "fifo.burst:('read', '1')": 51,
+   "fifo.data_op:('alt10', 'simul')": 61,
+   "fifo.occ_op:(1, 'idle')": 62,
+   "fifo.acceptance:(1, 'idle', 0, 0)": 62,
+   "fifo.data_op:('alt01', 'write')": 68,
+   "fifo.occ_op:(5, 'simul')": 70,
+   "fifo.acceptance:(5, 'simul', 1, 1)": 70,
+   "fifo.burst:('write', '4+')": 70,
+   "fifo.data_op:('zero', 'write')": 73,
+   "fifo.reset_occ:7": 74,
+   "fifo.reset_op:write": 74,
+   "fifo.reset_cross:(7, 'write')": 74,
+   "fifo.security:reset_write_suppressed": 74,
+   "fifo.occ_op:(2, 'simul')": 80,
+   "fifo.acceptance:(2, 'simul', 1, 1)": 80,
+   "fifo.occ_op:(8, 'read')": 96,
+   "fifo.acceptance:(8, 'read', 0, 1)": 96,
+   "fifo.occ_op:(2, 'idle')": 127,
+   "fifo.acceptance:(2, 'idle', 0, 0)": 127,
+   "fifo.reset_op:read": 141,
+   "fifo.reset_cross:(0, 'read')": 141,
+   "fifo.occ_op:(4, 'simul')": 174,
+   "fifo.acceptance:(4, 'simul', 1, 1)": 174,
+   "fifo.occ_op:(5, 'idle')": 176,
+   "fifo.acceptance:(5, 'idle', 0, 0)": 176,
+   "fifo.occ_op:(4, 'idle')": 213,
+   "fifo.acceptance:(4, 'idle', 0, 0)": 213,
+   "fifo.reset_occ:2": 219,
+   "fifo.reset_cross:(2, 'idle')": 219,
+   "fifo.occ_op:(7, 'idle')": 241,
+   "fifo.acceptance:(7, 'idle', 0, 0)": 241,
+   "fifo.occ_op:(3, 'simul')": 277,
+   "fifo.acceptance:(3, 'simul', 1, 1)": 277,
+   "fifo.occ_op:(6, 'idle')": 417,
+   "fifo.acceptance:(6, 'idle', 0, 0)": 417,
+   "fifo.reset_occ:8": 512,
+   "fifo.reset_cross:(8, 'write')": 512,
+   "fifo.reset_cross:(7, 'idle')": 533,
+   "fifo.reset_occ:1": 544,
+   "fifo.reset_cross:(1, 'idle')": 544,
+   "fifo.reset_op:simul": 612,
+   "fifo.reset_cross:(2, 'simul')": 612,
+   "fifo.reset_cross:(7, 'simul')": 701,
+   "fifo.reset_cross:(2, 'write')": 710,
+   "fifo.reset_occ:5": 921,
+   "fifo.reset_cross:(5, 'write')": 921,
+   "fifo.reset_cross:(1, 'write')": 1200,
+   "fifo.reset_cross:(2, 'read')": 1629,
+   "fifo.reset_cross:(5, 'simul')": 1801,
+   "fifo.reset_occ:3": 1871,
+   "fifo.reset_cross:(3, 'idle')": 1871,
+   "fifo.reset_cross:(0, 'write')": 2010,
+   "fifo.reset_cross:(0, 'simul')": 2011,
+   "fifo.reset_cross:(1, 'read')": 2013,
+   "fifo.reset_cross:(1, 'simul')": 2015,
+   "fifo.reset_cross:(3, 'write')": 2019,
+   "fifo.reset_cross:(3, 'read')": 2023,
+   "fifo.reset_cross:(3, 'simul')": 2027,
+   "fifo.reset_occ:4": 2032,
+   "fifo.reset_cross:(4, 'idle')": 2032,
+   "fifo.reset_cross:(4, 'write')": 2037,
+   "fifo.reset_cross:(4, 'read')": 2042,
+   "fifo.reset_cross:(4, 'simul')": 2047,
+   "fifo.reset_cross:(5, 'idle')": 2053,
+   "fifo.reset_cross:(5, 'read')": 2059,
+   "fifo.reset_occ:6": 2066,
+   "fifo.reset_cross:(6, 'idle')": 2066,
+   "fifo.reset_cross:(6, 'write')": 2073,
+   "fifo.reset_cross:(6, 'read')": 2080,
+   "fifo.reset_cross:(6, 'simul')": 2087,
+   "fifo.reset_cross:(7, 'read')": 2095,
+   "fifo.reset_cross:(8, 'idle')": 2104,
+   "fifo.reset_cross:(8, 'read')": 2113,
+   "fifo.reset_cross:(8, 'simul')": 2122
+  },
+  "boundary_requests": {
+   "full_write_requested": 313,
+   "empty_read_requested": 346
+  },
+  "burst_lengths": {
+   "write": {
+    "1": 190,
+    "2": 59,
+    "3": 22,
+    "4": 15,
+    "10": 7,
+    "28": 1,
+    "26": 1,
+    "9": 1,
+    "6": 9,
+    "19": 1,
+    "25": 1,
+    "27": 1,
+    "11": 1,
+    "5": 7,
+    "7": 2,
+    "12": 2,
+    "13": 1,
+    "8": 3
+   },
+   "read": {
+    "10": 4,
+    "3": 22,
+    "2": 48,
+    "1": 174,
+    "4": 15,
+    "24": 1,
+    "7": 2,
+    "15": 1,
+    "16": 1,
+    "9": 3,
+    "5": 4,
+    "26": 1,
+    "29": 1,
+    "25": 1,
+    "6": 1,
+    "11": 1,
+    "8": 1,
+    "12": 1
+   }
+  }
+ },
+ "stimulus": {
+  "cycles": 2178,
+  "ops": {
+   "idle": 413,
+   "write": 721,
+   "simul": 382,
+   "read": 662
+  },
+  "occupancy": [
+   494,
+   342,
+   204,
+   157,
+   135,
+   123,
+   116,
+   212,
+   395
+  ],
+  "data": {
+   "other": 691,
+   "alt01": 76,
+   "ones": 118,
+   "alt10": 90,
+   "zero": 128
+  },
+  "resets": {
+   "partial": 17,
+   "empty": 2,
+   "full": 3
+  },
+  "write_runs": {
+   "1": 188,
+   "2-3": 78,
+   "4+": 39
+  },
+  "read_runs": {
+   "4+": 37,
+   "2-3": 70,
+   "1": 174
+  },
+  "modes": {
+   "MIXED": {
+    "cycles": 261,
+    "share_pct": 11.983471074380166,
+    "p_wr_meas": 70.88122605363985,
+    "p_wr_want": 70,
+    "p_rd_meas": 71.64750957854406,
+    "p_rd_want": 70
+   },
+   "FILL": {
+    "cycles": 331,
+    "share_pct": 15.19742883379247,
+    "p_wr_meas": 84.89425981873111,
+    "p_wr_want": 85,
+    "p_rd_meas": 18.12688821752266,
+    "p_rd_want": 15
+   },
+   "BURST_RD": {
+    "cycles": 184,
+    "share_pct": 8.44811753902663,
+    "p_wr_meas": 0.0,
+    "p_wr_want": 0,
+    "p_rd_meas": 100.0,
+    "p_rd_want": 100
+   },
+   "DRAIN": {
+    "cycles": 271,
+    "share_pct": 12.442607897153351,
+    "p_wr_meas": 16.236162361623617,
+    "p_wr_want": 15,
+    "p_rd_meas": 86.71586715867159,
+    "p_rd_want": 85
+   },
+   "IDLE": {
+    "cycles": 259,
+    "share_pct": 11.891643709825528,
+    "p_wr_meas": 18.91891891891892,
+    "p_wr_want": 15,
+    "p_rd_meas": 18.91891891891892,
+    "p_rd_want": 15
+   },
+   "HOLD_FULL": {
+    "cycles": 221,
+    "share_pct": 10.14692378328742,
+    "p_wr_meas": 61.085972850678736,
+    "p_wr_want": 65,
+    "p_rd_meas": 36.199095022624434,
+    "p_rd_want": 40
+   },
+   "HOLD_EMPTY": {
+    "cycles": 403,
+    "share_pct": 18.503213957759414,
+    "p_wr_meas": 39.950372208436725,
+    "p_wr_want": 40,
+    "p_rd_meas": 61.78660049627791,
+    "p_rd_want": 65
+   },
+   "BURST_WR": {
+    "cycles": 248,
+    "share_pct": 11.386593204775023,
+    "p_wr_meas": 100.0,
+    "p_wr_want": 100,
+    "p_rd_meas": 0.0,
+    "p_rd_want": 0
+   }
+  }
+ },
+ "stimulus_sha256": "8c4bd4f65ad0675a0e104c5ab17bb4ae21057b78af674b887dafd6229e4e1779"
+}

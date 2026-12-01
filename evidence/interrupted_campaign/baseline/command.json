@@ -1,0 +1,27 @@
+{
+  "tag": "baseline",
+  "command": [
+    "make",
+    "-C",
+    "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+    "SIM=icarus",
+    "FIFO_WIDTH=8",
+    "FIFO_DEPTH=8",
+    "SIM_BUILD=/tmp/p1_build_xtgbpide",
+    "COCOTB_RESULTS_FILE=../evidence/baseline/results.xml"
+  ],
+  "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+  "environment": {
+    "SEED": "1",
+    "CRV_PROFILE": "baseline",
+    "MAX_CYCLES": "2000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "0",
+    "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/baseline"
+  },
+  "started_utc": "2026-12-01T00:38:02.981504+00:00",
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 0,
+  "passed": true
+}

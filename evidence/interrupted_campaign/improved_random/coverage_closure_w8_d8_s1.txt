@@ -1,0 +1,24 @@
+
+  seed=1 profile=closure cycles=2000 closed_at=None scoreboard_checks=2002 stats={'writes': 656, 'reads': 579, 'dropped_writes': 290, 'ignored_reads': 444, 'resets': 25} wall=11.2s
+
+Coverage (141, 159); holes: {'fifo.reset_occ': ['7'], 'fifo.reset_cross': ["(0, 'simul')", "(1, 'idle')", "(1, 'write')", "(2, 'write')", "(3, 'read')", "(4, 'idle')", "(4, 'write')", "(4, 'simul')", "(5, 'idle')", "(5, 'read')", "(6, 'simul')", "(7, 'idle')", "(7, 'write')", "(7, 'read')", "(7, 'simul')", "(8, 'idle')", "(8, 'read')"]}
+
+  convergence:
+[{'cycle': 50, 'hit': 64, 'total': 159, 'percent': 40.25157232704402}, {'cycle': 100, 'hit': 65, 'total': 159, 'percent': 40.880503144654085}, {'cycle': 150, 'hit': 98, 'total': 159, 'percent': 61.63522012578616}, {'cycle': 200, 'hit': 106, 'total': 159, 'percent': 66.66666666666667}, {'cycle': 250, 'hit': 110, 'total': 159, 'percent': 69.18238993710692}, {'cycle': 300, 'hit': 112, 'total': 159, 'percent': 70.44025157232704}, {'cycle': 350, 'hit': 118, 'total': 159, 'percent': 74.21383647798743}, {'cycle': 400, 'hit': 118, 'total': 159, 'percent': 74.21383647798743}, {'cycle': 450, 'hit': 118, 'total': 159, 'percent': 74.21383647798743}, {'cycle': 500, 'hit': 120, 'total': 159, 'percent': 75.47169811320755}, {'cycle': 550, 'hit': 122, 'total': 159, 'percent': 76.72955974842768}, {'cycle': 600, 'hit': 124, 'total': 159, 'percent': 77.9874213836478}, {'cycle': 650, 'hit': 125, 'total': 159, 'percent': 78.61635220125787}, {'cycle': 700, 'hit': 125, 'total': 159, 'percent': 78.61635220125787}, {'cycle': 750, 'hit': 127, 'total': 159, 'percent': 79.87421383647799}, {'cycle': 800, 'hit': 131, 'total': 159, 'percent': 82.38993710691824}, {'cycle': 850, 'hit': 131, 'total': 159, 'percent': 82.38993710691824}, {'cycle': 900, 'hit': 132, 'total': 159, 'percent': 83.01886792452831}, {'cycle': 950, 'hit': 132, 'total': 159, 'percent': 83.01886792452831}, {'cycle': 1000, 'hit': 132, 'total': 159, 'percent': 83.01886792452831}, {'cycle': 1050, 'hit': 132, 'total': 159, 'percent': 83.01886792452831}, {'cycle': 1100, 'hit': 134, 'total': 159, 'percent': 84.27672955974843}, {'cycle': 1150, 'hit': 134, 'total': 159, 'percent': 84.27672955974843}, {'cycle': 1200, 'hit': 134, 'total': 159, 'percent': 84.27672955974843}, {'cycle': 1250, 'hit': 136, 'total': 159, 'percent': 85.53459119496856}, {'cycle': 1300, 'hit': 136, 'total': 159, 'percent': 85.53459119496856}, {'cycle': 1350, 'hit': 136, 'total': 159, 'percent': 85.53459119496856}, {'cycle': 1400, 'hit': 137, 'total': 159, 'percent': 86.16352201257861}, {'cycle': 1450, 'hit': 137, 'total': 159, 'percent': 86.16352201257861}, {'cycle': 1500, 'hit': 137, 'total': 159, 'percent': 86.16352201257861}, {'cycle': 1550, 'hit': 137, 'total': 159, 'percent': 86.16352201257861}, {'cycle': 1600, 'hit': 137, 'total': 159, 'percent': 86.16352201257861}, {'cycle': 1650, 'hit': 137, 'total': 159, 'percent': 86.16352201257861}, {'cycle': 1700, 'hit': 137, 'total': 159, 'percent': 86.16352201257861}, {'cycle': 1750, 'hit': 138, 'total': 159, 'percent': 86.79245283018868}, {'cycle': 1800, 'hit': 138, 'total': 159, 'percent': 86.79245283018868}, {'cycle': 1850, 'hit': 139, 'total': 159, 'percent': 87.42138364779875}, {'cycle': 1900, 'hit': 140, 'total': 159, 'percent': 88.0503144654088}, {'cycle': 1950, 'hit': 140, 'total': 159, 'percent': 88.0503144654088}, {'cycle': 2000, 'hit': 141, 'total': 159, 'percent': 88.67924528301887}, {'cycle': 2000, 'hit': 141, 'total': 159, 'percent': 88.67924528301887}]
+  last bins to close: [("fifo.reset_cross:(6, 'idle')", 878), ('fifo.reset_occ:8', 1053), ("fifo.reset_cross:(8, 'write')", 1053), ("fifo.reset_cross:(6, 'read')", 1220), ("fifo.reset_cross:(2, 'idle')", 1247), ("fifo.reset_cross:(8, 'simul')", 1359), ("fifo.reset_cross:(2, 'read')", 1738), ("fifo.reset_cross:(3, 'simul')", 1843), ("fifo.reset_cross:(3, 'idle')", 1888), ("fifo.reset_cross:(5, 'write')", 1981)]
+
+  induced distribution over 1977 transaction cycles:
+  op mix: idle=16.5%  write=31.7%  read=35.6%  simul=16.1%
+  occupancy histogram 0..DEPTH: [571, 314, 154, 121, 112, 117, 124, 129, 335]
+  data classes (writes): {'other': 597, 'ones': 112, 'alt10': 74, 'zero': 99, 'alt01': 64}
+  write runs: {'1': 126, '2-3': 67, '4+': 34}   read runs: {'2-3': 60, '4+': 45, '1': 143}
+  resets by occupancy: {'partial': 15, 'empty': 5, 'full': 3}
+  mode         share   P(wr) meas/want   P(rd) meas/want
+  DRAIN        15.0%    13.2 / 15          87.2 / 85 
+  MIXED        14.6%    67.4 / 70          69.4 / 70 
+  BURST_RD     13.5%     0.0 / 0          100.0 / 100
+  BURST_WR     13.5%   100.0 / 100          0.0 / 0  
+  FILL         11.9%    88.6 / 85          15.3 / 15 
+  IDLE         11.3%    12.1 / 15          17.9 / 15 
+  HOLD_FULL    10.3%    68.1 / 65          48.0 / 40 
+  HOLD_EMPTY   10.0%    36.4 / 40          63.1 / 65 

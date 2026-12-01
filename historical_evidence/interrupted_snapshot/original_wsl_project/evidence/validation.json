@@ -1,0 +1,186 @@
+[
+  {
+    "name": "icarus-8-8",
+    "command": [
+      "make",
+      "SIM=icarus",
+      "WIDTH=8",
+      "DEPTH=8",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/icarus-8-8",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/icarus-8-8.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "icarus-1-2",
+    "command": [
+      "make",
+      "SIM=icarus",
+      "WIDTH=1",
+      "DEPTH=2",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/icarus-1-2",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/icarus-1-2.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "icarus-16-3",
+    "command": [
+      "make",
+      "SIM=icarus",
+      "WIDTH=16",
+      "DEPTH=3",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/icarus-16-3",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/icarus-16-3.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "icarus-9-16",
+    "command": [
+      "make",
+      "SIM=icarus",
+      "WIDTH=9",
+      "DEPTH=16",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/icarus-9-16",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/icarus-9-16.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "verilator-8-8",
+    "command": [
+      "make",
+      "SIM=verilator",
+      "WIDTH=8",
+      "DEPTH=8",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/verilator-8-8",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/verilator-8-8.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "verilator-1-2",
+    "command": [
+      "make",
+      "SIM=verilator",
+      "WIDTH=1",
+      "DEPTH=2",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/verilator-1-2",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/verilator-1-2.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "verilator-16-3",
+    "command": [
+      "make",
+      "SIM=verilator",
+      "WIDTH=16",
+      "DEPTH=3",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/verilator-16-3",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/verilator-16-3.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "verilator-9-16",
+    "command": [
+      "make",
+      "SIM=verilator",
+      "WIDTH=9",
+      "DEPTH=16",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/verilator-9-16",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/verilator-9-16.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "fifo-0",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/craft-vv-student/code/tb/fifo",
+      "SIM=icarus",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/fifo-0",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/fifo-0.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "fifo_crv-0",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/craft-vv-student/code/tb/fifo_crv",
+      "SIM=icarus",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/fifo_crv-0",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/fifo_crv-0.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "fifo_crv-1",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/craft-vv-student/code/tb/fifo_crv",
+      "SIM=icarus",
+      "SIM_BUILD=/home/natalia/.vvtemp/project1/fifo_crv-1",
+      "COCOTB_RESULTS_FILE=/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/fifo_crv-1.xml"
+    ],
+    "returncode": 0,
+    "tests": 1,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "name": "mutation",
+    "command": [
+      "python",
+      "-m",
+      "craft_mutate.mutate",
+      "--tb",
+      "/home/natalia/craft-vv-student/code/tb/fifo_project1",
+      "--pool",
+      "/home/natalia/craft-vv-student/code/tb/fifo/mutants_released.yaml",
+      "--sim",
+      "icarus",
+      "--json",
+      "/home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/mutation.json",
+      "--gate"
+    ],
+    "returncode": 0,
+    "passed": true
+  }
+]

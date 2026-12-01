@@ -1,0 +1,107 @@
+PAGE 1
+EEE 4701 / EEE 5703 Student Edition
+PROJECT 1 · TEAM ASSIGNMENT
+Constrained-Random Verification of a Synchronous FIFO
+Opens Week 4 · deadline on Webcourses · teams of 2–3 · 15% of the course grade
+CONTEXTUALIZE REFRAME ASSEMBLE FORTIFY TRANSFER
+Part Seam after Part II (Simulation)
+Reading Ch. 4–10 as needed
+Focus DUT SYNCHRONOUS FIFO (provided RTL + spec)
+Tools cocotb, pyvsc, cocotb-coverage, gtkwave
+Due M-final: Sun 23:59
+♂list-ol Do this
+1. Form your team of 2–3 and start one team repo.Everyone commits, and CONTRIBUTIONS.md
+records who did what.
+2. Read the FIFO spec, then write vplan.md. List features, the coverage model, the test matrix, and
+risks. Trace every test to a requirement.
+3. Build the layered environment. Extend your HW4 structure into a clean driver, a monitor, and a
+reference-queue scoreboard.
+4. Add pyvsc constrained-random stimulus, then close your coverage model.Keep every transac-
+tion legal. Write the convergence argument as you go.
+5. Run the released mutant pool and analyze at least two survivorsin FINDINGS.md. Say what
+would catch each one.
+6. Turn in the team repo by Sunday 23:59. It holds REPORT.pdf, the demo link, ai_log.md, and
+CONTRIBUTIONS.md.
+Goal
+Take the FIFO testbench you started in HW4. Turn it into a full verification effort, backed by evidence. You
+need a plan and a layered constrained-random environment. You need to close a functional-coverage model.
+And you need an honest mutation-quality report. This is the first time you own one design end to end. You
+do it as a team, and you defend it with numbers.
+🔑 Key Insight
+A finished verification effort is not "my tests pass." It is your plan. It is the coverage you closed. It is
+your found/total against a mutant pool. And it is an honest account of what your suite still cannot
+catch. Project 1 grades that whole argument.
+The DUT
+You get a synchronous FIFO as clean RTL plus a written spec. It is parameterized: you set WIDTH and DEPTH,
+and first-word-fall-through mode is optional. The spec defines the handshake. It says whatfull, empty,
+and almost_full mean, and what happens on overflow and on underflow. It also states the ordering
+guarantee. Your job is to verify the RTL against that spec. Do not read the RTL and assume it is the spec.
+Verification and Validation of Digital Systems CC BY-SA 4.0· MIT · fall2026 · rev 8b9d934 · 2026-08-31 1
+
+PAGE 2
+EEE 4701 / EEE 5703 Student Edition
+Tasks
+1. Verification plan. Write a short vplan. It lists the features, a test matrix, and a note on risk and priority.
+It also holds the functional-coverage model: the coverpoints, the bins, and the crosses that matter. Trace
+each planned test to a spec requirement.
+2. Layered environment. Build a cocotb testbench with a clean split: a driver, a monitor, and a scoreboard.
+Make the scoreboard a reference queue. Reuse and extend your HW4 structure.
+3. Constrained-random stimulus. Write a pyvsc transaction class. Its constraints must keep every
+transaction legal. They must also stress the corners: near-full and near-empty occupancy, bursty reads
+and writes, and a read and a write at once. Then write down the distribution your constraints induce.
+4. Coverage closure. Reach the coverage target. Then write the convergence argument: which holes
+appeared, and how you closed each one. Closing a hole by tuning a constraint is preferred. If you use a
+directed test instead, justify it.
+5. Mutation-quality report. At grading we run your suite against the hidden mutant pool. Report your
+released found/total. Then take at least two survivors. For each one, say why your suite missed it
+and what would catch it.
+6. Team report and demo. Write a 4–6 page report. Record a short demo that walks through the environ-
+ment and the evidence.
+/clipboard-check Deliverables
+A team repo that holds:
+/angle-righ◎ vplan.md, the verification plan.
+/angle-righ◎ tb/, with the driver, the monitor, and the scoreboard.
+/angle-righ◎ crv/, with the transactions, the constraints, and a seeded regression.
+/angle-righ◎ The coverage model and its report.
+/angle-righ◎ FINDINGS.md, with found/total and the survivor analysis.
+/angle-righ◎ REPORT.pdf, a demo link, and CONTRIBUTIONS.md (who did what).
+All checks green locally.
+🔗 Fill-in-the-blank starters for the .md deliverables above are in templates/ in the student packet, and on Webcourses
+under Deliverable Templates. New to Markdown, or want it rendered rather than raw? See templates/MARKDOWN.md.
+How it is graded
+/balance-scale Grading Contract
+Mutation quality — found/total on the hidden pool (90% = full) 35%
+Coverage — target reached + model quality (crosses, illegal/ignore bins) + convergence argument 25%
+Environment — clean layering, reuse, reference-queue scoreboard correctness 15%
+Report — clarity, honesty of the survivor analysis, traceability to the vplan 15%
+Reproducibility — seeded regressions reproduce; the seed and command line are the source of truth 10%
+♂robot Check the Machine
+Required, and part of the report.Use AI to draft your coverage model or a block of constraints. Before
+you run it, predict where it will be wrong. Will it miss a cross? Will it generate an illegal transaction?
+After you run it, measure. Did it shape the distribution it claimed? Did it close the holes it claimed? Put
+the prompt, your prediction, the evidence, and every fix you made in ai_log.md. You are graded on
+the verification, not on what the AI wrote.
+Verification and Validation of Digital Systems CC BY-SA 4.0· MIT · fall2026 · rev 8b9d934 · 2026-08-31 2
+
+PAGE 3
+EEE 4701 / EEE 5703 Student Edition
+/graduati⌢n-cap Graduate Extension
+Required for EEE 5703 teams. Optional bonus for EEE 4701. Analyze the stimulus distribution with
+numbers. Plot the occupancy histogram your constraints induce, then compare it to uniform. Next,
+derive a constraint that reaches a named corner with probability greater thanp within N draws. One
+such corner isfull with a read at the same time. Last, report how coverage closure andfound/total
+correlate across your regression. Does closing holes really find more mutants?
+🔒 Security & Trust Thread
+Add one coverpoint, or one assertion, for a control combination that is illegal or undefined. Two exam-
+ples: a write asserted during a reset, or a read and a write racing at the empty boundary. Undefined
+behavior is where plain bugs hide. It is where security bugs hide too. A good suite goes there on
+purpose.
+/brain How You Learn
+Split the work by layer, not by who owns which file. One teammate leads the driver and the monitor.
+One leads the scoreboard and the coverage. One leads the constraints. Then rotate a review. You will
+each touch the whole flow, and that is the point.
+/char◎-bar Industry Alignment
+This is a block-level DV sign-off in miniature. You deliver a vplan, a constrained-random environment,
+coverage closure, and a quality metric. A small team does it against a spec they did not write. Put it on
+your résumé.
+Verification and Validation of Digital Systems CC BY-SA 4.0· MIT · fall2026 · rev 8b9d934 · 2026-08-31 3

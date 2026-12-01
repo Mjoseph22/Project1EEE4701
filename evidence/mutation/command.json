@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "craft_mutate.mutate",
+    "--tb",
+    "/home/natalia/Project1EEE4701/tb",
+    "--dut",
+    "/home/natalia/craft-vv-student/code/dut/fifo.sv",
+    "--pool",
+    "/home/natalia/craft-vv-student/code/tb/fifo/mutants_released.yaml",
+    "--sim",
+    "icarus",
+    "--timeout",
+    "180",
+    "--json",
+    "/home/natalia/Project1EEE4701/evidence/mutation/released.json",
+    "--gate"
+  ],
+  "exit_code": 0,
+  "environment": {
+    "SEED": "1",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/mutation/official_baseline"
+  }
+}

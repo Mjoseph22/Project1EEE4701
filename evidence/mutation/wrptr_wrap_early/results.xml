@@ -1,0 +1,21 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796086257" />
+    <testcase name="test_reset_values" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="54" time="0.001710653305053711" sim_time_ns="40.001" ratio_time="23383.464014494773" />
+    <testcase name="test_overflow_underflow" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="66" time="0.013590812683105469" sim_time_ns="120.001" ratio_time="8829.567649708793">
+      <failure message="Test failed with RANDOM_SEED=1796086257" />
+    </testcase>
+    <testcase name="test_simultaneous_boundaries" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="84" time="0.0021195411682128906" sim_time_ns="140.00099999999998" ratio_time="66052.50329628795">
+      <failure message="Test failed with RANDOM_SEED=1796086257" />
+    </testcase>
+    <testcase name="test_wrap_all_offsets" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="108" time="0.0025091171264648438" sim_time_ns="180.00100000000003" ratio_time="71738.7793903459">
+      <failure message="Test failed with RANDOM_SEED=1796086257" />
+    </testcase>
+    <testcase name="test_reset_mid_traffic" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="125" time="0.0025124549865722656" sim_time_ns="180.00099999999998" ratio_time="71643.47260428923">
+      <failure message="Test failed with RANDOM_SEED=1796086257" />
+    </testcase>
+    <testcase name="test_crv" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="227" time="0.2300269603729248" sim_time_ns="450.0010000000001" ratio_time="1956.2967717803535">
+      <failure message="Test failed with RANDOM_SEED=1796086257" />
+    </testcase>
+  </testsuite>
+</testsuites>

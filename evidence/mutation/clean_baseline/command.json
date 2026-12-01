@@ -1,0 +1,27 @@
+{
+  "tag": "mutation/clean_baseline",
+  "command": [
+    "make",
+    "-C",
+    "/home/natalia/Project1EEE4701/tb",
+    "SIM=icarus",
+    "FIFO_WIDTH=8",
+    "FIFO_DEPTH=8",
+    "SIM_BUILD=/tmp/p1_build_sp99vub3",
+    "COCOTB_RESULTS_FILE=../evidence/mutation/clean_baseline/results.xml"
+  ],
+  "cwd": "/home/natalia/Project1EEE4701",
+  "environment": {
+    "SEED": "1",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/mutation/clean_baseline"
+  },
+  "started_utc": "2026-12-01T00:50:15.600802+00:00",
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 0,
+  "passed": true
+}

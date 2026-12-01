@@ -1,0 +1,190 @@
+fifo:
+  cover_percentage: 100.0
+  coverage: 89
+  size: 89
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+fifo.acceptance:
+  at_least: 1
+  bins:_hits:
+    (0, 'idle', 0, 0): 92
+    (0, 'read', 0, 0): 308
+    (0, 'simul', 1, 0): 64
+    (0, 'write', 1, 0): 81
+    (1, 'idle', 0, 0): 107
+    (1, 'read', 0, 1): 129
+    (1, 'simul', 1, 1): 101
+    (1, 'write', 1, 0): 130
+    (2, 'idle', 0, 0): 112
+    (2, 'read', 0, 1): 118
+    (2, 'simul', 1, 1): 111
+    (2, 'write', 1, 0): 167
+    (3, 'idle', 0, 0): 121
+    (3, 'read', 0, 1): 89
+    (3, 'simul', 0, 1): 74
+    (3, 'write', 0, 0): 388
+  cover_percentage: 100.0
+  coverage: 16
+  size: 16
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.burst:
+  at_least: 1
+  bins:_hits:
+    ('read', '1'): 189
+    ('read', '2-3'): 53
+    ('read', '4+'): 50
+    ('write', '1'): 182
+    ('write', '2-3'): 83
+    ('write', '4+'): 54
+  cover_percentage: 100.0
+  coverage: 6
+  size: 6
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.data:
+  at_least: 1
+  bins:_hits:
+    alt01: 38
+    alt10: 48
+    ones: 59
+    other: 448
+    zero: 61
+  cover_percentage: 100.0
+  coverage: 5
+  size: 5
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.data_op:
+  at_least: 1
+  bins:_hits:
+    ('alt01', 'simul'): 15
+    ('alt01', 'write'): 23
+    ('alt10', 'simul'): 18
+    ('alt10', 'write'): 30
+    ('ones', 'simul'): 21
+    ('ones', 'write'): 38
+    ('other', 'simul'): 195
+    ('other', 'write'): 253
+    ('zero', 'simul'): 27
+    ('zero', 'write'): 34
+  cover_percentage: 100.0
+  coverage: 10
+  size: 10
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.occ:
+  at_least: 1
+  bins:_hits:
+    0: 545
+    1: 467
+    2: 508
+    3: 672
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.occ_op:
+  at_least: 1
+  bins:_hits:
+    (0, 'idle'): 92
+    (0, 'read'): 308
+    (0, 'simul'): 64
+    (0, 'write'): 81
+    (1, 'idle'): 107
+    (1, 'read'): 129
+    (1, 'simul'): 101
+    (1, 'write'): 130
+    (2, 'idle'): 112
+    (2, 'read'): 118
+    (2, 'simul'): 111
+    (2, 'write'): 167
+    (3, 'idle'): 121
+    (3, 'read'): 89
+    (3, 'simul'): 74
+    (3, 'write'): 388
+  cover_percentage: 100.0
+  coverage: 16
+  size: 16
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+fifo.op:
+  at_least: 1
+  bins:_hits:
+    idle: 432
+    read: 644
+    simul: 350
+    write: 766
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.reset_cross:
+  at_least: 1
+  bins:_hits:
+    (0, 'idle'): 3
+    (0, 'read'): 2
+    (0, 'simul'): 1
+    (0, 'write'): 1
+    (1, 'idle'): 1
+    (1, 'read'): 1
+    (1, 'simul'): 1
+    (1, 'write'): 1
+    (2, 'idle'): 1
+    (2, 'read'): 2
+    (2, 'simul'): 1
+    (2, 'write'): 3
+    (3, 'idle'): 1
+    (3, 'read'): 1
+    (3, 'simul'): 1
+    (3, 'write'): 1
+  cover_percentage: 100.0
+  coverage: 16
+  size: 16
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+fifo.reset_occ:
+  at_least: 1
+  bins:_hits:
+    0: 7
+    1: 4
+    2: 7
+    3: 4
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.reset_op:
+  at_least: 1
+  bins:_hits:
+    idle: 6
+    read: 6
+    simul: 4
+    write: 6
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.security:
+  at_least: 1
+  bins:_hits:
+    empty_simul_prestate: 64
+    reset_write_suppressed: 10
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+fifo.wrap:
+  at_least: 1
+  bins:_hits:
+    read: 199
+    write: 212
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1

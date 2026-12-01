@@ -1,0 +1,603 @@
+
+$ git status
+On branch final-integration
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+	modified:   tb/Makefile
+	modified:   tb/fifo_env.py
+	modified:   tb/test_fifo.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	CONTRIBUTIONS.md
+	DEMO.md
+	DEMO_LINK.md
+	EMAIL_DRAFT.txt
+	FINDINGS.md
+	IMPLEMENTATION_INTEGRATION.md
+	OPTIONAL_EXTENSION.md
+	PROJECT_TIMELINE.md
+	README.md
+	REPORT.md
+	REPORT.pdf
+	RUBRIC_AUDIT.md
+	VALIDATION.md
+	WORK_PROGRESS.md
+	ai_log.md
+	coverage/
+	coverage_model/
+	crv/
+	evidence/
+	historical_evidence/
+	original_materials/
+	resources/
+	scripts/
+	tb/__init__.py
+	tb/driver.py
+	tb/monitor.py
+	tmp/
+	vplan.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git log --oneline --decorate -10
+adb6389 (HEAD -> final-integration, origin/main, origin/HEAD, main) Add files via upload
+82045fe tb folder code
+85f6393 Initial commit: add legacy hw4/hw5 FIFO tests
+
+$ git diff --stat main...final-integration
+
+$ git diff --stat
+ .gitignore      |  7 ++++++
+ tb/Makefile     | 27 ++++-----------------
+ tb/fifo_env.py  | 74 +++++++++++++++++++--------------------------------------
+ tb/test_fifo.py | 34 ++++++++++++++++++++++----
+ 4 files changed, 65 insertions(+), 77 deletions(-)
+
+$ git ls-files --others --exclude-standard
+CONTRIBUTIONS.md
+DEMO.md
+DEMO_LINK.md
+EMAIL_DRAFT.txt
+FINDINGS.md
+IMPLEMENTATION_INTEGRATION.md
+OPTIONAL_EXTENSION.md
+PROJECT_TIMELINE.md
+README.md
+REPORT.md
+REPORT.pdf
+RUBRIC_AUDIT.md
+VALIDATION.md
+WORK_PROGRESS.md
+ai_log.md
+coverage/aggregate_modes.json
+coverage/baseline_coverage.json
+coverage/baseline_coverage.txt
+coverage/convergence.csv
+coverage/convergence.png
+coverage/coverage_report.md
+coverage/final_coverage.json
+coverage/final_coverage.txt
+coverage/improved_random_coverage.json
+coverage/occupancy_histogram.png
+coverage/operation_distribution.png
+coverage/stimulus_distribution.png
+coverage_model/fifo_cov.py
+crv/closure.py
+crv/fifo_txn.py
+crv/sequences.py
+evidence/FINAL_INTEGRATION_PROMPT.txt
+evidence/FINAL_RESULTS.json
+evidence/baseline/BASELINE_SUMMARY.md
+evidence/baseline/command.json
+evidence/baseline/run.log
+evidence/coverage_baseline/command.json
+evidence/coverage_baseline/coverage_baseline_w8_d8_s1.txt
+evidence/coverage_baseline/coverage_baseline_w8_d8_s1.yml
+evidence/coverage_baseline/crv_baseline_w8_d8_s1.json
+evidence/coverage_baseline/results.xml
+evidence/coverage_baseline/run.log
+evidence/coverage_baseline/trace_baseline_w8_d8_s1.json
+evidence/coverage_selfcheck.json
+evidence/explore_campaign.json
+evidence/final_campaign.json
+evidence/final_seed1/command.json
+evidence/final_seed1/coverage_closure_w8_d8_s1.txt
+evidence/final_seed1/coverage_closure_w8_d8_s1.yml
+evidence/final_seed1/crv_closure_w8_d8_s1.json
+evidence/final_seed1/results.xml
+evidence/final_seed1/run.log
+evidence/final_seed1/trace_closure_w8_d8_s1.json
+evidence/final_seed42/command.json
+evidence/final_seed42/coverage_closure_w8_d8_s42.txt
+evidence/final_seed42/coverage_closure_w8_d8_s42.yml
+evidence/final_seed42/crv_closure_w8_d8_s42.json
+evidence/final_seed42/results.xml
+evidence/final_seed42/run.log
+evidence/final_seed42/trace_closure_w8_d8_s42.json
+evidence/final_seed4701/command.json
+evidence/final_seed4701/coverage_closure_w8_d8_s4701.txt
+evidence/final_seed4701/coverage_closure_w8_d8_s4701.yml
+evidence/final_seed4701/crv_closure_w8_d8_s4701.json
+evidence/final_seed4701/results.xml
+evidence/final_seed4701/run.log
+evidence/final_seed4701/trace_closure_w8_d8_s4701.json
+evidence/final_seed4705/command.json
+evidence/final_seed4705/coverage_closure_w8_d8_s4705.txt
+evidence/final_seed4705/coverage_closure_w8_d8_s4705.yml
+evidence/final_seed4705/crv_closure_w8_d8_s4705.json
+evidence/final_seed4705/results.xml
+evidence/final_seed4705/run.log
+evidence/final_seed4705/trace_closure_w8_d8_s4705.json
+evidence/final_seed7/command.json
+evidence/final_seed7/coverage_closure_w8_d8_s7.txt
+evidence/final_seed7/coverage_closure_w8_d8_s7.yml
+evidence/final_seed7/crv_closure_w8_d8_s7.json
+evidence/final_seed7/results.xml
+evidence/final_seed7/run.log
+evidence/final_seed7/trace_closure_w8_d8_s7.json
+evidence/improved_random/command.json
+evidence/improved_random/coverage_closure_w8_d8_s1.txt
+evidence/improved_random/coverage_closure_w8_d8_s1.yml
+evidence/improved_random/crv_closure_w8_d8_s1.json
+evidence/improved_random/results.xml
+evidence/improved_random/run.log
+evidence/improved_random/trace_closure_w8_d8_s1.json
+evidence/interrupted_campaign/baseline/command.json
+evidence/interrupted_campaign/baseline/coverage_baseline_w8_d8_s1.txt
+evidence/interrupted_campaign/baseline/coverage_baseline_w8_d8_s1.yml
+evidence/interrupted_campaign/baseline/coverage_model.py
+evidence/interrupted_campaign/baseline/crv_baseline_w8_d8_s1.json
+evidence/interrupted_campaign/baseline/results.xml
+evidence/interrupted_campaign/baseline/run.log
+evidence/interrupted_campaign/explore_campaign.json
+evidence/interrupted_campaign/final_campaign.json
+evidence/interrupted_campaign/final_seed1/command.json
+evidence/interrupted_campaign/final_seed1/coverage_closure_w8_d8_s1.txt
+evidence/interrupted_campaign/final_seed1/coverage_closure_w8_d8_s1.yml
+evidence/interrupted_campaign/final_seed1/crv_closure_w8_d8_s1.json
+evidence/interrupted_campaign/final_seed1/results.xml
+evidence/interrupted_campaign/final_seed1/run.log
+evidence/interrupted_campaign/final_seed1/trace_closure_w8_d8_s1.json
+evidence/interrupted_campaign/final_seed4701/command.json
+evidence/interrupted_campaign/final_seed4701/coverage_closure_w8_d8_s4701.txt
+evidence/interrupted_campaign/final_seed4701/coverage_closure_w8_d8_s4701.yml
+evidence/interrupted_campaign/final_seed4701/crv_closure_w8_d8_s4701.json
+evidence/interrupted_campaign/final_seed4701/results.xml
+evidence/interrupted_campaign/final_seed4701/run.log
+evidence/interrupted_campaign/final_seed4701/trace_closure_w8_d8_s4701.json
+evidence/interrupted_campaign/final_seed7/command.json
+evidence/interrupted_campaign/final_seed7/coverage_closure_w8_d8_s7.txt
+evidence/interrupted_campaign/final_seed7/coverage_closure_w8_d8_s7.yml
+evidence/interrupted_campaign/final_seed7/crv_closure_w8_d8_s7.json
+evidence/interrupted_campaign/final_seed7/results.xml
+evidence/interrupted_campaign/final_seed7/run.log
+evidence/interrupted_campaign/final_seed7/trace_closure_w8_d8_s7.json
+evidence/interrupted_campaign/improved_random/command.json
+evidence/interrupted_campaign/improved_random/coverage_closure_w8_d8_s1.txt
+evidence/interrupted_campaign/improved_random/coverage_closure_w8_d8_s1.yml
+evidence/interrupted_campaign/improved_random/crv_closure_w8_d8_s1.json
+evidence/interrupted_campaign/improved_random/results.xml
+evidence/interrupted_campaign/improved_random/run.log
+evidence/interrupted_campaign/improved_random/sequences.py
+evidence/interrupted_campaign/improved_random/test_fifo_before_closure.py
+evidence/interrupted_campaign/initial/coverage_baseline_w8_d8_s1.txt
+evidence/interrupted_campaign/initial/coverage_baseline_w8_d8_s1.yml
+evidence/interrupted_campaign/initial/crv_baseline_w8_d8_s1.json
+evidence/interrupted_campaign/initial/results.xml
+evidence/interrupted_campaign/initial/run.log
+evidence/interrupted_campaign/initial_path_baseline/command.json
+evidence/interrupted_campaign/initial_path_baseline/run.log
+evidence/interrupted_campaign/initial_path_improved/command.json
+evidence/interrupted_campaign/initial_path_improved/run.log
+evidence/interrupted_campaign/matrix_icarus_16_3/command.json
+evidence/interrupted_campaign/matrix_icarus_16_3/coverage_closure_w16_d3_s7.txt
+evidence/interrupted_campaign/matrix_icarus_16_3/coverage_closure_w16_d3_s7.yml
+evidence/interrupted_campaign/matrix_icarus_16_3/crv_closure_w16_d3_s7.json
+evidence/interrupted_campaign/matrix_icarus_16_3/results.xml
+evidence/interrupted_campaign/matrix_icarus_16_3/run.log
+evidence/interrupted_campaign/matrix_icarus_16_3/trace_closure_w16_d3_s7.json
+evidence/interrupted_campaign/matrix_icarus_1_2/command.json
+evidence/interrupted_campaign/matrix_icarus_1_2/coverage_closure_w1_d2_s7.txt
+evidence/interrupted_campaign/matrix_icarus_1_2/coverage_closure_w1_d2_s7.yml
+evidence/interrupted_campaign/matrix_icarus_1_2/crv_closure_w1_d2_s7.json
+evidence/interrupted_campaign/matrix_icarus_1_2/results.xml
+evidence/interrupted_campaign/matrix_icarus_1_2/run.log
+evidence/interrupted_campaign/matrix_icarus_1_2/trace_closure_w1_d2_s7.json
+evidence/interrupted_campaign/matrix_icarus_8_8/command.json
+evidence/interrupted_campaign/matrix_icarus_8_8/coverage_closure_w8_d8_s7.txt
+evidence/interrupted_campaign/matrix_icarus_8_8/coverage_closure_w8_d8_s7.yml
+evidence/interrupted_campaign/matrix_icarus_8_8/crv_closure_w8_d8_s7.json
+evidence/interrupted_campaign/matrix_icarus_8_8/results.xml
+evidence/interrupted_campaign/matrix_icarus_8_8/run.log
+evidence/interrupted_campaign/matrix_icarus_8_8/trace_closure_w8_d8_s7.json
+evidence/interrupted_campaign/matrix_icarus_9_16/command.json
+evidence/interrupted_campaign/matrix_icarus_9_16/coverage_closure_w9_d16_s7.txt
+evidence/interrupted_campaign/matrix_icarus_9_16/coverage_closure_w9_d16_s7.yml
+evidence/interrupted_campaign/matrix_icarus_9_16/crv_closure_w9_d16_s7.json
+evidence/interrupted_campaign/matrix_icarus_9_16/results.xml
+evidence/interrupted_campaign/matrix_icarus_9_16/run.log
+evidence/interrupted_campaign/matrix_icarus_9_16/trace_closure_w9_d16_s7.json
+evidence/interrupted_campaign/matrix_verilator_16_3/command.json
+evidence/interrupted_campaign/matrix_verilator_16_3/coverage_closure_w16_d3_s7.txt
+evidence/interrupted_campaign/matrix_verilator_16_3/coverage_closure_w16_d3_s7.yml
+evidence/interrupted_campaign/matrix_verilator_16_3/crv_closure_w16_d3_s7.json
+evidence/interrupted_campaign/matrix_verilator_16_3/results.xml
+evidence/interrupted_campaign/matrix_verilator_16_3/run.log
+evidence/interrupted_campaign/matrix_verilator_16_3/trace_closure_w16_d3_s7.json
+evidence/interrupted_campaign/matrix_verilator_1_2/command.json
+evidence/interrupted_campaign/matrix_verilator_1_2/coverage_closure_w1_d2_s7.txt
+evidence/interrupted_campaign/matrix_verilator_1_2/coverage_closure_w1_d2_s7.yml
+evidence/interrupted_campaign/matrix_verilator_1_2/crv_closure_w1_d2_s7.json
+evidence/interrupted_campaign/matrix_verilator_1_2/results.xml
+evidence/interrupted_campaign/matrix_verilator_1_2/run.log
+evidence/interrupted_campaign/matrix_verilator_1_2/trace_closure_w1_d2_s7.json
+evidence/interrupted_campaign/matrix_verilator_8_8/command.json
+evidence/interrupted_campaign/matrix_verilator_8_8/coverage_closure_w8_d8_s7.txt
+evidence/interrupted_campaign/matrix_verilator_8_8/coverage_closure_w8_d8_s7.yml
+evidence/interrupted_campaign/matrix_verilator_8_8/crv_closure_w8_d8_s7.json
+evidence/interrupted_campaign/matrix_verilator_8_8/results.xml
+evidence/interrupted_campaign/matrix_verilator_8_8/run.log
+evidence/interrupted_campaign/matrix_verilator_8_8/trace_closure_w8_d8_s7.json
+evidence/interrupted_campaign/matrix_verilator_9_16/command.json
+evidence/interrupted_campaign/matrix_verilator_9_16/coverage_closure_w9_d16_s7.txt
+evidence/interrupted_campaign/matrix_verilator_9_16/coverage_closure_w9_d16_s7.yml
+evidence/interrupted_campaign/matrix_verilator_9_16/crv_closure_w9_d16_s7.json
+evidence/interrupted_campaign/matrix_verilator_9_16/results.xml
+evidence/interrupted_campaign/matrix_verilator_9_16/run.log
+evidence/interrupted_campaign/matrix_verilator_9_16/trace_closure_w9_d16_s7.json
+evidence/interrupted_campaign/protected_before.json
+evidence/interrupted_campaign/repeat_seed1/command.json
+evidence/interrupted_campaign/repeat_seed1/coverage_closure_w8_d8_s1.txt
+evidence/interrupted_campaign/repeat_seed1/coverage_closure_w8_d8_s1.yml
+evidence/interrupted_campaign/repeat_seed1/crv_closure_w8_d8_s1.json
+evidence/interrupted_campaign/repeat_seed1/results.xml
+evidence/interrupted_campaign/repeat_seed1/run.log
+evidence/interrupted_campaign/repeat_seed1/trace_closure_w8_d8_s1.json
+evidence/interrupted_campaign/tool_versions.txt
+evidence/matrix_icarus_16_3/command.json
+evidence/matrix_icarus_16_3/coverage_closure_w16_d3_s7.txt
+evidence/matrix_icarus_16_3/coverage_closure_w16_d3_s7.yml
+evidence/matrix_icarus_16_3/crv_closure_w16_d3_s7.json
+evidence/matrix_icarus_16_3/results.xml
+evidence/matrix_icarus_16_3/run.log
+evidence/matrix_icarus_16_3/trace_closure_w16_d3_s7.json
+evidence/matrix_icarus_1_2/command.json
+evidence/matrix_icarus_1_2/coverage_closure_w1_d2_s7.txt
+evidence/matrix_icarus_1_2/coverage_closure_w1_d2_s7.yml
+evidence/matrix_icarus_1_2/crv_closure_w1_d2_s7.json
+evidence/matrix_icarus_1_2/results.xml
+evidence/matrix_icarus_1_2/run.log
+evidence/matrix_icarus_1_2/trace_closure_w1_d2_s7.json
+evidence/matrix_icarus_8_8/command.json
+evidence/matrix_icarus_8_8/coverage_closure_w8_d8_s7.txt
+evidence/matrix_icarus_8_8/coverage_closure_w8_d8_s7.yml
+evidence/matrix_icarus_8_8/crv_closure_w8_d8_s7.json
+evidence/matrix_icarus_8_8/results.xml
+evidence/matrix_icarus_8_8/run.log
+evidence/matrix_icarus_8_8/trace_closure_w8_d8_s7.json
+evidence/matrix_icarus_9_16/command.json
+evidence/matrix_icarus_9_16/coverage_closure_w9_d16_s7.txt
+evidence/matrix_icarus_9_16/coverage_closure_w9_d16_s7.yml
+evidence/matrix_icarus_9_16/crv_closure_w9_d16_s7.json
+evidence/matrix_icarus_9_16/results.xml
+evidence/matrix_icarus_9_16/run.log
+evidence/matrix_icarus_9_16/trace_closure_w9_d16_s7.json
+evidence/matrix_verilator_16_3/command.json
+evidence/matrix_verilator_16_3/coverage_closure_w16_d3_s7.txt
+evidence/matrix_verilator_16_3/coverage_closure_w16_d3_s7.yml
+evidence/matrix_verilator_16_3/crv_closure_w16_d3_s7.json
+evidence/matrix_verilator_16_3/results.xml
+evidence/matrix_verilator_16_3/run.log
+evidence/matrix_verilator_16_3/trace_closure_w16_d3_s7.json
+evidence/matrix_verilator_1_2/command.json
+evidence/matrix_verilator_1_2/coverage_closure_w1_d2_s7.txt
+evidence/matrix_verilator_1_2/coverage_closure_w1_d2_s7.yml
+evidence/matrix_verilator_1_2/crv_closure_w1_d2_s7.json
+evidence/matrix_verilator_1_2/results.xml
+evidence/matrix_verilator_1_2/run.log
+evidence/matrix_verilator_1_2/trace_closure_w1_d2_s7.json
+evidence/matrix_verilator_8_8/command.json
+evidence/matrix_verilator_8_8/coverage_closure_w8_d8_s7.txt
+evidence/matrix_verilator_8_8/coverage_closure_w8_d8_s7.yml
+evidence/matrix_verilator_8_8/crv_closure_w8_d8_s7.json
+evidence/matrix_verilator_8_8/results.xml
+evidence/matrix_verilator_8_8/run.log
+evidence/matrix_verilator_8_8/trace_closure_w8_d8_s7.json
+evidence/matrix_verilator_9_16/command.json
+evidence/matrix_verilator_9_16/coverage_closure_w9_d16_s7.txt
+evidence/matrix_verilator_9_16/coverage_closure_w9_d16_s7.yml
+evidence/matrix_verilator_9_16/crv_closure_w9_d16_s7.json
+evidence/matrix_verilator_9_16/results.xml
+evidence/matrix_verilator_9_16/run.log
+evidence/matrix_verilator_9_16/trace_closure_w9_d16_s7.json
+evidence/mutation/clean_baseline.log
+evidence/mutation/clean_baseline/command.json
+evidence/mutation/clean_baseline/coverage_closure_w8_d8_s1.txt
+evidence/mutation/clean_baseline/coverage_closure_w8_d8_s1.yml
+evidence/mutation/clean_baseline/crv_closure_w8_d8_s1.json
+evidence/mutation/clean_baseline/results.xml
+evidence/mutation/clean_baseline/run.log
+evidence/mutation/clean_baseline/trace_closure_w8_d8_s1.json
+evidence/mutation/command.json
+evidence/mutation/count_wr_dec/command.json
+evidence/mutation/count_wr_dec/results.xml
+evidence/mutation/count_wr_dec/run.log
+evidence/mutation/empty_offbyone/command.json
+evidence/mutation/empty_offbyone/results.xml
+evidence/mutation/empty_offbyone/run.log
+evidence/mutation/full_offbyone/command.json
+evidence/mutation/full_offbyone/results.xml
+evidence/mutation/full_offbyone/run.log
+evidence/mutation/ignore_empty/command.json
+evidence/mutation/ignore_empty/results.xml
+evidence/mutation/ignore_empty/run.log
+evidence/mutation/ignore_full/command.json
+evidence/mutation/ignore_full/results.xml
+evidence/mutation/ignore_full/run.log
+evidence/mutation/mem_corrupt/command.json
+evidence/mutation/mem_corrupt/results.xml
+evidence/mutation/mem_corrupt/run.log
+evidence/mutation/mutation_analysis.md
+evidence/mutation/mutation_summary.csv
+evidence/mutation/official_baseline/coverage_closure_w8_d8_s1.txt
+evidence/mutation/official_baseline/coverage_closure_w8_d8_s1.yml
+evidence/mutation/official_baseline/crv_closure_w8_d8_s1.json
+evidence/mutation/official_baseline/trace_closure_w8_d8_s1.json
+evidence/mutation/rd_data_wrptr/command.json
+evidence/mutation/rd_data_wrptr/results.xml
+evidence/mutation/rd_data_wrptr/run.log
+evidence/mutation/released.json
+evidence/mutation/released_mutation_results.log
+evidence/mutation/replay_results.json
+evidence/mutation/wrptr_wrap_early/command.json
+evidence/mutation/wrptr_wrap_early/results.xml
+evidence/mutation/wrptr_wrap_early/run.log
+evidence/protected_after.json
+evidence/repeat_seed1/command.json
+evidence/repeat_seed1/coverage_closure_w8_d8_s1.txt
+evidence/repeat_seed1/coverage_closure_w8_d8_s1.yml
+evidence/repeat_seed1/crv_closure_w8_d8_s1.json
+evidence/repeat_seed1/results.xml
+evidence/repeat_seed1/run.log
+evidence/repeat_seed1/trace_closure_w8_d8_s1.json
+evidence/report-preview/contact.png
+evidence/report-preview/page-1.png
+evidence/report-preview/page-2.png
+evidence/report-preview/page-3.png
+evidence/report-preview/page-4.png
+evidence/report-preview/page-5.png
+evidence/report-preview/page-6.png
+evidence/reproducibility.json
+evidence/tool_versions.txt
+historical_evidence/ORIGINAL_CHAT_PROVENANCE.json
+historical_evidence/ORIGINAL_FILE_TIMESTAMPS.csv
+historical_evidence/ORIGINAL_GIT_FILE_CHANGES.txt
+historical_evidence/ORIGINAL_GIT_HISTORY.txt
+historical_evidence/ORIGINAL_GIT_STATUS.txt
+historical_evidence/ORIGINAL_INTEGRATION_BLOCKERS.md
+historical_evidence/ORIGINAL_REPOSITORY_TREE.txt
+historical_evidence/ORIGINAL_SHA256.txt
+historical_evidence/ORIGINAL_STAGED.patch
+historical_evidence/ORIGINAL_UNSTAGED.patch
+historical_evidence/ORIGINAL_VALIDATION_SUMMARY.md
+historical_evidence/RECOVERY_SNAPSHOT.json
+historical_evidence/integrate_sources.py
+historical_evidence/interrupted_snapshot/CHAT_HISTORY_PROVENANCE.json
+historical_evidence/interrupted_snapshot/GIT_HISTORY.txt
+historical_evidence/interrupted_snapshot/ORIGINAL_FILE_TIMESTAMPS.csv
+historical_evidence/interrupted_snapshot/ORIGINAL_SHA256.txt
+historical_evidence/interrupted_snapshot/original_project1_staging.zip
+historical_evidence/interrupted_snapshot/original_staging/CONTRIBUTIONS.md
+historical_evidence/interrupted_snapshot/original_staging/DELIVERABLES.txt
+historical_evidence/interrupted_snapshot/original_staging/DEMO.md
+historical_evidence/interrupted_snapshot/original_staging/FINDINGS.md
+historical_evidence/interrupted_snapshot/original_staging/HANDOFF.md
+historical_evidence/interrupted_snapshot/original_staging/Makefile
+historical_evidence/interrupted_snapshot/original_staging/REPORT.md
+historical_evidence/interrupted_snapshot/original_staging/REPORT.pdf
+historical_evidence/interrupted_snapshot/original_staging/VALIDATION.md
+historical_evidence/interrupted_snapshot/original_staging/ai_log.md
+historical_evidence/interrupted_snapshot/original_staging/build_report.py
+historical_evidence/interrupted_snapshot/original_staging/evidence/fifo-0.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/fifo-0.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/fifo_crv-0.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/fifo_crv-0.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/fifo_crv-1.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/fifo_crv-1.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-1-2.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-1-2.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-16-3.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-16-3.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-8-8.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-8-8.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-9-16.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/icarus-9-16.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/initial/validation.json
+historical_evidence/interrupted_snapshot/original_staging/evidence/initial/verilator-1-2.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/initial/verilator-16-3.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/initial/verilator-8-8.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/initial/verilator-9-16.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/mutation.json
+historical_evidence/interrupted_snapshot/original_staging/evidence/mutation.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/protected-after.txt
+historical_evidence/interrupted_snapshot/original_staging/evidence/protected-before.sha256
+historical_evidence/interrupted_snapshot/original_staging/evidence/report-preview/contact.png
+historical_evidence/interrupted_snapshot/original_staging/evidence/report-preview/page-1.png
+historical_evidence/interrupted_snapshot/original_staging/evidence/report-preview/page-2.png
+historical_evidence/interrupted_snapshot/original_staging/evidence/report-preview/page-3.png
+historical_evidence/interrupted_snapshot/original_staging/evidence/report-preview/page-4.png
+historical_evidence/interrupted_snapshot/original_staging/evidence/report-preview/page-5.png
+historical_evidence/interrupted_snapshot/original_staging/evidence/report-preview/page-6.png
+historical_evidence/interrupted_snapshot/original_staging/evidence/runner.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/user-request.txt
+historical_evidence/interrupted_snapshot/original_staging/evidence/validation.json
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-1-2.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-1-2.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-16-3.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-16-3.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-8-8.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-8-8.xml
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-9-16.log
+historical_evidence/interrupted_snapshot/original_staging/evidence/verilator-9-16.xml
+historical_evidence/interrupted_snapshot/original_staging/run_validation.py
+historical_evidence/interrupted_snapshot/original_staging/tb/__init__.py
+historical_evidence/interrupted_snapshot/original_staging/tb/driver.py
+historical_evidence/interrupted_snapshot/original_staging/tb/monitor.py
+historical_evidence/interrupted_snapshot/original_staging/test_integration.py
+historical_evidence/interrupted_snapshot/original_staging/versions.txt
+historical_evidence/interrupted_snapshot/original_staging/vplan.md
+historical_evidence/interrupted_snapshot/original_wsl_project/CONTRIBUTIONS.md
+historical_evidence/interrupted_snapshot/original_wsl_project/DELIVERABLES.txt
+historical_evidence/interrupted_snapshot/original_wsl_project/DEMO.md
+historical_evidence/interrupted_snapshot/original_wsl_project/FINDINGS.md
+historical_evidence/interrupted_snapshot/original_wsl_project/HANDOFF.md
+historical_evidence/interrupted_snapshot/original_wsl_project/Makefile
+historical_evidence/interrupted_snapshot/original_wsl_project/REPORT.md
+historical_evidence/interrupted_snapshot/original_wsl_project/REPORT.pdf
+historical_evidence/interrupted_snapshot/original_wsl_project/VALIDATION.md
+historical_evidence/interrupted_snapshot/original_wsl_project/ai_log.md
+historical_evidence/interrupted_snapshot/original_wsl_project/build_report.py
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/fifo-0.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/fifo-0.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/fifo_crv-0.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/fifo_crv-0.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/fifo_crv-1.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/fifo_crv-1.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-1-2.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-1-2.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-16-3.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-16-3.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-8-8.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-8-8.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-9-16.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/icarus-9-16.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/initial/validation.json
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/initial/verilator-1-2.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/initial/verilator-16-3.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/initial/verilator-8-8.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/initial/verilator-9-16.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/mutation.json
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/mutation.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/protected-after.txt
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/protected-before.sha256
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/report-preview/contact.png
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/report-preview/page-1.png
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/report-preview/page-2.png
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/report-preview/page-3.png
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/report-preview/page-4.png
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/report-preview/page-5.png
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/report-preview/page-6.png
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/runner.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/user-request.txt
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/validation.json
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-1-2.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-1-2.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-16-3.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-16-3.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-8-8.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-8-8.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-9-16.log
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/verilator-9-16.xml
+historical_evidence/interrupted_snapshot/original_wsl_project/evidence/versions.txt
+historical_evidence/interrupted_snapshot/original_wsl_project/run_validation.py
+historical_evidence/interrupted_snapshot/original_wsl_project/tb/__init__.py
+historical_evidence/interrupted_snapshot/original_wsl_project/tb/driver.py
+historical_evidence/interrupted_snapshot/original_wsl_project/tb/monitor.py
+historical_evidence/interrupted_snapshot/original_wsl_project/test_integration.py
+historical_evidence/interrupted_snapshot/original_wsl_project/vplan.md
+historical_evidence/interrupted_snapshot/rollout-2026-11-30T19-32-43-01a22f04-a59d-7c42-a02f-5203b40d4bfb.selected.jsonl
+historical_evidence/interrupted_snapshot/rollout-2026-11-30T19-33-04-01a22f04-f695-7ae3-8e68-6ee5d5431ca4.selected.jsonl
+historical_evidence/interrupted_snapshot/team_source/.gitignore
+historical_evidence/interrupted_snapshot/team_source/fifo_txn.py
+historical_evidence/interrupted_snapshot/team_source/legacy/hw4/test_fifo.py
+historical_evidence/interrupted_snapshot/team_source/legacy/hw5/test_fifo.py
+historical_evidence/interrupted_snapshot/team_source/tb/Makefile
+historical_evidence/interrupted_snapshot/team_source/tb/fifo_env.py
+historical_evidence/interrupted_snapshot/team_source/tb/test_fifo.py
+historical_evidence/original_archive_contents/project1_staging/CONTRIBUTIONS.md
+historical_evidence/original_archive_contents/project1_staging/DELIVERABLES.txt
+historical_evidence/original_archive_contents/project1_staging/DEMO.md
+historical_evidence/original_archive_contents/project1_staging/FINDINGS.md
+historical_evidence/original_archive_contents/project1_staging/HANDOFF.md
+historical_evidence/original_archive_contents/project1_staging/Makefile
+historical_evidence/original_archive_contents/project1_staging/REPORT.md
+historical_evidence/original_archive_contents/project1_staging/REPORT.pdf
+historical_evidence/original_archive_contents/project1_staging/VALIDATION.md
+historical_evidence/original_archive_contents/project1_staging/ai_log.md
+historical_evidence/original_archive_contents/project1_staging/build_report.py
+historical_evidence/original_archive_contents/project1_staging/evidence/fifo-0.log
+historical_evidence/original_archive_contents/project1_staging/evidence/fifo-0.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/fifo_crv-0.log
+historical_evidence/original_archive_contents/project1_staging/evidence/fifo_crv-0.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/fifo_crv-1.log
+historical_evidence/original_archive_contents/project1_staging/evidence/fifo_crv-1.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-1-2.log
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-1-2.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-16-3.log
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-16-3.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-8-8.log
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-8-8.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-9-16.log
+historical_evidence/original_archive_contents/project1_staging/evidence/icarus-9-16.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/initial/validation.json
+historical_evidence/original_archive_contents/project1_staging/evidence/initial/verilator-1-2.log
+historical_evidence/original_archive_contents/project1_staging/evidence/initial/verilator-16-3.log
+historical_evidence/original_archive_contents/project1_staging/evidence/initial/verilator-8-8.log
+historical_evidence/original_archive_contents/project1_staging/evidence/initial/verilator-9-16.log
+historical_evidence/original_archive_contents/project1_staging/evidence/mutation.json
+historical_evidence/original_archive_contents/project1_staging/evidence/mutation.log
+historical_evidence/original_archive_contents/project1_staging/evidence/protected-after.txt
+historical_evidence/original_archive_contents/project1_staging/evidence/protected-before.sha256
+historical_evidence/original_archive_contents/project1_staging/evidence/report-preview/contact.png
+historical_evidence/original_archive_contents/project1_staging/evidence/report-preview/page-1.png
+historical_evidence/original_archive_contents/project1_staging/evidence/report-preview/page-2.png
+historical_evidence/original_archive_contents/project1_staging/evidence/report-preview/page-3.png
+historical_evidence/original_archive_contents/project1_staging/evidence/report-preview/page-4.png
+historical_evidence/original_archive_contents/project1_staging/evidence/report-preview/page-5.png
+historical_evidence/original_archive_contents/project1_staging/evidence/report-preview/page-6.png
+historical_evidence/original_archive_contents/project1_staging/evidence/runner.log
+historical_evidence/original_archive_contents/project1_staging/evidence/user-request.txt
+historical_evidence/original_archive_contents/project1_staging/evidence/validation.json
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-1-2.log
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-1-2.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-16-3.log
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-16-3.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-8-8.log
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-8-8.xml
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-9-16.log
+historical_evidence/original_archive_contents/project1_staging/evidence/verilator-9-16.xml
+historical_evidence/original_archive_contents/project1_staging/run_validation.py
+historical_evidence/original_archive_contents/project1_staging/tb/__init__.py
+historical_evidence/original_archive_contents/project1_staging/tb/driver.py
+historical_evidence/original_archive_contents/project1_staging/tb/monitor.py
+historical_evidence/original_archive_contents/project1_staging/test_integration.py
+historical_evidence/original_archive_contents/project1_staging/versions.txt
+historical_evidence/original_archive_contents/project1_staging/vplan.md
+historical_evidence/original_project1_staging.zip
+historical_evidence/preserve_chat.py
+historical_evidence/rollout-2026-11-10T18-29-31-01a1c7cb-9924-7e70-85b2-df50bde30e1b.jsonl.zst.selected.jsonl
+historical_evidence/rollout-2026-11-10T18-29-59-01a1c7cb-f1b5-7ca2-8a53-d0a473476985.jsonl.zst.selected.jsonl
+original_materials/GITHUB FILES.pdf
+original_materials/GITHUB FILES.pdf:Zone.Identifier
+original_materials/Project 1 - Simulation Seam.pdf
+original_materials/Project 1 - Simulation Seam.pdf:Zone.Identifier
+original_materials/project1_staging.zip
+resources/GITHUB FILES.pdf
+resources/GITHUB FILES.txt
+resources/Project 1 - Simulation Seam.pdf
+resources/Project 1 - Simulation Seam.txt
+scripts/analyze_results.py
+scripts/build_report.py
+scripts/run_campaign.py
+scripts/run_mutation.py
+tb/__init__.py
+tb/driver.py
+tb/monitor.py
+tmp/pdfs/assignment-contact.png
+tmp/pdfs/convergence.pdf
+tmp/pdfs/occupancy_histogram.pdf
+tmp/pdfs/operation_distribution.pdf
+vplan.md

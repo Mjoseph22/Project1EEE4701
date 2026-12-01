@@ -1,0 +1,27 @@
+{
+  "tag": "matrix_icarus_9_16",
+  "command": [
+    "make",
+    "-C",
+    "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+    "SIM=icarus",
+    "FIFO_WIDTH=9",
+    "FIFO_DEPTH=16",
+    "SIM_BUILD=/tmp/p1_build_30qz9wsz",
+    "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_9_16/results.xml"
+  ],
+  "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+  "environment": {
+    "SEED": "7",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_icarus_9_16"
+  },
+  "started_utc": "2026-12-01T00:41:18.659103+00:00",
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 0,
+  "passed": true
+}

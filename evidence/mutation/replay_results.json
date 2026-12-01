@@ -1,0 +1,66 @@
+[
+  {
+    "id": "full_offbyone",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 5,
+    "exit_code": 0,
+    "first_divergence": "150.00ns ERROR    cocotb                             seed=1 first divergence at cycle 11: full 1 != model 0; full=1 but count=7"
+  },
+  {
+    "id": "empty_offbyone",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 6,
+    "exit_code": 0,
+    "first_divergence": "10.00ns ERROR    cocotb                             seed=1 first divergence at cycle 1: empty 0 != model 1; empty=0 but count=0"
+  },
+  {
+    "id": "ignore_full",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 3,
+    "exit_code": 0,
+    "first_divergence": "170.00ns ERROR    cocotb                             seed=1 first divergence at cycle 13: count 9 != model 8; full 0 != model 1; illegal occupancy 9; expected 0..8; rd_data 0xee != head 0x10"
+  },
+  {
+    "id": "ignore_empty",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 3,
+    "exit_code": 0,
+    "first_divergence": "70.00ns ERROR    cocotb                             seed=1 first divergence at cycle 3: count 15 != model 0; empty 0 != model 1; illegal occupancy 15; expected 0..8"
+  },
+  {
+    "id": "count_wr_dec",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 6,
+    "exit_code": 0,
+    "first_divergence": "40.00ns ERROR    cocotb                             seed=1 first divergence at cycle 4: count 15 != model 1; illegal occupancy 15; expected 0..8"
+  },
+  {
+    "id": "rd_data_wrptr",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 6,
+    "exit_code": 0,
+    "first_divergence": "40.00ns ERROR    cocotb                             seed=1 first divergence at cycle 4: rd_data -- != head 0xa5"
+  },
+  {
+    "id": "mem_corrupt",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 6,
+    "exit_code": 0,
+    "first_divergence": "40.00ns ERROR    cocotb                             seed=1 first divergence at cycle 4: rd_data 0xa6 != head 0xa5"
+  },
+  {
+    "id": "wrptr_wrap_early",
+    "found_by_assertion": true,
+    "tests": 6,
+    "failures": 5,
+    "exit_code": 0,
+    "first_divergence": "160.00ns ERROR    cocotb                             seed=1 first divergence at cycle 12: rd_data 0x17 != head 0x10"
+  }
+]

@@ -1,0 +1,11 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796085705" />
+    <testcase name="test_reset_values" classname="test_fifo" file="/mnt/c/Users/Natalia/Documents/ChatGPT/v&amp;v/Project1_Final/tb/test_fifo.py" lineno="54" time="0.0011718273162841797" sim_time_ns="40.001" ratio_time="34135.57564679552" />
+    <testcase name="test_overflow_underflow" classname="test_fifo" file="/mnt/c/Users/Natalia/Documents/ChatGPT/v&amp;v/Project1_Final/tb/test_fifo.py" lineno="65" time="0.016428709030151367" sim_time_ns="310.00100000000003" ratio_time="18869.468041040825" />
+    <testcase name="test_simultaneous_boundaries" classname="test_fifo" file="/mnt/c/Users/Natalia/Documents/ChatGPT/v&amp;v/Project1_Final/tb/test_fifo.py" lineno="82" time="0.008590936660766602" sim_time_ns="620.001" ratio_time="72169.19696678045" />
+    <testcase name="test_wrap_all_offsets" classname="test_fifo" file="/mnt/c/Users/Natalia/Documents/ChatGPT/v&amp;v/Project1_Final/tb/test_fifo.py" lineno="105" time="0.05650448799133301" sim_time_ns="4020.0009999999997" ratio_time="71144.80889759786" />
+    <testcase name="test_reset_mid_traffic" classname="test_fifo" file="/mnt/c/Users/Natalia/Documents/ChatGPT/v&amp;v/Project1_Final/tb/test_fifo.py" lineno="119" time="0.009311676025390625" sim_time_ns="640.0010000000002" ratio_time="68731.02095206885" />
+    <testcase name="test_crv" classname="test_fifo" file="/mnt/c/Users/Natalia/Documents/ChatGPT/v&amp;v/Project1_Final/tb/test_fifo.py" lineno="220" time="12.566696405410767" sim_time_ns="23390.001" ratio_time="1861.2688844722236" />
+  </testsuite>
+</testsuites>

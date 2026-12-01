@@ -1,0 +1,9 @@
+id,found_by_assertion,tests,failures,exit_code,first_divergence
+full_offbyone,True,6,5,0,150.00ns ERROR    cocotb                             seed=1 first divergence at cycle 11: full 1 != model 0; full=1 but count=7
+empty_offbyone,True,6,6,0,10.00ns ERROR    cocotb                             seed=1 first divergence at cycle 1: empty 0 != model 1; empty=0 but count=0
+ignore_full,True,6,3,0,170.00ns ERROR    cocotb                             seed=1 first divergence at cycle 13: count 9 != model 8; full 0 != model 1; illegal occupancy 9; expected 0..8; rd_data 0xee != head 0x10
+ignore_empty,True,6,3,0,70.00ns ERROR    cocotb                             seed=1 first divergence at cycle 3: count 15 != model 0; empty 0 != model 1; illegal occupancy 15; expected 0..8
+count_wr_dec,True,6,6,0,40.00ns ERROR    cocotb                             seed=1 first divergence at cycle 4: count 15 != model 1; illegal occupancy 15; expected 0..8
+rd_data_wrptr,True,6,6,0,40.00ns ERROR    cocotb                             seed=1 first divergence at cycle 4: rd_data -- != head 0xa5
+mem_corrupt,True,6,6,0,40.00ns ERROR    cocotb                             seed=1 first divergence at cycle 4: rd_data 0xa6 != head 0xa5
+wrptr_wrap_early,True,6,5,0,160.00ns ERROR    cocotb                             seed=1 first divergence at cycle 12: rd_data 0x17 != head 0x10

@@ -1,0 +1,326 @@
+[
+  {
+    "tag": "final_seed1",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_np2lk18u",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed1/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "1",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/final_seed1"
+    },
+    "started_utc": "2026-12-01T00:39:21.249592+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "final_seed7",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_rn_mlq6f",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed7/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/final_seed7"
+    },
+    "started_utc": "2026-12-01T00:39:38.065201+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "final_seed4701",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_p2wgdkbn",
+      "COCOTB_RESULTS_FILE=../evidence/final_seed4701/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "4701",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/final_seed4701"
+    },
+    "started_utc": "2026-12-01T00:39:55.181993+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "repeat_seed1",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_b4n3pfpt",
+      "COCOTB_RESULTS_FILE=../evidence/repeat_seed1/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "1",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/repeat_seed1"
+    },
+    "started_utc": "2026-12-01T00:40:11.944146+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_8_8",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_7f5zws70",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_8_8/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_icarus_8_8"
+    },
+    "started_utc": "2026-12-01T00:40:28.509413+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_1_2",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=1",
+      "FIFO_DEPTH=2",
+      "SIM_BUILD=/tmp/p1_build_nrp8va75",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_1_2/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_icarus_1_2"
+    },
+    "started_utc": "2026-12-01T00:40:45.123709+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_16_3",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=16",
+      "FIFO_DEPTH=3",
+      "SIM_BUILD=/tmp/p1_build_573828t6",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_16_3/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_icarus_16_3"
+    },
+    "started_utc": "2026-12-01T00:41:01.640480+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_icarus_9_16",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=9",
+      "FIFO_DEPTH=16",
+      "SIM_BUILD=/tmp/p1_build_30qz9wsz",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_9_16/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_icarus_9_16"
+    },
+    "started_utc": "2026-12-01T00:41:18.659103+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_8_8",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_8bn_zohp",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_8_8/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_verilator_8_8"
+    },
+    "started_utc": "2026-12-01T00:41:36.880992+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_1_2",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=1",
+      "FIFO_DEPTH=2",
+      "SIM_BUILD=/tmp/p1_build_3hufl20y",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_1_2/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_verilator_1_2"
+    },
+    "started_utc": "2026-12-01T00:41:58.911992+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_16_3",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=16",
+      "FIFO_DEPTH=3",
+      "SIM_BUILD=/tmp/p1_build_l1o8_d6d",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_16_3/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_verilator_16_3"
+    },
+    "started_utc": "2026-12-01T00:42:19.540803+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "matrix_verilator_9_16",
+    "command": [
+      "make",
+      "-C",
+      "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+      "SIM=verilator",
+      "FIFO_WIDTH=9",
+      "FIFO_DEPTH=16",
+      "SIM_BUILD=/tmp/p1_build_vy2slq31",
+      "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_9_16/results.xml"
+    ],
+    "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+    "environment": {
+      "SEED": "7",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "5000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "1",
+      "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_verilator_9_16"
+    },
+    "started_utc": "2026-12-01T00:42:41.472377+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  }
+]

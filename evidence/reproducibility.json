@@ -1,0 +1,19 @@
+{
+  "equal_excluding_wall_s": true,
+  "stimulus_sha256": "91b53fbc22fd1762caf4d8fdd31b0a691fce16115172085dcda0dcd9941e838f",
+  "compared_fields": [
+    "seed",
+    "profile",
+    "width",
+    "depth",
+    "cycles",
+    "closed_at",
+    "closure",
+    "total_observed_cycles",
+    "sb",
+    "checks",
+    "coverage",
+    "stimulus",
+    "stimulus_sha256"
+  ]
+}

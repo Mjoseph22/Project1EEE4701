@@ -1,0 +1,27 @@
+{
+  "tag": "matrix_verilator_16_3",
+  "command": [
+    "make",
+    "-C",
+    "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+    "SIM=verilator",
+    "FIFO_WIDTH=16",
+    "FIFO_DEPTH=3",
+    "SIM_BUILD=/tmp/p1_build_l1o8_d6d",
+    "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_16_3/results.xml"
+  ],
+  "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+  "environment": {
+    "SEED": "7",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/matrix_verilator_16_3"
+  },
+  "started_utc": "2026-12-01T00:42:19.540803+00:00",
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 0,
+  "passed": true
+}

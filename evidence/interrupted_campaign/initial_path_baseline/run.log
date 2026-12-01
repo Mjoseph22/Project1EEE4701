@@ -1,0 +1,5 @@
+make: Entering directory '/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb'
+rm -f /mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/baseline/results.xml
+bash: line 1: v/Project1_Final/evidence/baseline/results.xml: No such file or directory
+make: *** [/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/share/makefiles/Makefile.inc:39: sim] Error 127
+make: Leaving directory '/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb'

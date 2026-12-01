@@ -1,0 +1,9 @@
+{
+  "/home/natalia/craft-vv-student/code/dut/fifo.sv": true,
+  "/home/natalia/craft-vv-student/code/dut/specs/fifo.md": true,
+  "/home/natalia/craft-vv-student/code/lib/models/fifo_model.py": true,
+  "/home/natalia/craft-vv-student/code/tb/fifo/mutants_released.yaml": true,
+  "/home/natalia/craft-vv-student/code/requirements.txt": true,
+  "/home/natalia/craft-vv-student/code/lib/craft_mutate/mutate.py": true,
+  "/home/natalia/craft-vv-student/code/lib/craft_mutate/__init__.py": true
+}

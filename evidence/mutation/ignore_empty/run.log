@@ -1,0 +1,116 @@
+make: Entering directory '/home/natalia/Project1EEE4701/tb'
+rm -f ../evidence/mutation/ignore_empty/results.xml
+"make" -f Makefile ../evidence/mutation/ignore_empty/results.xml
+make[1]: Entering directory '/home/natalia/Project1EEE4701/tb'
+/usr/bin/iverilog -o /tmp/p1_build_3114lwhv/sim.vvp -D COCOTB_SIM=1 -s fifo -g2012 -Pfifo.WIDTH=8 -Pfifo.DEPTH=8 -f /tmp/p1_build_3114lwhv/cmds.f  /tmp/p1_mut_jptlsqo0/fifo.sv
+rm -f ../evidence/mutation/ignore_empty/results.xml
+MODULE=test_fifo TESTCASE= TOPLEVEL=fifo TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   /tmp/p1_build_3114lwhv/sim.vvp  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at /home/natalia/craft-vv-student/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796086243
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_reset_values
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_overflow_underflow
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_simultaneous_boundaries
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_wrap_all_offsets
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_reset_mid_traffic
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_crv
+     0.00ns INFO     cocotb.regression                  running test_reset_values (1/6)
+                                                          F1: after reset count=0, empty=1, full=0, and an idle cycle keeps it.
+    40.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_reset_values cycles=4
+    40.00ns INFO     cocotb.regression                  test_reset_values passed
+    40.00ns INFO     cocotb.regression                  running test_overflow_underflow (2/6)
+                                                          F2 F3 F5: reads while empty are ignored, writes while full are dropped.
+    70.00ns ERROR    cocotb                             seed=1 first divergence at cycle 3: count 15 != model 0; empty 0 != model 1; illegal occupancy 15; expected 0..8
+                                                          last cycles (cycle rst wr rd wr_data | count full empty rd_data):
+                                                                 1 1 0 0 0x00 | 0 0 1 0xa5
+                                                                 2 1 0 0 0x00 | 0 0 1 0xa5
+                                                                 3 0 0 1 0x00 | 15 0 0 --
+    70.00ns INFO     cocotb.regression                  test_overflow_underflow failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/natalia/Project1EEE4701/tb/test_fifo.py", line 71, in test_overflow_underflow
+                                                            await env.cycle(0, 1)                               # read-while-empty
+                                                            ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/natalia/Project1EEE4701/tb/fifo_env.py", line 163, in cycle
+                                                            do_wr, do_rd = self.sb.update(obs)
+                                                                           ^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/natalia/Project1EEE4701/tb/fifo_env.py", line 115, in update
+                                                            raise AssertionError(f"cycle {obs.cycle}: " + "; ".join(errs))
+                                                        AssertionError: cycle 3: count 15 != model 0; empty 0 != model 1; illegal occupancy 15; expected 0..8
+    70.00ns INFO     cocotb.regression                  running test_simultaneous_boundaries (3/6)
+                                                          F4: r+w at empty (only the write happens, rule 3), mid (both, count
+                                                          unchanged, rule 4), and full (only the read happens, rule 2).
+   100.00ns ERROR    cocotb                             seed=1 first divergence at cycle 3: count 0 != model 1; empty 1 != model 0; rd_data -- != head 0x77
+                                                          last cycles (cycle rst wr rd wr_data | count full empty rd_data):
+                                                                 1 1 0 0 0x00 | 0 0 1 0xa5
+                                                                 2 1 0 0 0x00 | 0 0 1 0xa5
+                                                                 3 0 1 1 0x77 | 0 0 1 --
+   100.00ns INFO     cocotb.regression                  test_simultaneous_boundaries failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/natalia/Project1EEE4701/tb/test_fifo.py", line 89, in test_simultaneous_boundaries
+                                                            obs = await env.cycle(1, 1, 0x77 & MASK)                # r+w on empty
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/natalia/Project1EEE4701/tb/fifo_env.py", line 163, in cycle
+                                                            do_wr, do_rd = self.sb.update(obs)
+                                                                           ^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/natalia/Project1EEE4701/tb/fifo_env.py", line 115, in update
+                                                            raise AssertionError(f"cycle {obs.cycle}: " + "; ".join(errs))
+                                                        AssertionError: cycle 3: count 0 != model 1; empty 1 != model 0; rd_data -- != head 0x77
+   100.00ns INFO     cocotb.regression                  running test_wrap_all_offsets (4/6)
+                                                          F6 F7: pointers lap the memory from every starting offset; order holds.
+  4760.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_wrap_all_offsets cycles=466
+  4760.00ns INFO     cocotb.regression                  test_wrap_all_offsets passed
+  4760.00ns INFO     cocotb.regression                  running test_reset_mid_traffic (5/6)
+                                                          F1 F8: a reset mid-stream empties the FIFO and leaves no stale state.
+                                                          Enables are held high during the reset edge: reset must win.
+  5400.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_reset_mid_traffic cycles=64
+  5400.01ns INFO     cocotb.regression                  test_reset_mid_traffic passed
+  5400.01ns INFO     cocotb.regression                  running test_crv (6/6)
+                                                          F1-F9: seeded constrained-random run to coverage closure, then a soak.
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/field_scalar_model.py:93: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  self.val.v = int(val)
+  5420.01ns INFO     cocotb.fifo                        CRV seed=1 profile=closure WIDTH=8 DEPTH=8 soak=200 max=5000
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/value_scalar.py:80: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  v = int(rhs)
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/variable_bound_expr_max_propagator.py:19: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return int(self.max_e.val())
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/expr_literal_model.py:42: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Const(int(self.val()), ctx_width)
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/expr_partselect_model.py:40: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Slice(
+  5460.01ns ERROR    cocotb                             seed=1 first divergence at cycle 6: count 15 != model 0; empty 0 != model 1; illegal occupancy 15; expected 0..8
+                                                          last cycles (cycle rst wr rd wr_data | count full empty rd_data):
+                                                                 1 1 0 0 0x00 | 0 0 1 0x01
+                                                                 2 1 0 0 0x00 | 0 0 1 0x01
+                                                                 3 0 0 0 0x00 | 0 0 1 0x01
+                                                                 4 0 1 0 0x8f | 1 0 0 0x8f
+                                                                 5 0 0 1 0x9b | 0 0 1 0x02
+                                                                 6 0 0 1 0x55 | 15 0 0 0x03
+  5460.01ns ERROR    cocotb.fifo                        CRV failure: SEED=1 profile=closure cycle=3 mode=DRAIN -- rerun with SEED=1
+  5460.01ns INFO     cocotb.regression                  test_crv failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/natalia/Project1EEE4701/tb/test_fifo.py", line 252, in test_crv
+                                                            await env.cycle(wr, rd, data, rst)
+                                                          File "/home/natalia/Project1EEE4701/tb/fifo_env.py", line 163, in cycle
+                                                            do_wr, do_rd = self.sb.update(obs)
+                                                                           ^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/natalia/Project1EEE4701/tb/fifo_env.py", line 115, in update
+                                                            raise AssertionError(f"cycle {obs.cycle}: " + "; ".join(errs))
+                                                        AssertionError: cycle 6: count 15 != model 0; empty 0 != model 1; illegal occupancy 15; expected 0..8
+  5460.01ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** test_fifo.test_reset_values              PASS          40.00           0.00      29673.92  **
+                                                        ** test_fifo.test_overflow_underflow        FAIL          30.00           0.01       2484.32  **
+                                                        ** test_fifo.test_simultaneous_boundaries   FAIL          30.00           0.00      57563.27  **
+                                                        ** test_fifo.test_wrap_all_offsets          PASS        4660.00           0.07      67727.67  **
+                                                        ** test_fifo.test_reset_mid_traffic         PASS         640.00           0.01      77911.38  **
+                                                        ** test_fifo.test_crv                       FAIL          60.00           0.03       2117.98  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=6 PASS=3 FAIL=3 SKIP=0                         5460.01           0.31      17514.15  **
+                                                        ************************************************************************************************
+                                                        
+make[1]: Leaving directory '/home/natalia/Project1EEE4701/tb'
+make: Leaving directory '/home/natalia/Project1EEE4701/tb'

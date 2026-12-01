@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "coverage_baseline",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_av_xd38z",
+      "COCOTB_RESULTS_FILE=../evidence/coverage_baseline/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "1",
+      "CRV_PROFILE": "baseline",
+      "MAX_CYCLES": "2000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "0",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/coverage_baseline"
+    },
+    "started_utc": "2026-12-01T00:48:53.720686+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  },
+  {
+    "tag": "improved_random",
+    "command": [
+      "make",
+      "-C",
+      "/home/natalia/Project1EEE4701/tb",
+      "SIM=icarus",
+      "FIFO_WIDTH=8",
+      "FIFO_DEPTH=8",
+      "SIM_BUILD=/tmp/p1_build_1kvmcs7g",
+      "COCOTB_RESULTS_FILE=../evidence/improved_random/results.xml"
+    ],
+    "cwd": "/home/natalia/Project1EEE4701",
+    "environment": {
+      "SEED": "1",
+      "CRV_PROFILE": "closure",
+      "MAX_CYCLES": "2000",
+      "SOAK": "200",
+      "CRV_REQUIRE_CLOSURE": "0",
+      "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/improved_random"
+    },
+    "started_utc": "2026-12-01T00:49:05.413955+00:00",
+    "exit_code": 0,
+    "tests": 6,
+    "failures": 0,
+    "passed": true
+  }
+]

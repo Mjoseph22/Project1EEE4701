@@ -1,0 +1,58 @@
+{
+  "HOLD_FULL": {
+    "cycles": 1407,
+    "wr_measured": 61.762615493958776,
+    "rd_measured": 40.014214641080315,
+    "wr_intended": 65,
+    "rd_intended": 40
+  },
+  "DRAIN": {
+    "cycles": 1324,
+    "wr_measured": 14.879154078549849,
+    "rd_measured": 87.99093655589124,
+    "wr_intended": 15,
+    "rd_intended": 85
+  },
+  "BURST_RD": {
+    "cycles": 1155,
+    "wr_measured": 0.0,
+    "rd_measured": 100.0,
+    "wr_intended": 0,
+    "rd_intended": 100
+  },
+  "HOLD_EMPTY": {
+    "cycles": 1491,
+    "wr_measured": 39.97317236753857,
+    "rd_measured": 63.715627095908786,
+    "wr_intended": 40,
+    "rd_intended": 65
+  },
+  "MIXED": {
+    "cycles": 1496,
+    "wr_measured": 68.58288770053476,
+    "rd_measured": 70.32085561497327,
+    "wr_intended": 70,
+    "rd_intended": 70
+  },
+  "BURST_WR": {
+    "cycles": 1464,
+    "wr_measured": 100.0,
+    "rd_measured": 0.0,
+    "wr_intended": 100,
+    "rd_intended": 0
+  },
+  "IDLE": {
+    "cycles": 1306,
+    "wr_measured": 16.385911179173046,
+    "rd_measured": 16.539050535987748,
+    "wr_intended": 15,
+    "rd_intended": 15
+  },
+  "FILL": {
+    "cycles": 1237,
+    "wr_measured": 86.2570735650768,
+    "rd_measured": 16.08730800323363,
+    "wr_intended": 85,
+    "rd_intended": 15
+  }
+}

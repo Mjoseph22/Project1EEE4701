@@ -1,0 +1,1458 @@
+# EEE 4701 – Project 1: Final Integration, Verification, Historical Evidence, and Submission
+
+## 1. Primary objective
+
+Complete the existing three-person team project for EEE 4701, **Constrained-Random Verification of a Synchronous FIFO**, according to the official Project 1 assignment instructions and grading contract.
+
+This is NOT a project that should be rewritten from scratch. Significant work was previously completed by individual team members, but coordination and integration delays prevented us from confirming a complete final submission.
+
+I am Person 1, Natalia Arosemena. My original individual project materials, implementation, documentation, and testing evidence were prepared on November 10, 2026.
+
+Your objective is to:
+
+- Preserve all original individual and team work.
+- Establish a documented and evidence-based development timeline.
+- Audit the existing team repository.
+- Integrate the individual contributions.
+- Complete missing technical requirements.
+- Execute and validate the entire verification environment.
+- Complete the final report and supporting documentation.
+- Package everything for submission to the professor.
+- Prepare an email explaining the original work, integration delays, and subsequent completion.
+
+Execute the work autonomously rather than simply providing instructions or proposing changes.
+
+---
+
+## 2. Confirmed workspace and environment
+
+### Windows-accessible workspace
+
+```
+\\wsl.localhost\Ubuntu\home\natalia\Project1EEE4701
+```
+
+### WSL Linux workspace
+
+```
+/home/natalia/Project1EEE4701
+```
+
+### Team GitHub repository
+
+```
+https://github.com/Mjoseph22/Project1EEE4701
+```
+
+The repository has already been successfully cloned.
+
+### Git branch
+
+```
+final-integration
+```
+
+This branch was created from the original team `main` branch.
+
+Perform all new development on `final-integration`. Do not modify the original `main` branch or push anything to GitHub without my explicit permission.
+
+### Existing course repository
+
+```
+/home/natalia/craft-vv-student
+```
+
+### Existing Python environment
+
+```
+/home/natalia/craft-vv-student/.venv
+```
+
+### Original project materials
+
+```
+/home/natalia/Project1EEE4701/original_materials/
+```
+
+This directory contains:
+
+- `project1_staging.zip`
+- `GITHUB FILES.pdf`
+- `Project 1 - Simulation Seam.pdf`
+
+Inspect all files before beginning. Account for minor filename variations if necessary.
+
+### Toolchain
+
+The following environment has already been successfully verified in Ubuntu:
+
+```bash
+cd /home/natalia/Project1EEE4701
+source /home/natalia/craft-vv-student/.venv/bin/activate
+
+which python
+which iverilog
+which verilator
+
+python -c "import cocotb, vsc, cocotb_coverage"
+```
+
+Expected executable locations:
+
+```
+/home/natalia/craft-vv-student/.venv/bin/python
+/usr/bin/iverilog
+/usr/bin/verilator
+```
+
+Use the existing pinned course environment. Do not reinstall dependencies or create another virtual environment unless an actual unresolved dependency requires it.
+
+### IMPORTANT: Windows versus WSL execution
+
+The Codex application may be running from Windows even though the project is stored in WSL.
+
+All simulation, mutation testing, Python dependency management, and Linux build commands must execute inside Ubuntu.
+
+If your shell is Windows PowerShell, invoke Linux commands through WSL, for example:
+
+```powershell
+wsl.exe -d Ubuntu -- bash -lc 'cd /home/natalia/Project1EEE4701 && source /home/natalia/craft-vv-student/.venv/bin/activate && git status'
+```
+
+If your shell is already Bash inside Ubuntu, execute commands directly.
+
+Do not move the project into `/mnt/c/` or create a competing Windows-based implementation.
+
+---
+
+## 3. Safety and recovery checkpoint
+
+A previous Codex execution was interrupted because I was concerned it might make changes in the wrong environment.
+
+Before modifying anything:
+
+1. Verify the current working directory.
+2. Verify the active Git branch.
+3. Run `git status --short`.
+4. Inspect existing tracked and untracked changes.
+5. Determine whether the interrupted Codex session modified any files.
+6. Preserve any existing changes before proceeding.
+7. Record the original repository tree.
+8. Verify that the original materials are present.
+9. Verify the original course environment and toolchain.
+
+Useful commands:
+
+```bash
+pwd
+git status
+git branch -avv
+git remote -v
+git log --all --format=fuller
+git diff
+git diff --cached
+git ls-files
+ls -lah original_materials
+```
+
+Do not execute destructive commands such as:
+
+```bash
+git reset --hard
+git clean -fd
+git push --force
+```
+
+Do not delete or overwrite uncommitted user work.
+
+If earlier changes exist, preserve them in a clearly labeled backup or patch and determine whether they should be incorporated.
+
+Create a progress document named `WORK_PROGRESS.md` after the initial evidence snapshot. Update it at the end of every major phase so that the task can be resumed safely if interrupted.
+
+---
+
+## 4. Preserve historical evidence before implementation
+
+This phase is particularly important because the professor needs to understand the distinction between original project development and subsequent integration work.
+
+### Confirmed original team Git history
+
+The following commits were observed when the original repository was cloned:
+
+#### November 6, 2026 — 6:18:09 PM EST
+
+```
+Commit:
+85f6393c035913bc3424b05cb349dd9963e6ce86
+
+Author:
+Melvin Joseph
+
+Message:
+Initial commit: add legacy hw4/hw5 FIFO tests
+```
+
+#### November 14, 2026 — 2:59:02 PM EST
+
+```
+Commit:
+82045fecc8a0ee6f4de0debdbb926e17d8066457
+
+Author:
+Mjoseph22
+
+Message:
+tb folder code
+```
+
+#### November 14, 2026 — 11:21:42 PM EST
+
+```
+Commit:
+adb63896ed9ba157cc80964faea7c6c3c6cf0b28
+
+Author:
+CWONG25
+
+Message:
+Add files via upload
+```
+
+Verify these commits directly from the repository. Inspect the actual files added or modified by each commit.
+
+Useful commands:
+
+```bash
+git log main --format=fuller
+git log main --stat
+git log main --name-status
+git show --stat 85f6393
+git show --stat 82045fe
+git show --stat adb6389
+```
+
+Do not assume authorship of every line solely from the identity of the person who uploaded it.
+
+### Original individual project evidence
+
+Inspect `original_materials/project1_staging.zip` without modifying it.
+
+The archive is expected to contain my original November 10 implementation and documentation, including:
+
+- Driver and monitor.
+- Directed integration tests.
+- Verification plan.
+- Validation scripts.
+- Simulator regression logs.
+- Released mutant results.
+- Mutation findings.
+- Draft report.
+- AI usage documentation.
+- Contribution documentation.
+- Team handoff instructions.
+- Demo outline.
+
+Extract actual ZIP member timestamps using Python's `zipfile` module or equivalent tools.
+
+Do not use the modification dates of newly extracted files as evidence of original development.
+
+Compute SHA-256 hashes of the original ZIP and relevant original files.
+
+Create an immutable evidence snapshot outside the active implementation.
+
+### Required historical evidence outputs
+
+Create:
+
+```
+historical_evidence/
+    ORIGINAL_FILE_TIMESTAMPS.csv
+    ORIGINAL_SHA256.txt
+    ORIGINAL_GIT_HISTORY.txt
+    ORIGINAL_GIT_FILE_CHANGES.txt
+    ORIGINAL_REPOSITORY_TREE.txt
+    ORIGINAL_VALIDATION_SUMMARY.md
+    ORIGINAL_INTEGRATION_BLOCKERS.md
+    ORIGINAL_GIT_STATUS.txt
+    original_project1_staging.zip
+```
+
+Also create a top-level:
+
+```
+PROJECT_TIMELINE.md
+```
+
+The timeline should identify:
+
+- November 6 initial team repository development.
+- November 10 original Person 1 work.
+- Original documented integration blockers and handoff requirements.
+- November 14 teammate uploads.
+- Subsequent repository integration and completion.
+- Actual dates of newly generated verification evidence.
+
+Where available, include source file paths, original commit hashes, and relevant document excerpts.
+
+Clearly explain the limitations of ZIP timestamps and Git author dates. They are useful historical records but do not independently authenticate every development claim.
+
+### Historical integrity requirements
+
+NEVER:
+
+- Backdate newly generated files.
+- Rewrite original Git history.
+- Fabricate commits.
+- Modify original validation logs.
+- Fabricate teammate contributions.
+- Claim new results existed in November 10 materials.
+- Claim that the project was submitted when submission status is unknown.
+- Invent conversations, communications, or explanations for delays.
+
+Preserve original files separately from newly completed deliverables.
+
+---
+
+## 5. Read and audit the official project requirements
+
+Read the complete `Project 1 - Simulation Seam.pdf` before modifying the implementation.
+
+The assignment requires:
+
+1. Verification plan.
+2. Layered cocotb environment.
+3. Constrained-random stimulus using pyvsc.
+4. Functional coverage closure and convergence argument.
+5. Mutation-quality report.
+6. Four-to-six-page technical report and recorded demo.
+7. Contribution documentation.
+8. Check the Machine documentation.
+9. Security and Trust requirement.
+10. Reproducible execution.
+
+The official grading contract is:
+
+| Grading category | Weight |
+|---|---:|
+| Mutation quality on hidden pool | 35% |
+| Coverage and convergence | 25% |
+| Layered environment | 15% |
+| Report and traceability | 15% |
+| Reproducibility | 10% |
+
+The rubric states that 90% hidden mutation detection earns full credit for the mutation category.
+
+The hidden mutant pool is not available to students. Do not claim any hidden mutation result.
+
+Prioritize mutation effectiveness and functional coverage because they collectively account for 60% of the project grade.
+
+### Required audit
+
+Create `RUBRIC_AUDIT.md` containing:
+
+- Every assignment requirement.
+- Existing source files satisfying the requirement.
+- Original individual contribution, where supported.
+- Existing team contribution, where supported.
+- Missing implementation or evidence.
+- Planned corrective action.
+- Final verification evidence.
+- Final status: complete, partial, blocked, or manual action required.
+
+Update this document throughout execution.
+
+---
+
+## 6. Audit and reconcile all existing source code
+
+Inspect:
+
+- The cloned team repository.
+- The original staging archive.
+- The GitHub source export PDF.
+- The original HW4 and HW5 implementations.
+- The actual course FIFO specification.
+- The provided FIFO RTL.
+- The provided golden FIFO model.
+- The course build system and mutation tooling.
+
+The team repository is expected to contain at least some of the following:
+
+```
+legacy/hw4/
+legacy/hw5/
+tb/Makefile
+tb/fifo_env.py
+tb/test_fifo.py
+crv/fifo_txn.py
+```
+
+Discover the actual repository tree rather than assuming these are the only files.
+
+The existing team `test_fifo.py` references components including:
+
+```
+crv.fifo_txn
+crv.sequences
+coverage_model.fifo_cov
+```
+
+Check whether all referenced modules exist.
+
+If modules are missing, first search available local materials and existing repository history. Implement only the missing components after confirming that they are unavailable.
+
+The existing source code contains substantial layered environment and constrained-random functionality. Reuse it rather than discarding working teammate contributions.
+
+Create `IMPLEMENTATION_INTEGRATION.md` documenting:
+
+- Original files inspected.
+- Implementations retained.
+- Duplicate implementations reconciled.
+- Missing implementations completed.
+- Interfaces changed.
+- Reasons for selecting particular implementations.
+- Original work versus new integration work.
+
+### Protected course files
+
+Do not modify:
+
+- Provided FIFO RTL.
+- Golden FIFO reference model.
+- Official FIFO specification.
+- Official released mutant definitions.
+- Official mutation harness.
+- Previously completed HW4/HW5 files.
+- Unrelated course assignments.
+
+If temporary mutation-specific DUT overrides are required, create isolated temporary copies without altering original course files.
+
+---
+
+## 7. Establish a clean baseline
+
+Before making major technical changes, attempt to execute the existing team testbench.
+
+Inspect the Makefile and available course commands.
+
+Record:
+
+- Exact baseline command.
+- Tool versions.
+- Python versions.
+- Dependency versions.
+- Missing imports.
+- Build failures.
+- Simulation failures.
+- Test failures.
+- Existing passing tests.
+
+Potential commands, subject to inspection of the actual build system:
+
+```bash
+cd /home/natalia/Project1EEE4701
+source /home/natalia/craft-vv-student/.venv/bin/activate
+
+cd tb
+make SIM=icarus CRAFT=/home/natalia/craft-vv-student
+```
+
+Do not assume that the provided Makefile works without inspection.
+
+Save the initial results under:
+
+```
+evidence/baseline/
+```
+
+A failed baseline is useful evidence. Preserve it before repairing the implementation.
+
+Create `evidence/baseline/BASELINE_SUMMARY.md` identifying the initial condition of the repository at the beginning of the final integration process.
+
+---
+
+## 8. Complete the verification plan
+
+Locate and update the original `vplan.md`.
+
+Use the actual FIFO specification as the source of truth. Do not infer the specification solely from the RTL implementation.
+
+Include:
+
+- Feature IDs.
+- Specification references.
+- Requirement descriptions.
+- Priority and risk.
+- Directed test names.
+- Constrained-random test names.
+- Scoreboard checks.
+- Relevant coverage points.
+- Relevant coverage crosses.
+- Expected behavior.
+- Residual risks.
+
+Address all applicable FIFO behaviors:
+
+- Reset and initialization.
+- Empty state.
+- Full state.
+- Occupancy count.
+- Accepted writes.
+- Accepted reads.
+- Rejected writes while full.
+- Ignored reads while empty.
+- Simultaneous read and write at empty.
+- Simultaneous read and write at intermediate occupancy.
+- Simultaneous read and write at full.
+- First-word-fall-through behavior, where applicable.
+- FIFO ordering.
+- Data integrity.
+- Write pointer wraparound.
+- Read pointer wraparound.
+- Reset during occupied traffic.
+- Reset during active read/write requests.
+- Parameterized FIFO width and depth.
+
+If the assignment mentions features such as `almost_full` or optional FWFT modes that are not present in the supplied specification or RTL, explicitly document the discrepancy. Do not invent unavailable signals or modify the DUT to add them.
+
+Trace every final test to at least one verification requirement.
+
+---
+
+## 9. Complete the layered cocotb verification environment
+
+Integrate the existing driver, monitor, reference-queue scoreboard, and environment.
+
+The final implementation must maintain clean separation of responsibilities.
+
+### Driver
+
+The driver must:
+
+- Own clock generation and reset sequencing.
+- Apply input signals at the appropriate time.
+- Ensure input stability before the active clock edge.
+- Support idle, read, write, simultaneous read/write, and reset transactions.
+- Support parameterized data width.
+- Avoid sampling or predicting outputs.
+
+### Monitor
+
+The monitor must:
+
+- Independently observe actual DUT input and output pins.
+- Sample outputs after the appropriate settling time.
+- Capture the input values that the DUT actually received.
+- Handle unresolved values appropriately.
+- Avoid obtaining expected transactions directly from the driver.
+
+The monitor must not simply trust what the driver intended to drive.
+
+### Scoreboard
+
+The scoreboard must:
+
+- Use the provided reference-queue model.
+- Predict occupancy and FIFO state independently of DUT outputs.
+- Check count, full, and empty.
+- Check FIFO ordering.
+- Check valid output/head data.
+- Check reset effects.
+- Check accepted and rejected requests.
+- Report precise first-divergence information.
+
+Where appropriate, check model-independent invariants such as:
+
+- Occupancy remains within its legal range.
+- Empty corresponds to zero occupancy.
+- Full corresponds to maximum occupancy.
+
+Do not check data during states where the actual specification declares it undefined.
+
+A failure should report:
+
+- Test name.
+- Seed.
+- Cycle number.
+- Input transaction.
+- Expected output.
+- Observed output.
+- Relevant recent transaction history.
+
+### Directed tests
+
+Retain and validate existing directed tests, including equivalents of:
+
+```
+test_reset_values
+test_overflow_underflow
+test_simultaneous_boundaries
+test_wrap_all_offsets
+test_reset_mid_traffic
+```
+
+Add missing directed tests only when they correspond to actual uncovered requirements or mutation weaknesses.
+
+Do not weaken tests to make the clean DUT or mutants pass.
+
+---
+
+## 10. Constrained-random stimulus
+
+Complete the pyvsc transaction class and seeded regression.
+
+Reuse the existing team's `FifoTxn` implementation if it is correct.
+
+The available source export shows traffic modes including:
+
+```
+FILL
+DRAIN
+HOLD_FULL
+HOLD_EMPTY
+MIXED
+BURST_WR
+BURST_RD
+IDLE
+HW5_FILL
+HW5_DRAIN
+```
+
+Inspect the actual implementation and preserve useful existing design decisions.
+
+The transaction generator must produce:
+
+- Legal enable combinations.
+- Data within the configured width.
+- Near-empty stress.
+- Near-full stress.
+- Simultaneous read/write traffic.
+- Bursty writes.
+- Bursty reads.
+- Idle traffic.
+- Boundary data values.
+
+Important data patterns include:
+
+- All zeros.
+- All ones.
+- Alternating bits.
+- Unconstrained random data.
+
+Test and measure the actual distributions induced by pyvsc.
+
+Do not assume intended probabilities equal observed probabilities.
+
+The existing code comments identify possible pyvsc distribution and solve-order behavior. Validate these issues against the installed course version and actual results.
+
+### Seed handling
+
+Ensure that:
+
+- Every run logs its seed.
+- A failed seed can be reproduced.
+- The transaction generator and sequencer use deterministic seed handling.
+- Environment variables and command-line arguments are documented.
+- Identical seeds produce identical relevant stimulus and coverage outcomes.
+
+Save actual measured stimulus distributions and regression summaries.
+
+---
+
+## 11. Functional coverage model and coverage closure
+
+Use `cocotb-coverage` to implement or complete a specification-driven functional coverage model.
+
+Inspect whether an existing coverage model is already present before creating one.
+
+Include justified coverpoints and crosses for:
+
+### Occupancy
+
+- Empty.
+- Near-empty.
+- Intermediate occupancy.
+- Near-full.
+- Full.
+- Individual occupancy values where appropriate.
+
+### Operation
+
+- Idle.
+- Write only.
+- Read only.
+- Simultaneous read/write.
+
+### Cross coverage
+
+At minimum, assess:
+
+- Occupancy × requested operation.
+- Occupancy × accepted/rejected operation.
+- Boundary occupancy × simultaneous requests.
+- Data classes × relevant write conditions.
+- Reset × pre-reset occupancy.
+- Reset × relevant active requests.
+- Burst lengths × operation type, where justified.
+
+### Additional behavioral coverage
+
+- Read and write pointer wraparound or externally observable wraparound behavior.
+- Full-to-empty and empty-to-full transitions.
+- Rejected writes.
+- Ignored reads.
+- Recovery after reset.
+- Data ordering and repeated fill/drain sequences.
+
+Define applicable illegal and ignored bins based on the actual FIFO specification.
+
+Do not classify read-while-empty or write-while-full as illegal stimulus if the specification defines those requests as legal but ignored or rejected.
+
+### Coverage target
+
+Determine the official numerical target from available course materials.
+
+If no explicit target is provided, use closure of all justified reachable required bins as the working criterion and clearly identify this as the project's chosen target.
+
+Do not arbitrarily remove difficult reachable bins to obtain 100% coverage.
+
+### Convergence experiment
+
+Run a meaningful baseline constrained-random campaign.
+
+The existing HW5 traffic modes may provide a suitable baseline, but verify their implementation before using them.
+
+Record:
+
+- Initial coverage.
+- Occupancy distribution.
+- Missing bins.
+- Missing crosses.
+- Number of cycles.
+- Seed.
+- Exact commands.
+
+Then improve the constraints or sequencer to target actual remaining holes.
+
+For each iteration, record:
+
+| Iteration | Change | Cycles | Coverage | Remaining holes |
+|---|---|---:|---:|---|
+
+Continue until the required coverage criterion is reached or an actual blocker is identified.
+
+Prefer closing holes through constraint tuning. Justify any directed tests used instead.
+
+If the baseline already closes the coverage model, report that honestly and compare convergence speed or distribution quality instead of fabricating missing bins.
+
+### Coverage deliverables
+
+Create or retain an appropriate structure containing:
+
+```
+coverage_model/
+    fifo_cov.py
+
+evidence/coverage/
+    baseline_coverage.json
+    final_coverage.json
+    baseline_coverage.txt
+    final_coverage.txt
+    convergence.csv
+    convergence.png
+    occupancy_histogram.png
+    operation_distribution.png
+    coverage_report.md
+```
+
+Equivalent existing file organization is acceptable.
+
+All plots must be generated from measured regression results.
+
+---
+
+## 12. Security and Trust requirement
+
+The official assignment requires a coverpoint or assertion for a control combination that is illegal or undefined.
+
+Inspect the actual FIFO specification and determine which control combinations qualify.
+
+Investigate reset while read/write enables are active and simultaneous boundary operations.
+
+If these combinations are explicitly defined and legal, do not falsely label them illegal or undefined.
+
+Instead:
+
+- Verify their specified priority and behavior.
+- Identify any genuinely undefined condition or illegal state invariant supported by the specification.
+- Add an appropriate assertion or coverpoint.
+- Document the rationale.
+- Demonstrate that the relevant assertion or coverage point was exercised.
+
+If the supplied DUT and specification do not expose a meaningful illegal control combination, document that limitation and explain the closest defensible implementation.
+
+Include this requirement in the verification plan, final report, and rubric audit.
+
+---
+
+## 13. Mutation-quality assessment
+
+This category is worth 35% of the project grade.
+
+Locate and inspect the official released FIFO mutant pool and mutation harness in the course repository.
+
+My original November 10 integration evidence reportedly detected all eight released mutants. Confirm that result directly from the original archive.
+
+Treat it as historical evidence only.
+
+The final integrated testbench must undergo a separate mutation campaign.
+
+### Requirements
+
+1. Establish a passing clean-DUT baseline.
+2. Execute the official released mutation campaign against the integrated testbench.
+3. Confirm the total number of released mutants.
+4. Record which mutants were detected.
+5. Record which mutants survived.
+6. Distinguish legitimate test failures from infrastructure failures.
+7. Record first-divergence information.
+8. Preserve exact commands and output logs.
+9. Investigate every released survivor.
+10. Strengthen the tests where necessary without overfitting only to mutant identities.
+
+If the official harness expects a specific course directory structure, create a non-destructive adapter or isolated workspace. Do not replace existing HW4 or HW5 assignments.
+
+### Survivor analysis
+
+The rubric requires analysis of at least two survivors.
+
+If actual released survivors exist, document:
+
+- The underlying fault.
+- Why the suite missed it.
+- Which requirement was inadequately tested.
+- Which stimulus or assertion would detect it.
+- Whether the proposed improvement was implemented and validated.
+
+If all released mutants are detected:
+
+- State that there are no released survivors.
+- Explain that the hidden pool is unavailable.
+- Analyze at least two realistic residual fault classes.
+- Clearly distinguish hypothetical faults from observed survivors.
+
+If useful and consistent with course rules, construct isolated supplementary experimental mutants to investigate residual weaknesses. Keep these separate from official results.
+
+Do not count simulator crashes, missing imports, timeouts, or compilation failures as successful mutant detection without appropriate justification.
+
+### Required outputs
+
+```
+evidence/mutation/
+    clean_baseline.log
+    released_mutation_results.log
+    mutation_summary.csv
+    mutation_analysis.md
+```
+
+Complete `FINDINGS.md` with actual final results.
+
+---
+
+## 14. Reproducibility and parameterization
+
+Execute a final validation matrix using both Icarus and Verilator where supported.
+
+My original project documentation reportedly used these configurations:
+
+| WIDTH | DEPTH |
+|---:|---:|
+| 8 | 8 |
+| 1 | 2 |
+| 16 | 3 |
+| 9 | 16 |
+
+Verify these against the original validation evidence and actual supported DUT parameters.
+
+Attempt to reproduce the original matrix using the final integrated implementation.
+
+Additionally, execute several constrained-random seeds.
+
+Suggested initial seeds:
+
+```
+1
+7
+42
+4701
+4705
+```
+
+Adjust the seed count and cycle budget according to runtime and evidence quality.
+
+At least one seed must be executed twice under identical conditions to establish reproducibility.
+
+Compare deterministic results such as:
+
+- Stimulus hash.
+- Transaction count.
+- Operation distribution.
+- Occupancy distribution.
+- Coverage bins.
+- Coverage closure cycle.
+- Scoreboard checks.
+- Mutation outcomes where relevant.
+
+Do not require identical wall-clock execution time.
+
+Preserve:
+
+- Simulator versions.
+- Python version.
+- Dependency versions.
+- Exact commands.
+- Exit codes.
+- Seeds.
+- Simulation logs.
+- XML test results.
+- Coverage exports.
+- Mutation outputs.
+
+Create `VALIDATION.md` with a concise result matrix and evidence links.
+
+Never report a test as passing unless it was executed successfully.
+
+---
+
+## 15. Check the Machine: AI verification documentation
+
+The assignment explicitly requires AI usage documentation as part of the report.
+
+Preserve the original `ai_log.md` and append a clearly dated final-integration section.
+
+Include:
+
+1. This actual Codex prompt.
+2. AI-generated coverage or constraint proposals.
+3. Predictions about potential implementation errors before testing.
+4. Potential missing coverage crosses.
+5. Potential illegal transaction generation.
+6. Actual observed stimulus distributions.
+7. Actual coverage measurements.
+8. Discrepancies between predicted and observed results.
+9. Corrections performed.
+10. Evidence supporting every measured claim.
+
+Record predictions before executing the associated tests.
+
+Do not retrospectively invent predictions after seeing results.
+
+Distinguish:
+
+- My original student-authored statements.
+- Original AI-generated suggestions.
+- New Codex-generated hypotheses.
+- New measured evidence.
+- Sections requiring my personal review or reflection.
+
+Where the rubric requires a personal student prediction or reflection that is not available, mark it as `STUDENT REVIEW REQUIRED`.
+
+Do not impersonate me or fabricate a personal reflection.
+
+---
+
+## 16. Complete the final technical report
+
+Locate my original November 10 draft report.
+
+Preserve the original PDF and editable source in the historical evidence.
+
+Use that report as the starting point for the final technical report.
+
+The official report must be between four and six pages.
+
+Produce both:
+
+```
+REPORT.md
+REPORT.pdf
+```
+
+Use a clear, professional undergraduate engineering report style.
+
+Avoid generic AI-generated filler. Every major claim should be tied to implementation details or measured evidence.
+
+### Recommended report structure
+
+#### Page 1 — Objective and verification planning
+
+- Project objective.
+- FIFO specification.
+- Major verification requirements.
+- Risk prioritization.
+- Requirement traceability.
+
+#### Page 2 — Verification environment
+
+- Layered architecture diagram.
+- Driver responsibilities.
+- Monitor independence.
+- Reference-queue scoreboard.
+- Directed verification strategy.
+- Parameterization.
+
+#### Page 3 — Constrained-random stimulus
+
+- Transaction class.
+- Traffic modes and constraints.
+- Seed handling.
+- Intended versus measured probabilities.
+- Occupancy or operation distribution figure.
+
+#### Page 4 — Coverage and convergence
+
+- Coverpoints.
+- Cross coverage.
+- Illegal/ignore bin rationale.
+- Baseline coverage.
+- Actual coverage holes.
+- Constraint improvements.
+- Convergence plot.
+- Final coverage results.
+
+#### Page 5 — Mutation-quality assessment
+
+- Released mutant found/total.
+- Mutation results table.
+- Survivor analysis or honest no-survivor explanation.
+- Residual fault classes.
+- Proposed improvements.
+
+#### Page 6 — Reproducibility, limitations, and conclusion
+
+- Validation matrix.
+- Reproducibility evidence.
+- Security and Trust requirement.
+- Check the Machine summary.
+- Remaining limitations.
+- Final conclusion.
+
+This page allocation is a guideline. Adjust as necessary while keeping the final PDF within the four-to-six-page requirement.
+
+Use diagrams and plots where they meaningfully communicate results.
+
+Do not pad the report with unnecessary content.
+
+Verify the final PDF's page count, formatting, table placement, figure readability, and consistency with measured evidence.
+
+Keep the project timeline as a separate document so the technical report is not dominated by the submission circumstances.
+
+---
+
+## 17. Complete contribution documentation
+
+Locate and preserve the original `CONTRIBUTIONS.md`.
+
+Prepare a final version containing:
+
+### Original project responsibilities
+
+- Person 1: Natalia Arosemena.
+- Person 2: verified name or repository identity.
+- Person 3: verified name or repository identity.
+
+Determine actual responsibilities from:
+
+- Original contribution documentation.
+- Original handoff documentation.
+- Git commit history.
+- Source files.
+- Available supporting evidence.
+
+Do not invent contributions or assume every person authored every file they uploaded.
+
+### Subsequent integration responsibilities
+
+Document separately:
+
+- Integration of previously developed components.
+- Missing module implementation.
+- Final verification plan updates.
+- Coverage closure work.
+- Mutation testing.
+- Final report completion.
+- Evidence packaging.
+- AI-assisted development and verification.
+
+Identify newly completed work as subsequent integration rather than original November 10 work.
+
+Flag teammate contributions requiring confirmation.
+
+The final contribution document should be factual and non-accusatory.
+
+---
+
+## 18. Prepare the demonstration
+
+The assignment requires a short recorded demonstration.
+
+Prepare `DEMO.md` with:
+
+- Exact runnable commands.
+- Expected verified outputs.
+- Files to show.
+- Suggested narration.
+- Recommended screen-recording sequence.
+
+Create a demonstration run that is reasonably fast but still shows meaningful actual verification results.
+
+Suggested demonstration duration: three to five minutes, unless course instructions specify otherwise.
+
+### Demonstration sequence
+
+1. Introduce the FIFO and verification objectives.
+2. Show the verification plan.
+3. Explain the driver, monitor, and scoreboard.
+4. Execute directed tests.
+5. Execute a seeded constrained-random test.
+6. Show measured coverage.
+7. Explain coverage convergence.
+8. Show mutation results.
+9. Explain residual limitations and reproducibility.
+
+Clearly distinguish a live test demonstration from previously generated results being displayed.
+
+If available, prepare an optional waveform for demonstrating a relevant FIFO behavior or detected mutation.
+
+Do not fabricate a video or upload link.
+
+Create:
+
+```
+DEMO_LINK.md
+```
+
+Leave a clearly labeled placeholder for the actual recorded demo URL.
+
+Mark the recording as a manual remaining action in the final audit.
+
+---
+
+## 19. Optional undergraduate bonus
+
+Only after completing and validating the required undergraduate deliverables, investigate the optional graduate extension.
+
+The official assignment identifies this extension as optional bonus work for EEE 4701.
+
+If feasible, complete:
+
+- Measured occupancy histogram.
+- Comparison against a uniform distribution.
+- Probability analysis of reaching a named boundary condition within N draws.
+- Relationship between coverage closure and mutation detection across regressions.
+
+Use mathematically justified assumptions. Do not assume independent draws when the FIFO state or sequencer introduces dependencies.
+
+Clearly label this work as optional bonus material.
+
+Do not prioritize bonus work over required implementation, validation, documentation, or report completion.
+
+---
+
+## 20. Final submission organization
+
+Maintain the working Git repository and produce a separate clean final submission directory.
+
+A suggested structure is:
+
+```
+Project1_Final/
+    README.md
+    vplan.md
+
+    tb/
+        Makefile
+        fifo_env.py
+        test_fifo.py
+
+    crv/
+        fifo_txn.py
+        sequences.py
+
+    coverage_model/
+        fifo_cov.py
+
+    scripts/
+
+    evidence/
+        baseline/
+        simulation/
+        coverage/
+        mutation/
+        reproducibility/
+
+    historical_evidence/
+        original_project1_staging.zip
+        ORIGINAL_FILE_TIMESTAMPS.csv
+        ORIGINAL_SHA256.txt
+        ORIGINAL_GIT_HISTORY.txt
+        ORIGINAL_GIT_FILE_CHANGES.txt
+        ORIGINAL_VALIDATION_SUMMARY.md
+        ORIGINAL_INTEGRATION_BLOCKERS.md
+
+    FINDINGS.md
+    REPORT.md
+    REPORT.pdf
+    ai_log.md
+    CONTRIBUTIONS.md
+    PROJECT_TIMELINE.md
+    IMPLEMENTATION_INTEGRATION.md
+    RUBRIC_AUDIT.md
+    VALIDATION.md
+    DEMO.md
+    DEMO_LINK.md
+    EMAIL_DRAFT.txt
+```
+
+Adapt this structure to the actual existing build system.
+
+Include all project-specific source code required to reproduce the results.
+
+Document any required course repository dependencies instead of unnecessarily duplicating protected course files.
+
+Exclude:
+
+- Virtual environments.
+- Credentials.
+- Access tokens.
+- Unrelated personal files.
+- Unnecessary simulator build artifacts.
+- Python cache files.
+- Unrelated homework.
+- Recursive copies of submission archives.
+
+Preserve meaningful original logs and evidence.
+
+Create:
+
+```
+Project1_Final_Submission.zip
+```
+
+Verify that the ZIP extracts correctly.
+
+If practical, extract a fresh copy into an isolated temporary directory and execute a clean smoke test to ensure the packaged implementation is actually reproducible.
+
+Do not include claims of completion for any remaining unverified requirement.
+
+---
+
+## 21. Prepare an email to the professor
+
+Create `EMAIL_DRAFT.txt`.
+
+Use a professional, concise, accountable tone.
+
+The email should explain:
+
+- The project was developed by three team members.
+- Substantial original development occurred throughout November.
+- My original individual work is documented in the November 10 archive.
+- The original team repository contains November 6 and November 14 commits.
+- Integration and coordination delays prevented confirmation of a complete final submission.
+- I subsequently worked to consolidate and complete the available team materials.
+- Original work and newly completed work are clearly separated.
+- The final submission package contains the technical implementation and validation evidence.
+- The original archive and project timeline are provided for transparency.
+
+Include:
+
+- Original GitHub repository link.
+- Final submission package filename.
+- Final report filename.
+- Original archive filename.
+- Project timeline filename.
+- Actual verified final results.
+- Demo link placeholder.
+
+Request that the professor consider the submitted materials and individual contributions when evaluating the project.
+
+Do not claim that all original work was completed before the deadline unless that can actually be established.
+
+Do not blame individual teammates or invent reasons for their delays.
+
+Do not claim the completed final submission has already been accepted.
+
+Do not send the email.
+
+---
+
+## 22. Final Git handling
+
+All new work must remain on:
+
+```
+final-integration
+```
+
+Preserve the original `main` branch.
+
+Create meaningful local commits if Git author configuration is already available.
+
+Suggested commit separation:
+
+1. Preserve original project evidence and audit.
+2. Integrate verification environment.
+3. Complete constrained-random stimulus and coverage.
+4. Validate mutation effectiveness and reproducibility.
+5. Complete technical report and final documentation.
+
+Use actual current timestamps.
+
+Do not configure fabricated author identities.
+
+Do not push changes to GitHub without my approval.
+
+Before finishing, report:
+
+```bash
+git status
+git log --oneline --decorate -10
+git diff --stat main...final-integration
+```
+
+---
+
+## 23. Final quality-control checklist
+
+Before declaring the project finished, confirm each applicable requirement:
+
+- [ ] Original team Git history preserved.
+- [ ] Original individual archive preserved.
+- [ ] Historical timestamps extracted.
+- [ ] Historical evidence hashes generated.
+- [ ] Previous interrupted work safely handled.
+- [ ] Project timeline completed.
+- [ ] Original integration blockers documented.
+- [ ] Verification plan completed.
+- [ ] Requirements traced to actual tests.
+- [ ] Driver completed.
+- [ ] Independent monitor completed.
+- [ ] Reference-queue scoreboard completed.
+- [ ] Directed tests executed.
+- [ ] Constrained-random stimulus executed.
+- [ ] Stimulus distributions measured.
+- [ ] Functional coverage model implemented.
+- [ ] Relevant coverpoints and crosses implemented.
+- [ ] Illegal and ignored bins justified.
+- [ ] Coverage convergence measured.
+- [ ] Coverage holes analyzed.
+- [ ] Released mutation campaign executed.
+- [ ] Mutation found/total documented.
+- [ ] Survivor analysis or honest alternative completed.
+- [ ] Security and Trust requirement addressed.
+- [ ] Repeated-seed reproducibility verified.
+- [ ] Parameterization validated.
+- [ ] Original AI log preserved.
+- [ ] Final AI verification documentation appended.
+- [ ] Final contribution document completed.
+- [ ] Final technical report is four to six pages.
+- [ ] Final PDF inspected.
+- [ ] Demo commands and narration prepared.
+- [ ] Submission package created.
+- [ ] Submission package verified.
+- [ ] Email draft prepared.
+- [ ] Original main branch unchanged.
+- [ ] Protected course files unchanged.
+- [ ] Remaining manual or blocked actions documented.
+
+Do not mark an item complete merely because a file exists.
+
+---
+
+## 24. Execution and reporting expectations
+
+Execute all accessible phases autonomously.
+
+Do not stop after writing a plan.
+
+Do not request confirmation for ordinary non-destructive implementation changes within the designated working branch.
+
+If a technical issue arises:
+
+1. Preserve the error evidence.
+2. Diagnose the cause.
+3. Attempt an appropriate correction.
+4. Rerun the affected tests.
+5. Document the outcome.
+
+If a requirement cannot be completed, identify the blocker and continue with all other accessible requirements.
+
+Never fabricate results.
+
+Keep `WORK_PROGRESS.md` updated after every major phase.
+
+At completion, provide a structured summary containing:
+
+### Historical preservation
+
+- Original commits preserved.
+- Original files preserved.
+- Original work dates.
+- Documented integration blockers.
+- Original validation results.
+
+### Technical integration
+
+- Existing implementations reused.
+- New modules created.
+- Existing files modified.
+- Technical issues resolved.
+
+### Final measured results
+
+- Directed tests passed/total.
+- Simulator configurations passed/total.
+- Total checked cycles.
+- Seeds tested.
+- Final functional coverage.
+- Coverage holes remaining.
+- Baseline versus final convergence.
+- Released mutation found/total.
+- Actual survivor findings.
+- Reproducibility results.
+
+### Rubric compliance
+
+Report each grading category and the evidence satisfying it.
+
+Do not predict an official grade or claim a hidden mutation score.
+
+### Final deliverables
+
+Provide exact Linux and Windows-accessible paths for:
+
+- `Project1_Final_Submission.zip`
+- `REPORT.pdf`
+- `PROJECT_TIMELINE.md`
+- `CONTRIBUTIONS.md`
+- `RUBRIC_AUDIT.md`
+- `VALIDATION.md`
+- `DEMO.md`
+- `EMAIL_DRAFT.txt`
+
+### Remaining manual actions
+
+Identify anything requiring me to:
+
+- Review personal AI predictions or reflections.
+- Confirm teammate contributions.
+- Record the demonstration.
+- Insert the demonstration URL.
+- Approve a GitHub push.
+- Submit the final package.
+- Send the email.
+
+The final objective is a technically complete, honestly documented, reproducible verification project supported by real measured results and a preserved history of original team development.
+
+Begin with workspace verification, interrupted-session recovery, and historical evidence preservation. Then proceed through the remaining phases.

@@ -1,0 +1,27 @@
+{
+  "tag": "matrix_icarus_16_3",
+  "command": [
+    "make",
+    "-C",
+    "/home/natalia/Project1EEE4701/tb",
+    "SIM=icarus",
+    "FIFO_WIDTH=16",
+    "FIFO_DEPTH=3",
+    "SIM_BUILD=/tmp/p1_build_2xkgsd_n",
+    "COCOTB_RESULTS_FILE=../evidence/matrix_icarus_16_3/results.xml"
+  ],
+  "cwd": "/home/natalia/Project1EEE4701",
+  "environment": {
+    "SEED": "7",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_icarus_16_3"
+  },
+  "started_utc": "2026-12-01T00:51:13.583244+00:00",
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 0,
+  "passed": true
+}

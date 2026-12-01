@@ -1,0 +1,11 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796086262" />
+    <testcase name="test_reset_values" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="54" time="0.0012373924255371094" sim_time_ns="40.001" ratio_time="32326.85054026975" />
+    <testcase name="test_overflow_underflow" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="66" time="0.019450902938842773" sim_time_ns="190.001" ratio_time="9768.235469448293" />
+    <testcase name="test_simultaneous_boundaries" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="84" time="0.002678394317626953" sim_time_ns="200.00099999999998" ratio_time="74671.97741712657" />
+    <testcase name="test_wrap_all_offsets" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="108" time="0.0041081905364990234" sim_time_ns="340.00100000000003" ratio_time="82761.74071754397" />
+    <testcase name="test_reset_mid_traffic" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="125" time="0.003663301467895508" sim_time_ns="280.0010000000001" ratio_time="76434.05885479989" />
+    <testcase name="test_crv" classname="test_fifo" file="/home/natalia/Project1EEE4701/tb/test_fifo.py" lineno="227" time="10.42226767539978" sim_time_ns="22110.001" ratio_time="2121.4194154874167" />
+  </testsuite>
+</testsuites>

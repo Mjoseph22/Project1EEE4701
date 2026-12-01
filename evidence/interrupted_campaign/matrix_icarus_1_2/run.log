@@ -1,0 +1,87 @@
+make: Entering directory '/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb'
+rm -f ../evidence/matrix_icarus_1_2/results.xml
+"make" -f Makefile ../evidence/matrix_icarus_1_2/results.xml
+make[1]: Entering directory '/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb'
+/usr/bin/iverilog -o /tmp/p1_build_nrp8va75/sim.vvp -D COCOTB_SIM=1 -s fifo -g2012 -Pfifo.WIDTH=1 -Pfifo.DEPTH=2 -f /tmp/p1_build_nrp8va75/cmds.f  /home/natalia/craft-vv-student/code/dut/fifo.sv
+rm -f ../evidence/matrix_icarus_1_2/results.xml
+MODULE=test_fifo TESTCASE= TOPLEVEL=fifo TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   /tmp/p1_build_nrp8va75/sim.vvp  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at /home/natalia/craft-vv-student/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796085648
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_reset_values
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_overflow_underflow
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_simultaneous_boundaries
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_wrap_all_offsets
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_reset_mid_traffic
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_crv
+     0.00ns INFO     cocotb.regression                  running test_reset_values (1/6)
+                                                          F1: after reset count=0, empty=1, full=0, and an idle cycle keeps it.
+    40.00ns INFO     cocotb.regression                  test_reset_values passed
+    40.00ns INFO     cocotb.regression                  running test_overflow_underflow (2/6)
+                                                          F2 F3 F5: reads while empty are ignored, writes while full are dropped.
+   230.00ns INFO     cocotb.regression                  test_overflow_underflow passed
+   230.00ns INFO     cocotb.regression                  running test_simultaneous_boundaries (3/6)
+                                                          F4: r+w at empty (only the write happens, rule 3), mid (both, count
+                                                          unchanged, rule 4), and full (only the read happens, rule 2).
+   430.00ns INFO     cocotb.regression                  test_simultaneous_boundaries passed
+   430.00ns INFO     cocotb.regression                  running test_wrap_all_offsets (4/6)
+                                                          F6 F7: pointers lap the memory from every starting offset; order holds.
+   730.00ns INFO     cocotb.regression                  test_wrap_all_offsets passed
+   730.00ns INFO     cocotb.regression                  running test_reset_mid_traffic (5/6)
+                                                          F1 F8: a reset mid-stream empties the FIFO and leaves no stale state.
+                                                          Enables are held high during the reset edge: reset must win.
+  1010.00ns INFO     cocotb.regression                  test_reset_mid_traffic passed
+  1010.00ns INFO     cocotb.regression                  running test_crv (6/6)
+                                                          F1-F9: seeded constrained-random run to coverage closure, then a soak.
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/field_scalar_model.py:93: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  self.val.v = int(val)
+  1030.01ns INFO     cocotb.fifo                        CRV seed=7 profile=closure WIDTH=1 DEPTH=2 soak=200 max=5000
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/value_scalar.py:80: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  v = int(rhs)
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/variable_bound_expr_max_propagator.py:19: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return int(self.max_e.val())
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/expr_literal_model.py:42: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Const(int(self.val()), ctx_width)
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/expr_partselect_model.py:40: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Slice(
+ 23120.01ns INFO     cocotb.fifo                        
+                                                          seed=7 profile=closure cycles=2200 closed_at=2000 scoreboard_checks=2211 stats={'writes': 586, 'reads': 567, 'dropped_writes': 462, 'ignored_reads': 480, 'resets': 23} wall=12.4s
+                                                        Coverage (66, 66); holes: {}
+                                                        
+                                                          convergence:
+                                                        [{'cycle': 52, 'hit': 47, 'total': 66, 'percent': 71.21212121212122}, {'cycle': 102, 'hit': 49, 'total': 66, 'percent': 74.24242424242425}, {'cycle': 152, 'hit': 49, 'total': 66, 'percent': 74.24242424242425}, {'cycle': 202, 'hit': 53, 'total': 66, 'percent': 80.3030303030303}, {'cycle': 252, 'hit': 53, 'total': 66, 'percent': 80.3030303030303}, {'cycle': 302, 'hit': 53, 'total': 66, 'percent': 80.3030303030303}, {'cycle': 352, 'hit': 57, 'total': 66, 'percent': 86.36363636363636}, {'cycle': 402, 'hit': 57, 'total': 66, 'percent': 86.36363636363636}, {'cycle': 452, 'hit': 57, 'total': 66, 'percent': 86.36363636363636}, {'cycle': 502, 'hit': 57, 'total': 66, 'percent': 86.36363636363636}, {'cycle': 552, 'hit': 57, 'total': 66, 'percent': 86.36363636363636}, {'cycle': 602, 'hit': 57, 'total': 66, 'percent': 86.36363636363636}, {'cycle': 652, 'hit': 58, 'total': 66, 'percent': 87.87878787878788}, {'cycle': 702, 'hit': 58, 'total': 66, 'percent': 87.87878787878788}, {'cycle': 752, 'hit': 60, 'total': 66, 'percent': 90.9090909090909}, {'cycle': 802, 'hit': 60, 'total': 66, 'percent': 90.9090909090909}, {'cycle': 852, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 902, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 952, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1002, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1052, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1102, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1152, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1202, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1252, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1302, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1352, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1402, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1452, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1502, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1552, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1602, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1652, 'hit': 61, 'total': 66, 'percent': 92.42424242424242}, {'cycle': 1702, 'hit': 62, 'total': 66, 'percent': 93.93939393939394}, {'cycle': 1752, 'hit': 62, 'total': 66, 'percent': 93.93939393939394}, {'cycle': 1802, 'hit': 62, 'total': 66, 'percent': 93.93939393939394}, {'cycle': 1852, 'hit': 62, 'total': 66, 'percent': 93.93939393939394}, {'cycle': 1902, 'hit': 62, 'total': 66, 'percent': 93.93939393939394}, {'cycle': 1952, 'hit': 62, 'total': 66, 'percent': 93.93939393939394}, {'cycle': 2002, 'hit': 62, 'total': 66, 'percent': 93.93939393939394}, {'cycle': 2003, 'hit': 63, 'total': 66, 'percent': 95.45454545454545}, {'cycle': 2005, 'hit': 64, 'total': 66, 'percent': 96.96969696969697}, {'cycle': 2008, 'hit': 65, 'total': 66, 'percent': 98.48484848484848}, {'cycle': 2011, 'hit': 66, 'total': 66, 'percent': 100.0}, {'cycle': 2011, 'hit': 66, 'total': 66, 'percent': 100.0}, {'cycle': 2011, 'hit': 66, 'total': 66, 'percent': 100.0}, {'cycle': 2061, 'hit': 66, 'total': 66, 'percent': 100.0}, {'cycle': 2111, 'hit': 66, 'total': 66, 'percent': 100.0}, {'cycle': 2161, 'hit': 66, 'total': 66, 'percent': 100.0}, {'cycle': 2211, 'hit': 66, 'total': 66, 'percent': 100.0}, {'cycle': 2211, 'hit': 66, 'total': 66, 'percent': 100.0}]
+                                                          last bins to close: [("fifo.reset_cross:(1, 'simul')", 349), ("fifo.reset_cross:(0, 'simul')", 645), ('fifo.reset_op:read', 748), ("fifo.reset_cross:(0, 'read')", 748), ("fifo.reset_cross:(1, 'idle')", 817), ("fifo.reset_cross:(1, 'read')", 1659), ("fifo.reset_cross:(0, 'write')", 2003), ("fifo.reset_cross:(1, 'write')", 2005), ("fifo.reset_cross:(2, 'idle')", 2008), ("fifo.reset_cross:(2, 'read')", 2011)]
+                                                          induced distribution over 2183 transaction cycles:
+                                                          op mix: idle=20.8%  write=31.3%  read=31.5%  simul=16.5%
+                                                          occupancy histogram 0..DEPTH: [696, 783, 704]
+                                                          data classes (writes): {'ones': 498, 'zero': 545}
+                                                          write runs: {'4+': 55, '1': 181, '2-3': 63}   read runs: {'1': 179, '2-3': 67, '4+': 60}
+                                                          resets by occupancy: {'full': 3, 'partial': 7, 'empty': 7}
+                                                          mode         share   P(wr) meas/want   P(rd) meas/want
+                                                          IDLE         15.3%    15.6 / 15          16.5 / 15 
+                                                          HOLD_FULL    13.0%    64.0 / 65          42.4 / 40 
+                                                          HOLD_EMPTY   12.8%    37.6 / 40          63.1 / 65 
+                                                          MIXED        12.6%    70.7 / 70          67.0 / 70 
+                                                          BURST_RD     12.5%     0.0 / 0          100.0 / 100
+                                                          BURST_WR     11.9%   100.0 / 100          0.0 / 0  
+                                                          FILL         11.6%    83.5 / 85          16.9 / 15 
+                                                          DRAIN        10.4%    16.8 / 15          86.7 / 85 
+ 23120.01ns INFO     cocotb.regression                  test_crv passed
+ 23120.01ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** test_fifo.test_reset_values              PASS          40.00           0.00      34233.09  **
+                                                        ** test_fifo.test_overflow_underflow        PASS         190.00           0.01      15337.52  **
+                                                        ** test_fifo.test_simultaneous_boundaries   PASS         200.00           0.00      71132.45  **
+                                                        ** test_fifo.test_wrap_all_offsets          PASS         300.00           0.00      73939.09  **
+                                                        ** test_fifo.test_reset_mid_traffic         PASS         280.00           0.00      73547.68  **
+                                                        ** test_fifo.test_crv                       PASS       22110.00          12.42       1780.55  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                        23120.01          12.79       1807.31  **
+                                                        ************************************************************************************************
+                                                        
+make[1]: Leaving directory '/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb'
+make: Leaving directory '/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb'

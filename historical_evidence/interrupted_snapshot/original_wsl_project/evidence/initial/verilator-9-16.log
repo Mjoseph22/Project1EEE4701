@@ -1,0 +1,15 @@
+rm -f /home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/verilator-9-16.xml
+"make" -f Makefile /home/natalia/craft-vv-student/code/tb/fifo_project1/evidence/verilator-9-16.xml
+make[1]: Entering directory '/home/natalia/craft-vv-student/code/tb/fifo_project1'
+mkdir -p /home/natalia/.vvtemp/project1/verilator-9-16
+/usr/bin/verilator -cc --exe -Mdir /home/natalia/.vvtemp/project1/verilator-9-16 -DCOCOTB_SIM=1 --top-module fifo -GWIDTH=9 -GDEPTH=16 --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /home/natalia/craft-vv-student/code/tb/fifo_project1/../../dut/fifo.sv /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+%Warning-WIDTHEXPAND: /home/natalia/craft-vv-student/code/tb/fifo_project1/../../dut/fifo.sv:27:27: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'cnt' generates 5 bits.
+                                                                                                  : ... note: In instance 'fifo'
+   27 |     assign full    = (cnt == DEPTH);
+      |                           ^~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.032
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Error: Exiting due to 1 warning(s)
+make[1]: *** [/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/share/makefiles/simulators/Makefile.verilator:64: /home/natalia/.vvtemp/project1/verilator-9-16/Vtop.mk] Error 1
+make[1]: Leaving directory '/home/natalia/craft-vv-student/code/tb/fifo_project1'
+make: *** [/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/share/makefiles/Makefile.inc:40: sim] Error 2

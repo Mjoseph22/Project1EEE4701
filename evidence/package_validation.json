@@ -1,0 +1,28 @@
+{
+  "verified_utc": "2026-12-01T01:02:53.075601+00:00",
+  "command": [
+    "make",
+    "-C",
+    "/tmp/p1_submission_extract_21bi9j7x/Project1_Final/tb",
+    "SIM=icarus",
+    "CRAFT=/home/natalia/craft-vv-student",
+    "SIM_BUILD=/tmp/p1_package_build_4w4fs5_t",
+    "COCOTB_RESULTS_FILE=/home/natalia/Project1EEE4701/evidence/package_smoke/results.xml"
+  ],
+  "environment": {
+    "SEED": "42",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "ENABLE_TARGETED_CLOSURE": "1",
+    "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/package_smoke"
+  },
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 0,
+  "extraction_path": "/tmp/p1_submission_extract_21bi9j7x/Project1_Final",
+  "source_manifest_matches": true,
+  "archive_crc_check": "PASS",
+  "method": "Initial ZIP extracted and full six-test suite passed. Only evidence/docs updated afterwards; final packaged source bytes rechecked against tested extraction."
+}

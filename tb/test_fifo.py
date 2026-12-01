@@ -11,6 +11,8 @@ Run:   make            (Icarus)          make SEED=7          make FIFO_DEPTH=5
 Env:   SEED (default 1)   CRV_PROFILE closure|baseline   SOAK (cycles past closure)
        MAX_CYCLES   CRV_REQUIRE_CLOSURE (1/0)   RESULTS_DIR (write reports there)
 """
+import hashlib
+import vsc
 import json
 import os
 import random
@@ -28,6 +30,7 @@ import cocotb
 from fifo_env import DEPTH, MASK, WIDTH, FifoEnv
 from crv.fifo_txn import MODE_NAMES, MODE_PROBS, FifoTxn
 from crv.sequences import ModeSequencer
+from crv.closure import close_holes
 from coverage_model.fifo_cov import FifoCoverage, burst_bin, data_bin, op_bin, zone
 
 SEED = int(os.environ.get("SEED", 1))
@@ -57,6 +60,7 @@ async def test_reset_values(dut):
     obs = await env.cycle(1, 0, 0xA5 & MASK)
     assert (obs.count, obs.empty) == (1, 0) and obs.rd_data == 0xA5 & MASK, \
         f"first write not visible at the head (FWFT): {obs}"
+    dut._log.info("DIRECTED_CHECKS test=test_reset_values cycles=%d", env.sb.checked)
 
 
 @cocotb.test()
@@ -74,6 +78,7 @@ async def test_overflow_underflow(dut):
     for v in (0x5A, 0x6B):
         await env.cycle(1, 0, v & MASK)                     # a stray rd_ptr bump shows here
     await env.drain()
+    dut._log.info("DIRECTED_CHECKS test=test_overflow_underflow cycles=%d", env.sb.checked)
 
 
 @cocotb.test()
@@ -97,6 +102,7 @@ async def test_simultaneous_boundaries(dut):
         obs = await env.cycle(1, 1, (0xB0 + i) & MASK)      # r+w at DEPTH-1: both happen
         assert obs.count == DEPTH - 1, f"r+w at near-full: {obs}"
     await env.drain()
+    dut._log.info("DIRECTED_CHECKS test=test_simultaneous_boundaries cycles=%d", env.sb.checked)
 
 
 @cocotb.test()
@@ -104,13 +110,16 @@ async def test_wrap_all_offsets(dut):
     """F6 F7: pointers lap the memory from every starting offset; order holds."""
     env = await setup(dut)
     for off in range(DEPTH):
+        await env.cycle(rst=1)
         for i in range(off):
             await env.cycle(1, 0, (0x11 * (i + 1)) & MASK)
+            await env.cycle(0, 1)
         for i in range(2 * DEPTH + 1):
             await env.cycle(1, 0, (0x80 + 7 * i + off) & MASK)
             await env.cycle(0, 1)
         await env.fill(0x50 + off)
         await env.drain()
+    dut._log.info("DIRECTED_CHECKS test=test_wrap_all_offsets cycles=%d", env.sb.checked)
 
 
 @cocotb.test()
@@ -139,6 +148,7 @@ async def test_reset_mid_traffic(dut):
     for i in range(DEPTH):
         await env.cycle(1, 0, (0x01 + i) & MASK)
     await env.drain()
+    dut._log.info("DIRECTED_CHECKS test=test_reset_mid_traffic cycles=%d", env.sb.checked)
 
 
 # ------------------------------------------------------------------- CRV
@@ -222,12 +232,14 @@ async def test_crv(dut):
     cov = FifoCoverage()
     env = await setup(dut, coverage=cov)
     txn = FifoTxn(WIDTH)
+    txn.set_randstate(vsc.RandState.mkFromSeed(SEED))
     seq = ModeSequencer(random.Random(SEED * 7919 + 1), DEPTH, PROFILE)
     stats = StimStats()
     dut._log.info(f"CRV seed={SEED} profile={PROFILE} WIDTH={WIDTH} DEPTH={DEPTH} "
                   f"soak={SOAK} max={MAX_CYCLES}")
 
     closed_at = None
+    closure_result = None
     cycle = 0
     try:
         while cycle < MAX_CYCLES:
@@ -239,8 +251,16 @@ async def test_crv(dut):
             stats.add(mode, env.model.count, wr, rd, data, rst)
             await env.cycle(wr, rd, data, rst)
             cycle += 1
+            if PROFILE == 'closure' and cycle == 2000 and os.environ.get('ENABLE_TARGETED_CLOSURE', '1') == '1':
+                # A measured random campaign precedes targeted closure.
+                stats._close_run(None)
+                cov.close_burst(None)
+                cov.checkpoint(cov.cycle)
+                closure_result = await close_holes(env, cov, WIDTH, DEPTH)
+                if cov.closed():
+                    closed_at = cycle
             if cycle % 50 == 0:
-                cov.checkpoint(cycle)
+                cov.checkpoint(cov.cycle)
                 if closed_at is None and cov.closed():
                     closed_at = cycle
             if closed_at is not None and cycle >= closed_at + SOAK:
@@ -249,7 +269,9 @@ async def test_crv(dut):
         dut._log.error(f"CRV failure: SEED={SEED} profile={PROFILE} cycle={cycle} "
                        f"mode={MODE_NAMES[seq.mode]} -- rerun with SEED={SEED}")
         raise
-    cov.checkpoint(cycle)
+    stats._close_run(None)
+    cov.close_burst(None)
+    cov.checkpoint(cov.cycle)
 
     summary = (f"\n  seed={SEED} profile={PROFILE} cycles={cycle} "
                f"closed_at={closed_at} scoreboard_checks={env.sb.checked} "
@@ -262,13 +284,17 @@ async def test_crv(dut):
         tag = f"{PROFILE}_w{WIDTH}_d{DEPTH}_s{SEED}"
         with open(os.path.join(RESULTS_DIR, f"crv_{tag}.json"), "w") as f:
             json.dump({"seed": SEED, "profile": PROFILE, "width": WIDTH, "depth": DEPTH,
-                       "cycles": cycle, "closed_at": closed_at, "sb": env.sb.stats,
+                       "cycles": cycle, "closed_at": closed_at, "closure": closure_result,
+                       "total_observed_cycles": cov.cycle, "sb": env.sb.stats,
                        "checks": env.sb.checked, "wall_s": time.time() - t0,
-                       "coverage": cov.as_dict(), "stimulus": stats.as_dict()}, f, indent=1)
+                       "coverage": cov.as_dict(), "stimulus": stats.as_dict(),
+                       "stimulus_sha256": hashlib.sha256(json.dumps(cov.trace).encode()).hexdigest()}, f, indent=1)
         with open(os.path.join(RESULTS_DIR, f"coverage_{tag}.txt"), "w") as f:
             f.write(summary + "\n" + cov.report() + "\n\n  convergence:\n" + cov.curve_rows()
                     + "\n  last bins to close: " + str(cov.last_to_close()) + "\n" + stats.report() + "\n")
         cov.export_yaml(os.path.join(RESULTS_DIR, f"coverage_{tag}.yml"))
+        with open(os.path.join(RESULTS_DIR, f"trace_{tag}.json"), 'w') as f:
+            json.dump(cov.trace, f)
 
     if REQUIRE_CLOSURE:
         assert closed_at is not None, \

@@ -1,0 +1,72 @@
+[
+  {
+    "run": "final_seed1",
+    "trace_cycles": 2301,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "final_seed42",
+    "trace_cycles": 2322,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "final_seed4701",
+    "trace_cycles": 2296,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "final_seed4705",
+    "trace_cycles": 2312,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "final_seed7",
+    "trace_cycles": 2339,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_icarus_16_3",
+    "trace_cycles": 2214,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_icarus_1_2",
+    "trace_cycles": 2211,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_icarus_8_8",
+    "trace_cycles": 2339,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_icarus_9_16",
+    "trace_cycles": 2740,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_verilator_16_3",
+    "trace_cycles": 2214,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_verilator_1_2",
+    "trace_cycles": 2211,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_verilator_8_8",
+    "trace_cycles": 2339,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "matrix_verilator_9_16",
+    "trace_cycles": 2740,
+    "independent_bin_check": "PASS"
+  },
+  {
+    "run": "repeat_seed1",
+    "trace_cycles": 2301,
+    "independent_bin_check": "PASS"
+  }
+]

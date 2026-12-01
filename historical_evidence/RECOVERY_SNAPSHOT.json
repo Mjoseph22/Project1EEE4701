@@ -1,0 +1,7 @@
+{
+  "created_utc": "20261201T004739Z",
+  "snapshot_path": "/home/natalia/Project1_recovery_20261201T004739Z",
+  "original_main": "adb63896ed9ba157cc80964faea7c6c3c6cf0b28",
+  "prior_changes": "No tracked changes; original_materials untracked. Earlier assistant implementation and tests existed in Windows workspace, copied unchanged to recovery snapshot.",
+  "prior_archive_matches": true
+}

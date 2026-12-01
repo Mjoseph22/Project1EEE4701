@@ -1,0 +1,11 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796086961" />
+    <testcase name="test_reset_values" classname="test_fifo" file="/tmp/p1_submission_extract_21bi9j7x/Project1_Final/tb/test_fifo.py" lineno="54" time="0.0011973381042480469" sim_time_ns="40.001" ratio_time="33408.27445320589" />
+    <testcase name="test_overflow_underflow" classname="test_fifo" file="/tmp/p1_submission_extract_21bi9j7x/Project1_Final/tb/test_fifo.py" lineno="66" time="0.004381418228149414" sim_time_ns="310.00100000000003" ratio_time="70753.57426696415" />
+    <testcase name="test_simultaneous_boundaries" classname="test_fifo" file="/tmp/p1_submission_extract_21bi9j7x/Project1_Final/tb/test_fifo.py" lineno="84" time="0.008210897445678711" sim_time_ns="620.001" ratio_time="75509.52914730393" />
+    <testcase name="test_wrap_all_offsets" classname="test_fifo" file="/tmp/p1_submission_extract_21bi9j7x/Project1_Final/tb/test_fifo.py" lineno="108" time="0.06087470054626465" sim_time_ns="4660.001" ratio_time="76550.70100030157" />
+    <testcase name="test_reset_mid_traffic" classname="test_fifo" file="/tmp/p1_submission_extract_21bi9j7x/Project1_Final/tb/test_fifo.py" lineno="125" time="0.008230447769165039" sim_time_ns="640.0010000000002" ratio_time="77760.16784867184" />
+    <testcase name="test_crv" classname="test_fifo" file="/tmp/p1_submission_extract_21bi9j7x/Project1_Final/tb/test_fifo.py" lineno="227" time="10.622637510299683" sim_time_ns="23220.001" ratio_time="2185.897897531187" />
+  </testsuite>
+</testsuites>

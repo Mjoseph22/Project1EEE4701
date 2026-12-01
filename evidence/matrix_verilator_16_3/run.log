@@ -1,0 +1,109 @@
+make: Entering directory '/home/natalia/Project1EEE4701/tb'
+rm -f ../evidence/matrix_verilator_16_3/results.xml
+"make" -f Makefile ../evidence/matrix_verilator_16_3/results.xml
+make[1]: Entering directory '/home/natalia/Project1EEE4701/tb'
+/usr/bin/verilator -cc --exe -Mdir /tmp/p1_build_wrtldl9q -DCOCOTB_SIM=1 --top-module fifo -Wno-WIDTHEXPAND -GWIDTH=16 -GDEPTH=3 --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /home/natalia/craft-vv-student/code/dut/fifo.sv /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+- Verilator: Built from 0.022 MB sources in 2 modules, into 0.038 MB in 8 C++ files needing 0.000 MB
+- Verilator: Walltime 0.004 s (elab=0.000, cvt=0.002, bld=0.000); cpu 0.004 s on 1 threads; alloced 7.953 MB
+make -C /tmp/p1_build_wrtldl9q  -f Vtop.mk
+make[2]: Entering directory '/tmp/p1_build_wrtldl9q'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -Os  -c -o verilator.o /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_dpi.o /usr/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_vpi.o /usr/share/verilator/include/verilated_vpi.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__DepSet_h84412442__0.cpp Vtop___024root__DepSet_heccd7ead__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__DepSet_h84412442__0__Slow.cpp Vtop___024root__DepSet_heccd7ead__0__Slow.cpp Vtop__Syms.cpp > Vtop__ALL.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -c -o Vtop__ALL.o Vtop__ALL.cpp
+echo "" > Vtop__ALL.verilator_deplist.tmp
+g++    verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[2]: Leaving directory '/tmp/p1_build_wrtldl9q'
+rm -f ../evidence/matrix_verilator_16_3/results.xml
+MODULE=test_fifo TESTCASE= TOPLEVEL=fifo TOPLEVEL_LANG=verilog \
+         /tmp/p1_build_wrtldl9q/Vtop    
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at /home/natalia/craft-vv-student/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Verilator version 5.032 2025-01-01
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796086345
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_reset_values
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_overflow_underflow
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_simultaneous_boundaries
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_wrap_all_offsets
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_reset_mid_traffic
+     0.00ns INFO     cocotb.regression                  Found test test_fifo.test_crv
+     0.00ns INFO     cocotb.regression                  running test_reset_values (1/6)
+                                                          F1: after reset count=0, empty=1, full=0, and an idle cycle keeps it.
+    40.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_reset_values cycles=4
+    40.00ns INFO     cocotb.regression                  test_reset_values passed
+    40.00ns INFO     cocotb.regression                  running test_overflow_underflow (2/6)
+                                                          F2 F3 F5: reads while empty are ignored, writes while full are dropped.
+   250.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_overflow_underflow cycles=21
+   250.00ns INFO     cocotb.regression                  test_overflow_underflow passed
+   250.00ns INFO     cocotb.regression                  running test_simultaneous_boundaries (3/6)
+                                                          F4: r+w at empty (only the write happens, rule 3), mid (both, count
+                                                          unchanged, rule 4), and full (only the read happens, rule 2).
+   510.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_simultaneous_boundaries cycles=26
+   510.00ns INFO     cocotb.regression                  test_simultaneous_boundaries passed
+   510.00ns INFO     cocotb.regression                  running test_wrap_all_offsets (4/6)
+                                                          F6 F7: pointers lap the memory from every starting offset; order holds.
+  1220.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_wrap_all_offsets cycles=71
+  1220.00ns INFO     cocotb.regression                  test_wrap_all_offsets passed
+  1220.00ns INFO     cocotb.regression                  running test_reset_mid_traffic (5/6)
+                                                          F1 F8: a reset mid-stream empties the FIFO and leaves no stale state.
+                                                          Enables are held high during the reset edge: reset must win.
+  1550.00ns INFO     cocotb.fifo                        DIRECTED_CHECKS test=test_reset_mid_traffic cycles=33
+  1550.01ns INFO     cocotb.regression                  test_reset_mid_traffic passed
+  1550.01ns INFO     cocotb.regression                  running test_crv (6/6)
+                                                          F1-F9: seeded constrained-random run to coverage closure, then a soak.
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/field_scalar_model.py:93: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  self.val.v = int(val)
+  1570.01ns INFO     cocotb.fifo                        CRV seed=7 profile=closure WIDTH=16 DEPTH=3 soak=200 max=5000
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/value_scalar.py:80: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  v = int(rhs)
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/variable_bound_expr_max_propagator.py:19: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return int(self.max_e.val())
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/expr_literal_model.py:42: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Const(int(self.val()), ctx_width)
+/home/natalia/craft-vv-student/.venv/lib/python3.12/site-packages/vsc/model/expr_partselect_model.py:40: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Slice(
+ 23690.01ns INFO     cocotb.fifo                        
+                                                          seed=7 profile=closure cycles=2200 closed_at=2000 scoreboard_checks=2214 stats={'writes': 654, 'reads': 622, 'dropped_writes': 462, 'ignored_reads': 372, 'resets': 22} wall=11.2s
+                                                        Coverage (92, 92); holes: {}
+                                                        
+                                                          convergence:
+                                                        [{'cycle': 52, 'hit': 63, 'total': 92, 'percent': 68.47826086956522}, {'cycle': 102, 'hit': 68, 'total': 92, 'percent': 73.91304347826087}, {'cycle': 152, 'hit': 69, 'total': 92, 'percent': 75.0}, {'cycle': 202, 'hit': 71, 'total': 92, 'percent': 77.17391304347827}, {'cycle': 252, 'hit': 71, 'total': 92, 'percent': 77.17391304347827}, {'cycle': 302, 'hit': 72, 'total': 92, 'percent': 78.26086956521739}, {'cycle': 352, 'hit': 76, 'total': 92, 'percent': 82.6086956521739}, {'cycle': 402, 'hit': 76, 'total': 92, 'percent': 82.6086956521739}, {'cycle': 452, 'hit': 78, 'total': 92, 'percent': 84.78260869565217}, {'cycle': 502, 'hit': 80, 'total': 92, 'percent': 86.95652173913044}, {'cycle': 552, 'hit': 80, 'total': 92, 'percent': 86.95652173913044}, {'cycle': 602, 'hit': 80, 'total': 92, 'percent': 86.95652173913044}, {'cycle': 652, 'hit': 80, 'total': 92, 'percent': 86.95652173913044}, {'cycle': 702, 'hit': 81, 'total': 92, 'percent': 88.04347826086956}, {'cycle': 752, 'hit': 81, 'total': 92, 'percent': 88.04347826086956}, {'cycle': 802, 'hit': 83, 'total': 92, 'percent': 90.21739130434783}, {'cycle': 852, 'hit': 83, 'total': 92, 'percent': 90.21739130434783}, {'cycle': 902, 'hit': 84, 'total': 92, 'percent': 91.30434782608695}, {'cycle': 952, 'hit': 84, 'total': 92, 'percent': 91.30434782608695}, {'cycle': 1002, 'hit': 84, 'total': 92, 'percent': 91.30434782608695}, {'cycle': 1052, 'hit': 85, 'total': 92, 'percent': 92.3913043478261}, {'cycle': 1102, 'hit': 86, 'total': 92, 'percent': 93.47826086956522}, {'cycle': 1152, 'hit': 86, 'total': 92, 'percent': 93.47826086956522}, {'cycle': 1202, 'hit': 86, 'total': 92, 'percent': 93.47826086956522}, {'cycle': 1252, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1302, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1352, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1402, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1452, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1502, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1552, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1602, 'hit': 87, 'total': 92, 'percent': 94.56521739130434}, {'cycle': 1652, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 1702, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 1752, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 1802, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 1852, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 1902, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 1952, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 2002, 'hit': 88, 'total': 92, 'percent': 95.65217391304348}, {'cycle': 2005, 'hit': 89, 'total': 92, 'percent': 96.73913043478261}, {'cycle': 2007, 'hit': 90, 'total': 92, 'percent': 97.82608695652173}, {'cycle': 2010, 'hit': 91, 'total': 92, 'percent': 98.91304347826087}, {'cycle': 2014, 'hit': 92, 'total': 92, 'percent': 100.0}, {'cycle': 2014, 'hit': 92, 'total': 92, 'percent': 100.0}, {'cycle': 2014, 'hit': 92, 'total': 92, 'percent': 100.0}, {'cycle': 2064, 'hit': 92, 'total': 92, 'percent': 100.0}, {'cycle': 2114, 'hit': 92, 'total': 92, 'percent': 100.0}, {'cycle': 2164, 'hit': 92, 'total': 92, 'percent': 100.0}, {'cycle': 2214, 'hit': 92, 'total': 92, 'percent': 100.0}, {'cycle': 2214, 'hit': 92, 'total': 92, 'percent': 100.0}]
+                                                          last bins to close: [("fifo.reset_cross:(2, 'read')", 773), ("fifo.reset_cross:(3, 'read')", 875), ("fifo.reset_cross:(1, 'write')", 1025), ("fifo.reset_cross:(3, 'simul')", 1053), ("fifo.reset_cross:(1, 'read')", 1239), ("fifo.reset_cross:(0, 'read')", 1603), ("fifo.reset_cross:(0, 'simul')", 2005), ("fifo.reset_cross:(1, 'simul')", 2007), ("fifo.reset_cross:(2, 'idle')", 2010), ("fifo.reset_cross:(3, 'idle')", 2014)]
+                                                          induced distribution over 2184 transaction cycles:
+                                                          op mix: idle=19.8%  write=34.8%  read=29.4%  simul=16.0%
+                                                          occupancy histogram 0..DEPTH: [542, 464, 506, 672]
+                                                          data classes (writes): {'other': 729, 'alt01': 70, 'alt10': 82, 'ones': 113, 'zero': 116}
+                                                          write runs: {'1': 181, '4+': 54, '2-3': 81}   read runs: {'2-3': 52, '4+': 50, '1': 189}
+                                                          resets by occupancy: {'partial': 9, 'full': 3, 'empty': 4}
+                                                          mode         share   P(wr) meas/want   P(rd) meas/want
+                                                          MIXED        15.2%    71.2 / 70          70.9 / 70 
+                                                          IDLE         14.9%    13.5 / 15          17.2 / 15 
+                                                          BURST_WR     13.9%   100.0 / 100          0.0 / 0  
+                                                          HOLD_FULL    13.5%    64.6 / 65          37.1 / 40 
+                                                          FILL         12.5%    83.1 / 85          17.3 / 15 
+                                                          DRAIN        10.6%    11.7 / 15          85.3 / 85 
+                                                          BURST_RD     10.2%     0.0 / 0          100.0 / 100
+                                                          HOLD_EMPTY    9.2%    40.6 / 40          61.9 / 65 
+ 23690.01ns INFO     cocotb.regression                  test_crv passed
+ 23690.01ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** test_fifo.test_reset_values              PASS          40.00           0.00      26887.24  **
+                                                        ** test_fifo.test_overflow_underflow        PASS         210.00           0.03       7911.76  **
+                                                        ** test_fifo.test_simultaneous_boundaries   PASS         260.00           0.00      56375.27  **
+                                                        ** test_fifo.test_wrap_all_offsets          PASS         710.00           0.01      51198.49  **
+                                                        ** test_fifo.test_reset_mid_traffic         PASS         330.00           0.01      57318.39  **
+                                                        ** test_fifo.test_crv                       PASS       22140.00          11.24       1970.61  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                        23690.01          11.49       2061.68  **
+                                                        ************************************************************************************************
+                                                        
+- :0: Verilog $finish
+make[1]: Leaving directory '/home/natalia/Project1EEE4701/tb'
+make: Leaving directory '/home/natalia/Project1EEE4701/tb'

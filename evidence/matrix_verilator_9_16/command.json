@@ -1,0 +1,27 @@
+{
+  "tag": "matrix_verilator_9_16",
+  "command": [
+    "make",
+    "-C",
+    "/home/natalia/Project1EEE4701/tb",
+    "SIM=verilator",
+    "FIFO_WIDTH=9",
+    "FIFO_DEPTH=16",
+    "SIM_BUILD=/tmp/p1_build_zt9iosp3",
+    "COCOTB_RESULTS_FILE=../evidence/matrix_verilator_9_16/results.xml"
+  ],
+  "cwd": "/home/natalia/Project1EEE4701",
+  "environment": {
+    "SEED": "7",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "5000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "1",
+    "RESULTS_DIR": "/home/natalia/Project1EEE4701/evidence/matrix_verilator_9_16"
+  },
+  "started_utc": "2026-12-01T00:52:37.030554+00:00",
+  "exit_code": 0,
+  "tests": 6,
+  "failures": 0,
+  "passed": true
+}

@@ -1,0 +1,9 @@
+{
+  "/home/natalia/craft-vv-student/code/dut/fifo.sv": "6647fd89591c56687e31cb07364e88b05d72ff9ce3958fce2cb6ad950ffbd750",
+  "/home/natalia/craft-vv-student/code/dut/specs/fifo.md": "dc2d2b41b8ccb9035963e268ced26b05659faffb37648360eb5c3168b27252ce",
+  "/home/natalia/craft-vv-student/code/lib/models/fifo_model.py": "28abd2fb3a8ee1d3b3fcbbc9856255be46c7f9893a54848dbd73f3d996e8d195",
+  "/home/natalia/craft-vv-student/code/tb/fifo/mutants_released.yaml": "93de0339238b470bc23c302a3614ff008029e34937caea9aa1680116f8d35408",
+  "/home/natalia/craft-vv-student/code/requirements.txt": "0f0bd3a9bdae9b5c25a9e24dd63fb50da80b5fbc2ecc4a7f87cfd7130b753268",
+  "/home/natalia/craft-vv-student/code/lib/craft_mutate/mutate.py": "39b58cd37bc7dff68df1de071e5b750325990a0e1bc6ae1e4ba670e8de0e3811",
+  "/home/natalia/craft-vv-student/code/lib/craft_mutate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,27 @@
+{
+  "tag": "improved_random",
+  "command": [
+    "make",
+    "-C",
+    "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/tb",
+    "SIM=icarus",
+    "FIFO_WIDTH=8",
+    "FIFO_DEPTH=8",
+    "SIM_BUILD=/tmp/p1_build_gv0bmnng",
+    "COCOTB_RESULTS_FILE=/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/improved_random/results.xml"
+  ],
+  "cwd": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final",
+  "environment": {
+    "SEED": "1",
+    "CRV_PROFILE": "closure",
+    "MAX_CYCLES": "2000",
+    "SOAK": "200",
+    "CRV_REQUIRE_CLOSURE": "0",
+    "RESULTS_DIR": "/mnt/c/Users/Natalia/Documents/ChatGPT/v&v/Project1_Final/evidence/improved_random"
+  },
+  "started_utc": "2026-12-01T00:37:42.703747+00:00",
+  "exit_code": 2,
+  "tests": 0,
+  "failures": 0,
+  "passed": false
+}
