@@ -1,38 +1,37 @@
-# Project 1 -- cocotb flow for the layered FIFO verification environment.
+# Project 1 -- cocotb flow for the RV32I core testbench (capstone Track 1).
 #   make                              # whole suite, Icarus (default)
-#   make SIM=verilator
-#   make SEED=7                       # pick the CRV seed (default 1)
-#   make FIFO_DEPTH=5 FIFO_WIDTH=16 SIM_BUILD=sim_build_d5   # other parameters
-#   make DUT=/path/to/fifo.sv         # override the DUT (used by the mutation harness)
-#   make CRAFT=/path/to/craft-vv-student   # if the packet is not next to Project1/
+#   make SEED=7                       # pick the constrained-random seed (default 1)
+#   make DUT=/path/to/rv32i_core.sv   # override the core (used by the mutation harness)
+#   make CRAFT=/path/to/craft-vv-student
+#   make TESTCASE=test_branches       # one test
+#
+# Score against the released pool (from craft-vv-student/code, venv active):
+#   python -m craft_mutate.mutate --tb <this dir> --dut-dir ../capstone/riscv \
+#          --pool capstone/riscv/mutants_released.yaml --sim icarus
+# (the grader uses its own trusted Makefile and RTL; this file is for local runs)
 TOPLEVEL_LANG ?= verilog
 SIM           ?= icarus
 
 ROOT  := $(abspath $(CURDIR)/..)
-CRAFT ?= $(firstword $(wildcard $(ROOT)/../craft-vv-student) $(wildcard $(ROOT)/craft-vv-student))
+CRAFT ?= $(firstword $(wildcard $(ROOT)/../craft-vv-student) $(wildcard $(ROOT)/craft-vv-student) \
+                     $(wildcard $(ROOT)/../../craft-vv-student) $(wildcard $(ROOT)/../../../craft-vv-student))
 ifeq ($(strip $(CRAFT)),)
-$(error cannot find craft-vv-student: put Project1/ next to it, or pass CRAFT=/path/to/craft-vv-student)
+$(error cannot find craft-vv-student: pass CRAFT=/path/to/craft-vv-student)
 endif
 
-DUT ?= $(CRAFT)/code/dut/fifo.sv
-VERILOG_SOURCES = $(DUT)
-TOPLEVEL = fifo
-MODULE   = test_fifo
+RV  := $(CRAFT)/code/capstone/riscv
+DUT ?= $(RV)/rv32i_core.sv
+# Only rv32i_core.sv is the mutated DUT; the harness (top + memories) is always compiled.
+VERILOG_SOURCES = $(DUT) $(RV)/rv32i_top.sv $(RV)/rv32i_imem.sv $(RV)/rv32i_dmem.sv
+TOPLEVEL = rv32i_top
+MODULE   = test_rv32i
 
-# The testbench reads the same two numbers, so DUT and model always agree.
-FIFO_WIDTH ?= 8
-FIFO_DEPTH ?= 8
-export FIFO_WIDTH FIFO_DEPTH
-
-ifeq ($(SIM),icarus)
-COMPILE_ARGS += -Pfifo.WIDTH=$(FIFO_WIDTH) -Pfifo.DEPTH=$(FIFO_DEPTH)
-endif
-# fifo.sv compares a narrow count against the 32-bit int DEPTH; Verilator makes
-# that width warning fatal by default. Waive it (compile-only), as the packet does.
-ifeq ($(SIM),verilator)
-COMPILE_ARGS += -Wno-WIDTHEXPAND -GWIDTH=$(FIFO_WIDTH) -GDEPTH=$(FIFO_DEPTH)
-endif
-
-export PYTHONPATH := $(CURDIR):$(ROOT):$(CRAFT)/code/lib:$(PYTHONPATH)
+export PYTHONPATH := $(CURDIR):$(CRAFT)/code/lib:$(PYTHONPATH)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
+
+# rv32i_imem.sv $readmemh's program.hex from the simulator's working directory.
+# The testbench installs its own programs, but keep the load quiet when run from here.
+sim: program.hex
+program.hex:
+	cp $(RV)/program.hex $@

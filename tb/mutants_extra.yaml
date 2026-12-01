@@ -1,0 +1,250 @@
+dut: rv32i_core.sv
+mutants:
+- id: imm_i_zero_ext
+  desc: I-immediate zero-extended instead of sign-extended
+  find: assign imm_i = {{20{instr[31]}}, instr[31:20]};
+  replace: assign imm_i = {20'b0, instr[31:20]};
+- id: imm_i_low_bit
+  desc: I-immediate bit 0 forced to 0
+  find: assign imm_i = {{20{instr[31]}}, instr[31:20]};
+  replace: assign imm_i = {{20{instr[31]}}, instr[31:21], 1'b0};
+- id: imm_s_hi_field
+  desc: S-immediate takes the wrong upper field
+  find: instr[31:25], instr[11:7]};
+  replace: instr[30:24], instr[11:7]};
+- id: imm_s_lo_field
+  desc: S-immediate takes the wrong lower field
+  find: instr[31:25], instr[11:7]};
+  replace: instr[31:25], instr[10:6]};
+- id: imm_s_zero_ext
+  desc: S-immediate zero-extended
+  find: assign imm_s = {{20{instr[31]}}, instr[31:25], instr[11:7]};
+  replace: assign imm_s = {20'b0, instr[31:25], instr[11:7]};
+- id: imm_b_bit11
+  desc: B-immediate bit 11 dropped
+  find: '{{19{instr[31]}}, instr[31], instr[7], instr[30:25], instr[11:8], 1''b0}'
+  replace: '{{19{instr[31]}}, instr[31], 1''b0, instr[30:25], instr[11:8], 1''b0}'
+- id: imm_b_low_field
+  desc: B-immediate low field shifted
+  find: instr[30:25], instr[11:8], 1'b0}
+  replace: instr[30:25], instr[10:7], 1'b0}
+- id: imm_b_zero_ext
+  desc: B-immediate zero-extended (backward branches go forward)
+  find: assign imm_b = {{19{instr[31]}}, instr[31],
+  replace: assign imm_b = {19'b0, instr[31],
+- id: imm_b_bit1
+  desc: B-immediate bit 1 forced to 0
+  find: instr[30:25], instr[11:8], 1'b0}
+  replace: instr[30:25], instr[11:9], 1'b0, 1'b0}
+- id: imm_j_bit11
+  desc: J-immediate bit 11 takes the wrong wire
+  find: instr[19:12], instr[20], instr[30:21], 1'b0}
+  replace: instr[19:12], instr[21], instr[30:21], 1'b0}
+- id: imm_j_mid_field
+  desc: J-immediate bits 19:12 shifted
+  find: instr[19:12], instr[20], instr[30:21], 1'b0}
+  replace: instr[18:11], instr[20], instr[30:21], 1'b0}
+- id: imm_j_zero_ext
+  desc: J-immediate zero-extended (backward jumps go far forward)
+  find: assign imm_j = {{11{instr[31]}}, instr[31],
+  replace: assign imm_j = {11'b0, instr[31],
+- id: imm_j_low_field
+  desc: J-immediate low field shifted
+  find: instr[19:12], instr[20], instr[30:21], 1'b0}
+  replace: instr[19:12], instr[20], instr[29:20], 1'b0}
+- id: rs1_field
+  desc: rs1 index taken from the wrong bits
+  find: assign rs1    = instr[19:15];
+  replace: assign rs1    = instr[18:14];
+- id: rs2_field
+  desc: rs2 index taken from the wrong bits
+  find: assign rs2    = instr[24:20];
+  replace: assign rs2    = instr[23:19];
+- id: rd_field
+  desc: rd index taken from the wrong bits
+  find: assign rd     = instr[11:7];
+  replace: assign rd     = instr[10:6];
+- id: sub_selector
+  desc: sub / add chosen by funct7[6] instead of funct7[5]
+  find: '3''b000:  alu_ctrl = funct7[5] ? ALU_SUB : ALU_ADD;'
+  replace: '3''b000:  alu_ctrl = funct7[6] ? ALU_SUB : ALU_ADD;'
+- id: sub_never
+  desc: sub decodes as add
+  find: '3''b000:  alu_ctrl = funct7[5] ? ALU_SUB : ALU_ADD;'
+  replace: '3''b000:  alu_ctrl = ALU_ADD;'
+- id: sub_always
+  desc: add decodes as sub
+  find: '3''b000:  alu_ctrl = funct7[5] ? ALU_SUB : ALU_ADD;'
+  replace: '3''b000:  alu_ctrl = ALU_SUB;'
+- id: rtype_and_is_or
+  desc: R-type and decodes as or
+  find: '3''b111:  alu_ctrl = ALU_AND;
+
+    '
+  replace: '3''b111:  alu_ctrl = ALU_OR;
+
+    '
+- id: rtype_or_is_xor
+  desc: R-type or decodes as xor
+  find: '3''b110:  alu_ctrl = ALU_OR;
+
+    '
+  replace: '3''b110:  alu_ctrl = ALU_XOR;
+
+    '
+- id: rtype_xor_is_or
+  desc: R-type xor decodes as or
+  find: '3''b100:  alu_ctrl = ALU_XOR;'
+  replace: '3''b100:  alu_ctrl = ALU_OR;'
+- id: itype_addi_sub
+  desc: addi subtracts
+  find: '3''b000:  alu_ctrl = ALU_ADD;   // addi'
+  replace: '3''b000:  alu_ctrl = ALU_SUB;   // addi'
+- id: itype_andi_ori
+  desc: andi decodes as ori
+  find: '3''b111:  alu_ctrl = ALU_AND;   // andi'
+  replace: '3''b111:  alu_ctrl = ALU_OR;    // andi'
+- id: itype_ori_andi
+  desc: ori decodes as andi
+  find: '3''b110:  alu_ctrl = ALU_OR;    // ori'
+  replace: '3''b110:  alu_ctrl = ALU_AND;   // ori'
+- id: store_imm_i
+  desc: sw uses the I-immediate
+  find: imm       = imm_s;
+  replace: imm       = imm_i;
+- id: jal_imm_b
+  desc: jal uses the B-immediate
+  find: imm       = imm_j;
+  replace: imm       = imm_b;
+- id: branch_imm_j
+  desc: beq uses the J-immediate
+  find: "imm       = imm_b;\n            end\n            OP_JAL"
+  replace: "imm       = imm_j;\n            end\n            OP_JAL"
+- id: load_wb_alu
+  desc: lw writes back the ALU result (address)
+  find: wb_sel    = 2'b01;
+  replace: wb_sel    = 2'b00;
+- id: jal_no_jump
+  desc: jal never jumps (still links)
+  find: jump      = 1'b1;
+  replace: jump      = 1'b0;
+- id: beq_no_branch
+  desc: beq never branches
+  find: branch    = 1'b1;
+  replace: branch    = 1'b0;
+- id: jal_no_regwrite
+  desc: jal does not write its link
+  find: "reg_write = 1'b1;\n                jump"
+  replace: "reg_write = 1'b0;\n                jump"
+- id: store_regwrite
+  desc: sw also writes a register
+  find: "alu_src   = 1'b1;\n                imm       = imm_s;"
+  replace: "alu_src   = 1'b1;\n                reg_write = 1'b1;\n                imm       = imm_s;"
+- id: default_regwrite
+  desc: unsupported opcodes write rd
+  find: 'default: ;                             // unsupported -> nop'
+  replace: 'default: reg_write = 1''b1;'
+- id: store_opcode
+  desc: store opcode mis-decoded
+  find: localparam logic [6:0] OP_STORE  = 7'b0100011;
+  replace: localparam logic [6:0] OP_STORE  = 7'b0100111;
+- id: branch_opcode
+  desc: branch opcode mis-decoded
+  find: localparam logic [6:0] OP_BRANCH = 7'b1100011;
+  replace: localparam logic [6:0] OP_BRANCH = 7'b1100010;
+- id: load_opcode
+  desc: load opcode mis-decoded
+  find: localparam logic [6:0] OP_LOAD   = 7'b0000011;
+  replace: localparam logic [6:0] OP_LOAD   = 7'b0000010;
+- id: alu_sub_swapped
+  desc: sub operands swapped
+  find: 'ALU_SUB: alu_result = rs1_val - alu_b;'
+  replace: 'ALU_SUB: alu_result = alu_b - rs1_val;'
+- id: alu_src_swapped
+  desc: ALU operand-b select inverted
+  find: 'alu_b = alu_src ? imm : rs2_val;'
+  replace: 'alu_b = alu_src ? rs2_val : imm;'
+- id: beq_low_half
+  desc: beq compares only the low 16 bits
+  find: beq_taken = branch & (rs1_val == rs2_val);
+  replace: beq_taken = branch & (rs1_val[15:0] == rs2_val[15:0]);
+- id: beq_high_half
+  desc: beq ignores bit 0
+  find: beq_taken = branch & (rs1_val == rs2_val);
+  replace: beq_taken = branch & (rs1_val[31:1] == rs2_val[31:1]);
+- id: beq_vs_zero
+  desc: beq compares rs1 with zero
+  find: beq_taken = branch & (rs1_val == rs2_val);
+  replace: beq_taken = branch & (rs1_val == '0);
+- id: target_from_plus4
+  desc: branch / jump target is relative to pc+4
+  find: pc_target = pc + imm;
+  replace: pc_target = pc_plus4 + imm;
+- id: pc_next_and
+  desc: taken only when both jump and beq
+  find: 'pc_next   = (jump | beq_taken) ? pc_target : pc_plus4;'
+  replace: 'pc_next   = (jump & beq_taken) ? pc_target : pc_plus4;'
+- id: pc_next_no_beq
+  desc: taken beq is ignored
+  find: 'pc_next   = (jump | beq_taken) ? pc_target : pc_plus4;'
+  replace: 'pc_next   = jump ? pc_target : pc_plus4;'
+- id: pc_plus_8
+  desc: pc advances by 8
+  find: pc_plus4  = pc + 32'd4;
+  replace: pc_plus4  = pc + 32'd8;
+- id: jal_link_pc
+  desc: jal links pc instead of pc+4
+  find: '2''b10:   wb_data = pc_plus4;'
+  replace: '2''b10:   wb_data = pc;'
+- id: wb_alu_is_mem
+  desc: ALU results written back from memory
+  find: '2''b00:   wb_data = alu_result;'
+  replace: '2''b00:   wb_data = dmem_rdata;'
+- id: store_data_rs1
+  desc: sw stores rs1 instead of rs2
+  find: assign dmem_wdata = rs2_val;
+  replace: assign dmem_wdata = rs1_val;
+- id: store_addr_rs1
+  desc: memory address ignores the offset
+  find: assign dmem_addr  = alu_result;
+  replace: assign dmem_addr  = rs1_val;
+- id: we_always_off
+  desc: stores never reach memory
+  find: assign dmem_we    = mem_write;
+  replace: assign dmem_we    = 1'b0;
+- id: we_on_load
+  desc: loads also write memory
+  find: assign dmem_we    = mem_write;
+  replace: assign dmem_we    = mem_write | mem_read;
+- id: reset_polarity
+  desc: reset polarity inverted
+  find: if (!rst_n) pc <= '0;
+  replace: if (rst_n) pc <= '0;
+- id: reset_no_pc
+  desc: reset does not clear pc
+  find: if (!rst_n) pc <= '0;
+  replace: if (!rst_n) pc <= pc;
+- id: reset_gates_rf
+  desc: register writes gated by reset
+  find: if (reg_write && (rd != 5'd0)) regs[rd] <= wb_data;
+  replace: if (reg_write && (rd != 5'd0) && rst_n) regs[rd] <= wb_data;
+- id: x0_read_raw
+  desc: x0 read through rs1 is not forced to zero
+  find: 'assign rs1_val = (rs1 == 5''d0) ? ''0 : regs[rs1];'
+  replace: assign rs1_val = regs[rs1];
+- id: x0_read_raw2
+  desc: x0 read through rs2 is not forced to zero
+  find: 'assign rs2_val = (rs2 == 5''d0) ? ''0 : regs[rs2];'
+  replace: assign rs2_val = regs[rs2];
+- id: x0_write_ok
+  desc: 'x0 is written (reads are still forced to 0) [EQUIVALENT: no architectural effect]'
+  find: if (reg_write && (rd != 5'd0)) regs[rd] <= wb_data;
+  replace: if (reg_write) regs[rd] <= wb_data;
+- id: dbg_x0_raw
+  desc: debug port reads raw x0 (X until written)
+  find: 'assign dbg_reg = (dbg_sel == 5''d0) ? ''0 : regs[dbg_sel];'
+  replace: assign dbg_reg = regs[dbg_sel];
+- id: mem_read_unused
+  desc: 'mem_read is never used [EQUIVALENT: no architectural effect]'
+  find: mem_read  = 1'b1;
+  replace: mem_read  = 1'b0;
