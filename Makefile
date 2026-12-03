@@ -4,14 +4,14 @@
 #   make SEED=7                       # pick the CRV seed (default 1)
 #   make FIFO_DEPTH=5 FIFO_WIDTH=16 SIM_BUILD=sim_build_d5   # other parameters
 #   make DUT=/path/to/fifo.sv         # override the DUT (used by the mutation harness)
-#   make CRAFT=/path/to/craft-vv-student   # if the packet is not next to Project1/
+#   make CRAFT=/path/to/craft-vv-student   # if the packet is not next to this folder
 TOPLEVEL_LANG ?= verilog
 SIM           ?= icarus
 
-ROOT  := $(abspath $(CURDIR)/..)
+ROOT  := $(CURDIR)
 CRAFT ?= $(firstword $(wildcard $(ROOT)/../craft-vv-student) $(wildcard $(ROOT)/craft-vv-student))
 ifeq ($(strip $(CRAFT)),)
-$(error cannot find craft-vv-student: put Project1/ next to it, or pass CRAFT=/path/to/craft-vv-student)
+$(error cannot find craft-vv-student: put this folder next to it, or pass CRAFT=/path/to/craft-vv-student)
 endif
 
 DUT ?= $(CRAFT)/code/dut/fifo.sv
@@ -33,6 +33,6 @@ ifeq ($(SIM),verilator)
 COMPILE_ARGS += -Wno-WIDTHEXPAND -GWIDTH=$(FIFO_WIDTH) -GDEPTH=$(FIFO_DEPTH)
 endif
 
-export PYTHONPATH := $(CURDIR):$(ROOT):$(CRAFT)/code/lib:$(PYTHONPATH)
+export PYTHONPATH := $(ROOT):$(CRAFT)/code/lib:$(PYTHONPATH)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
